@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corporate RM Summary · Oman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#efefef;--card:#ffffff;--soft:#f6f7f9;--line:#e4e6ea;--line2:#f0f1f3;
+  --ink:#1b1f29;--muted:#6b7280;--faint:#9ca3af;--pill:#000000;--on-pill:#ffffff;
+  --teal:#3fbcd4;--pink:#e94b7a;--yellow:#fbbf24;--blue:#0a5fb4;--lime:#c8dc2c;--green:#1f9d4c;--red:#d93a3a;--orange:#f2994a;--purple:#7b5cd6;--brown:#a1745a;
+  --teal-s:#e3f6fa;--pink-s:#fde8ef;--yellow-s:#fff5da;--blue-s:#e5eff9;--green-s:#e6f5ec;--red-s:#fdeaea;--purple-s:#efeafb;--orange-s:#fdeedd;
+  --teal-i:#137a8f;--pink-i:#b8285a;--yellow-i:#8a5f00;--sub:#f5c518;--sub-ink:#1b1f29;
+  color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#0e1116;--card:#171b22;--soft:#1d222b;--line:#2b313c;--line2:#222833;--ink:#e8ebf0;--muted:#a1a9b6;--faint:#7a8494;--pill:#e8ebf0;--on-pill:#0e1116;
+  --teal-s:#13303a;--pink-s:#3a1823;--yellow-s:#352a10;--blue-s:#14263b;--green-s:#13281c;--red-s:#331717;--purple-s:#241d3a;--orange-s:#33230f;
+  --teal-i:#7fd8ea;--pink-i:#f59ab8;--yellow-i:#f8cf63;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#0e1116;--card:#171b22;--soft:#1d222b;--line:#2b313c;--line2:#222833;--ink:#e8ebf0;--muted:#a1a9b6;--faint:#7a8494;--pill:#e8ebf0;--on-pill:#0e1116;
+  --teal-s:#13303a;--pink-s:#3a1823;--yellow-s:#352a10;--blue-s:#14263b;--green-s:#13281c;--red-s:#331717;--purple-s:#241d3a;--orange-s:#33230f;--teal-i:#7fd8ea;--pink-i:#f59ab8;--yellow-i:#f8cf63;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--page);color:var(--ink);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.head{background:var(--card);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head .ht{flex:1;min-width:260px}
+.head .ht b{font-size:16px}
+.head .ht span{display:block;font-size:12px;color:var(--muted)}
+.gsearch{position:relative}
+.gsearch input{border:1px solid var(--line);border-radius:20px;padding:6px 14px;width:260px;background:var(--soft);min-height:34px}
+.gres{position:absolute;top:38px;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:8px;z-index:25;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:300px;overflow:auto}
+.gres button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 12px;font-size:12.5px}
+.gres button:hover{background:var(--soft)}
+.actpill{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font-size:12px;display:inline-flex;gap:6px;align-items:center}
+.actpill b{background:var(--pink);color:#fff;border-radius:10px;padding:0 7px;font-size:11px}
+.now{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.35}
+.av{width:34px;height:34px;border-radius:50%;background:#1d2129;color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px;flex-shrink:0}
+.body{padding:12px}
+.tabs{display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;padding-bottom:2px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 12px;font-size:12.5px;white-space:nowrap}
+.tab.on{background:var(--pill);color:var(--on-pill);border-color:var(--pill);font-weight:500}
+.subs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sp{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 13px;font-size:12px;font-weight:500}
+.sp.on{background:var(--sub);border-color:var(--sub);color:var(--sub-ink)}
+.ctx{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:12px}
+.ctx .mut{font-size:11.5px}
+.ctx .r{margin-left:auto}
+.sel{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--card);min-height:32px}
+.search{border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:var(--card);min-height:32px}
+.b{border-radius:20px;padding:6px 16px;font-weight:500;border:1px solid var(--line);background:var(--card);font-size:12.5px;white-space:nowrap}
+.b-lime{background:var(--lime);border-color:var(--lime);color:#1b1f29}
+.b-blk{background:var(--pill);border-color:var(--pill);color:var(--on-pill)}
+.b-sm{padding:3px 10px;font-size:11.5px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:4px 12px;font-size:12px}
+.seg button.on{background:var(--pill);color:var(--on-pill)}
+
+.g{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-2-1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.g-1-2{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.mt{margin-top:12px}
+.card{background:var(--card);border-radius:10px;padding:14px;min-width:0}
+.card h3{font-size:14px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h3 small{font-size:11.5px;font-weight:400;color:var(--muted)}
+.mut{color:var(--muted)}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.t-g{background:var(--green-s);color:var(--green)}.t-r{background:var(--red-s);color:var(--red)}.t-y{background:var(--yellow-s);color:var(--yellow-i)}.t-b{background:var(--blue-s);color:var(--blue)}.t-p{background:var(--pink-s);color:var(--pink-i)}.t-t{background:var(--teal-s);color:var(--teal-i)}.t-n{background:var(--soft);color:var(--muted);border:1px solid var(--line)}.t-pu{background:var(--purple-s);color:var(--purple)}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.tiles.t6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{background:var(--card);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;min-width:0;border:0;text-align:left;width:100%}
+button.tile:hover{outline:1.5px solid var(--teal)}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile .v{font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .s{font-size:11px;color:var(--muted);margin-top:2px}
+.ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.ic svg{width:17px;height:17px}
+
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--muted);margin-top:8px;justify-content:center}
+.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.lgv{display:grid;gap:6px;font-size:12px}
+.lgv div,.lgv button{display:flex;align-items:center;gap:8px}
+.lgv button{background:none;border:0;width:100%;padding:2px 4px;border-radius:5px;text-align:left}
+.lgv button:hover{background:var(--soft)}
+.lgv i{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.lgv b{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
+.donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}
+.donut{width:140px;height:140px;border-radius:50%;position:relative;flex-shrink:0}
+.donut::after{content:"";position:absolute;inset:32px;border-radius:50%;background:var(--card)}
+.donut b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;font-size:15px;text-align:center;line-height:1.15}
+.donut b small{display:block;font-size:10px;color:var(--muted);font-weight:400}
+.hb{display:grid;grid-template-columns:22px minmax(0,1fr) 92px 100px;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line2);font-size:12.5px}
+.hb:last-child{border-bottom:0}
+.hb.click{cursor:pointer;border-radius:6px}.hb.click:hover{background:var(--soft)}
+.num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff}
+.hb .bar{height:8px;border-radius:4px;background:var(--line2);overflow:hidden}
+.hb .bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.hb .n{text-align:right;font-variant-numeric:tabular-nums}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+th{text-align:left;font-weight:600;padding:8px 10px;background:var(--yellow-s);white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line2);font-variant-numeric:tabular-nums;vertical-align:middle}
+td.n,th.n{text-align:right}
+tr.tot td{font-weight:600;background:var(--soft)}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+.lk{color:var(--blue);font-weight:500}
+.lnk{background:none;border:0;color:var(--blue);font-size:inherit;padding:0;text-align:left;font-weight:500}
+.lnk:hover{text-decoration:underline}
+.cap{font-size:11px;color:var(--muted);margin-top:6px}
+.pb{height:6px;border-radius:4px;background:var(--line2);overflow:hidden;margin:6px 0}
+.pb i{display:block;height:100%;border-radius:4px}
+.ub{display:flex;align-items:center;gap:8px;min-width:120px}
+.nw{white-space:nowrap}
+.ub .pb{flex:1;margin:0;height:8px}
+.ub span{font-size:11.5px;width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.chart svg{width:100%;height:auto;display:block}
+.axis{font-size:10px;fill:var(--muted)}
+.vlab{font-size:10px;fill:var(--ink);font-weight:500}
+.chart rect.ck{cursor:pointer}.chart rect.ck:hover{opacity:.8}
+.note{border-radius:6px;padding:8px 12px;font-size:12px;margin-bottom:10px}
+.n-b{background:var(--blue-s);color:var(--blue)}.n-y{background:var(--yellow-s);color:var(--yellow-i)}.n-g{background:var(--green-s);color:var(--green)}.n-r{background:var(--red-s);color:var(--red)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chip{background:var(--blue-s);color:var(--blue);border-radius:12px;padding:2px 6px 2px 10px;font-size:11.5px;font-weight:500;display:inline-flex;gap:4px;align-items:center}
+.chip button{background:none;border:0;color:inherit;font-weight:700}
+.heat td.h{text-align:right;font-size:12px}
+.flag{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line2);font-size:12.5px}
+.flag:last-child{border-bottom:0}
+.flag .ic{width:30px;height:30px}
+.flag .ic svg{width:15px;height:15px}
+.flag b{display:block;font-weight:600}
+.flag p{font-size:11.5px;color:var(--muted)}
+.flag .act{margin-left:auto;flex-shrink:0}
+.team{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2)}
+.team:last-child{border-bottom:0}
+.team .r{font-size:11.5px;color:var(--muted)}
+.notes .nt{border-left:3px solid var(--teal);background:var(--soft);border-radius:0 8px 8px 0;padding:7px 10px;margin-bottom:6px;font-size:12px}
+.notes .nt .m{font-size:10.5px;color:var(--muted);margin-bottom:2px}
+.notes .nt.fx{border-left-color:var(--pink)}
+.foot{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);padding:10px 14px;flex-wrap:wrap;gap:6px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2129;color:#fff;padding:9px 16px;border-radius:6px;font-size:12.5px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+
+/* Corporate 360 drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,14,22,.42);z-index:30;display:none}.scrim.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(1120px,100%);background:var(--page);z-index:31;transform:translateX(100%);transition:transform .2s;overflow-y:auto}
+.drawer.open{transform:none}
+.dh{position:sticky;top:0;z-index:3;background:var(--card);display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dh .t{font-weight:600;font-size:15px;flex:1}
+.xbtn{background:none;border:1px solid var(--line);border-radius:50%;width:30px;height:30px;font-size:16px;line-height:1;color:var(--muted)}
+.db{padding:14px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;background:var(--card);border-radius:10px;padding:12px 16px}
+.strip .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.strip .v{font-weight:600;margin-top:2px}
+.kvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.kvg .k{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}.kvg .v{font-size:12.5px;font-weight:500}
+
+/* modal */
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:90vh;overflow-y:auto;background:var(--card);border-radius:10px;z-index:41;padding:16px;display:none;border:1px solid var(--line)}
+.modal.open{display:block}
+.mscrim{z-index:40}
+.mf{display:grid;gap:10px}
+.mf label{font-size:11.5px;color:var(--muted);display:block;margin-bottom:3px}
+.mf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mf .inp{width:100%}
+textarea.search{width:100%;min-height:70px;resize:vertical}
+
+@media (max-width:1200px){.tiles.t6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.g2,.g3,.g-2-1,.g-1-2{grid-template-columns:1fr}.tiles,.tiles.t6{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(2,1fr)}.kvg,.mf .two{grid-template-columns:1fr}.gsearch input{width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="body">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="subs" id="subs"></div>
+  <div id="view"></div>
+</div>
+<div class="foot"><span>© Copyright 2026, All rights reserved.</span><span>Balances real-time · payments &amp; FX flows T+1 · FX rates indicative (demo)</span><span>powered by BusinessNext</span></div>
+
+<div class="scrim" id="scrim" onclick="close360()"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Corporate 360"></aside>
+<div class="scrim mscrim" id="mscrim" onclick="closeModal()"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================== ICONS ============================== */
+const P={
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.6-1.6-4.8-4-5.6"/>',
+ bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+ wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h3M3 9h18"/>',
+ in:'<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>',
+ out:'<path d="M12 20V8M6 14l6-6 6 6M4 4h16"/>',
+ coin:'<circle cx="12" cy="12" r="8"/><path d="M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.7 2.5 1.8c0 2.5-5 1.4-5 4 0 1.1 1 1.7 2.5 1.7s2.5-.5 2.5-1.5M12 6.5v1.5M12 16v1.5"/>',
+ cut:'<path d="M6 6l12 12M18 6L6 18"/>',
+ loan:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M7 11h10"/>',
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/>',
+ swap:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+ chart:'<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>',
+ alert:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ drop:'<path d="M4 6l6 6 4-4 6 8"/><path d="M20 12v4h-4"/>',
+ leak:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ gauge:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',
+ target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+ flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+ trade:'<path d="M3 7h13l-3-3M21 17H8l3 3"/><path d="M6 12h12"/>'
+};
+const I=(k)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+
+/* ============================== REFERENCE DATA (demo) ============================== */
+/* Indicative rates: OMR per 1 unit of currency. OMR is pegged to USD at 0.3845, so USD and the USD-pegged GCC currencies carry little FX risk against OMR. */
+const R={OMR:1,USD:.3845,AED:.1047,SAR:.1025,EUR:.4170,GBP:.4960,INR:.00445,CNY:.0534,JPY:.00256};
+const PEG=['OMR','USD','AED','SAR'];
+const SPREAD={USD:.0008,AED:.0010,SAR:.0010,EUR:.0035,GBP:.0035,INR:.0060,CNY:.0050,JPY:.0040};
+const CC={OMR:'var(--blue)',USD:'var(--teal)',EUR:'var(--pink)',AED:'var(--yellow)',INR:'var(--orange)',CNY:'var(--purple)',GBP:'var(--green)',JPY:'var(--brown)',SAR:'var(--faint)'};
+const ME='Khalid Al-Harthy';
+const FXS='Salim Al-Hinai';
+const TBS='Rashid Al-Maskari';
+const TEAM={[FXS]:'FX Sales','Priya Menon':'FX Dealer','Yousuf Al-Kindi':'FX Dealer','Aisha Al-Lawati':'Facility Specialist RM','Hamed Al-Busaidi':'Facility Specialist RM',[ME]:'Primary RM',[TBS]:'Transaction Banking'};
+
+/* Units: acc = native balances (millions); loans.amt = native outstanding (millions);
+   trade lc/bg/ib & fx lim/util = OMR millions; fx base/p30/l30/flows & trade tf = OMR thousands per month;
+   rem = native amount remitted out in the same currency without conversion, last 90 days (millions); pay = last 30 days */
+const CL=[
+ {id:'C01',n:'Sohar Polymers SAOC',cif:'10045211',sec:'Petrochemicals',city:'Sohar',grp:'Sohar Industrial Holdings SAOG',since:2011,risk:'3 · Satisfactory',fsr:'Aisha Al-Lawati',dl:'Priya Menon',off:null,
+  acc:{OMR:4.2,USD:6.8,EUR:1.9},
+  loans:[{t:'ECA term loan',ccy:'EUR',amt:18,h:0,rate:'EURIBOR 6M + 1.90%',mat:'2031-03'},{t:'Term loan',ccy:'USD',amt:30,h:.4,rate:'SOFR 3M + 2.10%',mat:'2029-09'},{t:'Working capital',ccy:'OMR',amt:8.5,h:null,rate:'Fixed 5.75%',mat:'2027-06'}],
+  tr:{lc:6.5,bg:2.1,ib:1.8,ccy:'EUR · CNY',tf:2100,cap:.82},
+  fx:{lim:3.0,util:2.4,base:2400,p30:2380,l30:2250,np:{EUR:.28,CNY:.10},str:.15,flows:3100,mtg:3},
+  rem:{EUR:1.2},pay:{i:142,o:218,iv:9.8,ov:11.4},waive:.25},
+ {id:'C02',n:'Al Batinah Steel Industries LLC',cif:'10051877',sec:'Steel manufacturing',city:'Sohar',grp:null,since:2014,risk:'4 · Acceptable',fsr:'Hamed Al-Busaidi',dl:'Yousuf Al-Kindi',off:null,
+  acc:{OMR:2.1,USD:3.4,CNY:18},
+  loans:[{t:'Term loan',ccy:'USD',amt:12,h:0,rate:'SOFR 3M + 2.40%',mat:'2028-12'},{t:'Trade loan',ccy:'CNY',amt:40,h:0,rate:'Fixed 4.10%',mat:'2027-02'},{t:'Overdraft',ccy:'OMR',amt:3.2,h:null,rate:'Fixed 6.25%',mat:'2027-05'}],
+  tr:{lc:4.8,bg:.9,ib:2.2,ccy:'CNY · USD',tf:1500,cap:.55},
+  fx:{lim:1.5,util:1.43,base:1600,p30:1250,l30:1150,np:{CNY:.45},str:.05,flows:2100,mtg:1},
+  rem:{CNY:30},pay:{i:96,o:174,iv:5.6,ov:7.9},waive:.05},
+ {id:'C03',n:'Dhofar Agro Foods SAOG',cif:'10032094',sec:'Food & agribusiness',city:'Salalah',grp:null,since:2009,risk:'3 · Satisfactory',fsr:'Aisha Al-Lawati',dl:'Priya Menon',off:null,
+  acc:{OMR:3.6,USD:1.2,INR:85},
+  loans:[{t:'Working capital',ccy:'OMR',amt:5.5,h:null,rate:'Fixed 5.50%',mat:'2027-03'}],
+  tr:{lc:2.4,bg:.3,ib:1.1,ccy:'INR · USD',tf:780,cap:.22},
+  fx:{lim:0,util:0,base:220,p30:230,l30:215,np:{INR:.6},str:0,flows:1050,mtg:2},
+  rem:{INR:140},pay:{i:88,o:121,iv:4.1,ov:3.6},waive:.05},
+ {id:'C04',n:'Muscat Logistics & Shipping LLC',cif:'10060312',sec:'Logistics & shipping',city:'Muscat',grp:null,since:2016,risk:'4 · Acceptable',fsr:'Hamed Al-Busaidi',dl:'Yousuf Al-Kindi',off:null,
+  acc:{OMR:1.8,USD:2.6,EUR:.8,AED:4.0},
+  loans:[{t:'Vessel financing',ccy:'EUR',amt:9,h:.6,rate:'EURIBOR 3M + 2.25%',mat:'2030-06'},{t:'Term loan',ccy:'OMR',amt:2.4,h:null,rate:'Fixed 5.90%',mat:'2028-01'}],
+  tr:{lc:.6,bg:3.2,ib:.2,ccy:'EUR · AED',tf:600,cap:.71},
+  fx:{lim:1.0,util:.45,base:900,p30:910,l30:920,np:{EUR:.22},str:.35,flows:1300,mtg:4},
+  rem:{},pay:{i:210,o:305,iv:6.2,ov:5.9},waive:.05},
+ {id:'C05',n:'Nizwa Cement Co SAOG',cif:'10021560',sec:'Cement & building materials',city:'Nizwa',grp:null,since:2007,risk:'2 · Good',fsr:'Aisha Al-Lawati',dl:'Priya Menon',off:null,
+  acc:{OMR:5.1,USD:2.0},
+  loans:[{t:'Term loan',ccy:'USD',amt:25,h:.5,rate:'SOFR 3M + 1.95%',mat:'2030-12'}],
+  tr:{lc:1.2,bg:1.5,ib:.4,ccy:'USD',tf:450,cap:.8},
+  fx:{lim:.8,util:.2,base:700,p30:520,l30:450,np:{},str:0,flows:820,mtg:1},
+  rem:{},pay:{i:120,o:160,iv:7.4,ov:6.1},waive:.1},
+ {id:'C06',n:'Duqm Marine Services LLC',cif:'10077045',sec:'Marine & oilfield services',city:'Duqm',grp:null,since:2018,risk:'4 · Acceptable',fsr:'Hamed Al-Busaidi',dl:'Yousuf Al-Kindi',off:null,
+  acc:{OMR:.9,USD:4.4,GBP:1.1},
+  loans:[{t:'Equipment financing',ccy:'GBP',amt:6,h:0,rate:'SONIA + 2.60%',mat:'2029-04'}],
+  tr:{lc:.7,bg:2.6,ib:.1,ccy:'GBP · USD',tf:520,cap:.3},
+  fx:{lim:0,util:0,base:180,p30:175,l30:185,np:{GBP:.4},str:0,flows:820,mtg:1},
+  rem:{GBP:1.6},pay:{i:64,o:97,iv:3.2,ov:3.5},waive:.05},
+ {id:'C07',n:'Gulf Rotary Engineering FZE',cif:'10088219',sec:'Engineering services',city:'Muscat (branch)',grp:null,since:2019,risk:'4 · Acceptable',fsr:'Hamed Al-Busaidi',dl:'Yousuf Al-Kindi',
+  off:{country:'United Arab Emirates',reg:'JAFZA licence FZE-28714',tax:'Non-resident',kyc:'12/03/2027'},
+  acc:{USD:3.2,AED:6.5,EUR:.6},hold:{AED:1.2},
+  loans:[],tr:{lc:0,bg:1.1,ib:0,ccy:'AED',tf:200,cap:.9},
+  fx:{lim:.5,util:.12,base:400,p30:395,l30:410,np:{EUR:.1},str:.2,flows:480,mtg:2},
+  rem:{},pay:{i:58,o:71,iv:2.4,ov:2.1},waive:.05},
+ {id:'C08',n:'Majan Textiles Ltd',cif:'10091102',sec:'Textiles trading',city:'Non-resident',grp:null,since:2020,risk:'5 · Watch',fsr:'Aisha Al-Lawati',dl:'Priya Menon',
+  off:{country:'Mauritius',reg:'GBC licence 192044',tax:'Non-resident',kyc:'30/01/2027'},
+  acc:{USD:1.4,INR:120,EUR:.3},hold:{USD:.2},
+  loans:[],tr:{lc:.9,bg:0,ib:.3,ccy:'INR',tf:380,cap:.6},
+  fx:{lim:.4,util:.38,base:350,p30:260,l30:240,np:{INR:.7},str:0,flows:470,mtg:0},
+  rem:{INR:90},pay:{i:41,o:66,iv:1.3,ov:1.6},waive:0},
+ {id:'C09',n:'Salalah Port Trading LLC',cif:'10040778',sec:'Commodity trading',city:'Salalah',grp:null,since:2012,risk:'3 · Satisfactory',fsr:'Aisha Al-Lawati',dl:'Priya Menon',off:null,
+  acc:{OMR:1.1,USD:.9,INR:60},
+  loans:[{t:'Trade loan',ccy:'USD',amt:4,h:0,rate:'SOFR 1M + 2.75%',mat:'2027-01'}],
+  tr:{lc:3.1,bg:.2,ib:1.6,ccy:'INR · CNY',tf:1000,cap:.92},
+  fx:{lim:.6,util:.55,base:1100,p30:1150,l30:1180,np:{INR:.38,CNY:.14},str:.02,flows:1200,mtg:2},
+  rem:{},pay:{i:76,o:188,iv:3.9,ov:4.8},waive:.05},
+ {id:'C10',n:'Oman Fisheries Export Co SAOC',cif:'10035516',sec:'Seafood exports',city:'Sur',grp:null,since:2010,risk:'3 · Satisfactory',fsr:'Hamed Al-Busaidi',dl:'Yousuf Al-Kindi',off:null,
+  acc:{OMR:2.4,USD:1.0,JPY:220,EUR:1.4},
+  loans:[{t:'Working capital',ccy:'OMR',amt:1.8,h:null,rate:'Fixed 5.60%',mat:'2027-04'}],
+  tr:{lc:.3,bg:.4,ib:0,ccy:'JPY · EUR (export)',tf:600,cap:.5},
+  fx:{lim:.7,util:.3,base:640,p30:610,l30:600,np:{JPY:.35,EUR:.3},str:.1,flows:900,mtg:1},
+  rem:{EUR:1.1},pay:{i:102,o:84,iv:3.5,ov:2.2},waive:.05},
+ {id:'C11',n:'Ibri Mining Resources LLC',cif:'10066390',sec:'Mining',city:'Ibri',grp:null,since:2015,risk:'4 · Acceptable',fsr:'Aisha Al-Lawati',dl:'Priya Menon',off:null,
+  acc:{OMR:1.5,USD:5.8},
+  loans:[{t:'Term loan',ccy:'USD',amt:18,h:0,rate:'SOFR 6M + 2.50%',mat:'2031-06'}],
+  tr:{lc:.2,bg:1.9,ib:0,ccy:'USD',tf:300,cap:.7},
+  fx:{lim:0,util:0,base:150,p30:155,l30:160,np:{},str:0,flows:900,mtg:1},
+  rem:{},pay:{i:44,o:52,iv:4.6,ov:3.1},waive:.05},
+ {id:'C12',n:'Barka Desalination Services SAOC',cif:'10048823',sec:'Utilities',city:'Barka',grp:null,since:2013,risk:'2 · Good',fsr:'Hamed Al-Busaidi',dl:'Yousuf Al-Kindi',off:null,
+  acc:{OMR:6.2,USD:1.5,EUR:2.2},
+  loans:[{t:'Project finance',ccy:'EUR',amt:22,h:1,rate:'EURIBOR 6M + 1.75% (swapped)',mat:'2033-12'}],
+  tr:{lc:.5,bg:4.5,ib:0,ccy:'EUR',tf:250,cap:.95},
+  fx:{lim:2.0,util:1.1,base:520,p30:340,l30:300,np:{EUR:.6},str:.7,flows:560,mtg:3,why:'EPC milestone payments in EUR ended in September; lower flow may be structural, not lost to a competitor.'},
+  rem:{},pay:{i:38,o:59,iv:8.1,ov:6.6},waive:.1},
+ {id:'C13',n:'Rusayl Electronics Assembly LLC',cif:'10070451',sec:'Electronics assembly',city:'Rusayl, Muscat',grp:null,since:2017,risk:'4 · Acceptable',fsr:'Aisha Al-Lawati',dl:'Priya Menon',off:null,
+  acc:{OMR:.7,USD:1.1,CNY:9.5,JPY:80},
+  loans:[],tr:{lc:2.6,bg:.1,ib:1.4,ccy:'CNY · JPY',tf:820,cap:.9},
+  fx:{lim:.5,util:.49,base:780,p30:770,l30:760,np:{CNY:.45,JPY:.25},str:0,flows:850,mtg:1},
+  rem:{},pay:{i:39,o:126,iv:1.6,ov:3.0},waive:.05},
+ {id:'C14',n:'Al Khuwair Pharma Distribution LLC',cif:'10062287',sec:'Pharma distribution',city:'Muscat',grp:null,since:2016,risk:'3 · Satisfactory',fsr:'Hamed Al-Busaidi',dl:'Yousuf Al-Kindi',off:null,
+  acc:{OMR:1.3,USD:.6,EUR:2.8,INR:40},
+  loans:[{t:'Working capital',ccy:'OMR',amt:2.0,h:null,rate:'Fixed 5.80%',mat:'2027-08'}],
+  tr:{lc:2.0,bg:.2,ib:.9,ccy:'EUR · INR',tf:900,cap:.25},
+  fx:{lim:0,util:0,base:280,p30:290,l30:285,np:{EUR:.5,INR:.2},str:0,flows:1120,mtg:0},
+  rem:{EUR:3.4,INR:55},pay:{i:57,o:143,iv:2.2,ov:3.4},waive:.05},
+ {id:'C15',n:'Sur Energy Contracting LLC',cif:'10055614',sec:'EPC contracting',city:'Sur',grp:null,since:2014,risk:'3 · Satisfactory',fsr:'Aisha Al-Lawati',dl:'Priya Menon',off:null,
+  acc:{OMR:3.0,USD:2.2},
+  loans:[{t:'Term loan',ccy:'USD',amt:8,h:0,rate:'SOFR 3M + 2.30%',mat:'2028-08'},{t:'Overdraft',ccy:'OMR',amt:1.6,h:null,rate:'Fixed 6.10%',mat:'2027-02'}],
+  tr:{lc:.8,bg:6.8,ib:.2,ccy:'USD · EUR',tf:380,cap:.75},
+  fx:{lim:.4,util:.1,base:300,p30:305,l30:310,np:{EUR:.15},str:0,flows:400,mtg:2},
+  rem:{},pay:{i:73,o:110,iv:5.0,ov:4.4},waive:.05},
+ {id:'C16',n:'Lusail Holdings Ltd',cif:'10093340',sec:'Investment holding (SPV)',city:'Non-resident',grp:null,since:2021,risk:'4 · Acceptable',fsr:'Aisha Al-Lawati',dl:'Priya Menon',
+  off:{country:'Cayman Islands',reg:'Exempted company CI-371902',tax:'Non-resident',kyc:'08/06/2027'},
+  acc:{USD:12.5,OMR:.4,GBP:.9},hold:{USD:2.0},
+  loans:[],tr:{lc:0,bg:0,ib:0,ccy:'—',tf:0,cap:0},
+  fx:{lim:0,util:0,base:90,p30:85,l30:95,np:{GBP:.3},str:0,flows:120,mtg:1},
+  rem:{},pay:{i:6,o:9,iv:4.8,ov:1.2},waive:0},
+ {id:'C17',n:'Indus Agro Commodities Pte Ltd',cif:'10090287',sec:'Agri commodities',city:'Non-resident',grp:null,since:2019,risk:'4 · Acceptable',fsr:'Hamed Al-Busaidi',dl:'Yousuf Al-Kindi',
+  off:{country:'Singapore',reg:'UEN 201912345K',tax:'Non-resident',kyc:'21/09/2027'},
+  acc:{USD:2.3,INR:75,CNY:5},hold:{},
+  loans:[],tr:{lc:1.5,bg:0,ib:.6,ccy:'INR · CNY',tf:520,cap:.65},
+  fx:{lim:.6,util:.33,base:410,p30:300,l30:280,np:{INR:.5,CNY:.15},str:0,flows:640,mtg:0},
+  rem:{INR:70},pay:{i:33,o:58,iv:1.5,ov:1.7},waive:0},
+ {id:'C18',n:'Bawshar Retail Group LLC',cif:'10029941',sec:'Retail',city:'Muscat',grp:null,since:2012,risk:'2 · Good',fsr:'Hamed Al-Busaidi',dl:'Yousuf Al-Kindi',off:null,
+  acc:{OMR:4.8,USD:.8,AED:2.0,EUR:.4},
+  loans:[{t:'Term loan',ccy:'OMR',amt:6.5,h:null,rate:'Fixed 5.40%',mat:'2029-11'},{t:'Working capital',ccy:'OMR',amt:2.2,h:null,rate:'Fixed 5.65%',mat:'2027-01'}],
+  tr:{lc:.8,bg:.3,ib:.5,ccy:'AED · EUR',tf:300,cap:.85},
+  fx:{lim:.5,util:.15,base:260,p30:265,l30:270,np:{EUR:.12},str:.3,flows:330,mtg:3},
+  rem:{},pay:{i:420,o:260,iv:9.6,ov:7.2},waive:.1}
+];
+const VOS=[
+ ['Correspondent bank · Mumbai','India','INR',4.62,412,388],['Correspondent bank · Karachi','Pakistan','PKR',2.15,236,301],['Correspondent bank · Dhaka','Bangladesh','BDT',1.48,198,256],
+ ['Correspondent bank · Colombo','Sri Lanka','LKR',.86,97,121],['Correspondent bank · Cairo','Egypt','EGP',1.12,84,77],['Correspondent bank · Manila','Philippines','PHP',.94,143,166],
+ ['Correspondent bank · Dubai','United Arab Emirates','AED',6.85,520,497],['Correspondent bank · Riyadh','Saudi Arabia','SAR',3.40,301,284],['Correspondent bank · London','United Kingdom','GBP',5.26,188,172],
+ ['Correspondent bank · Frankfurt','Germany','EUR',4.08,166,190],['Correspondent bank · Shanghai','China','CNY',2.37,154,209],['Correspondent bank · Tokyo','Japan','JPY',1.66,72,64]];
+/* Bank-wide corporate FCY balances (all corporate CIFs, OMR millions) */
+const BANK={cifs:1284,ccy:{USD:412.6,EUR:96.3,AED:58.1,INR:21.4,CNY:18.7,GBP:14.2,JPY:6.9,SAR:12.5}};
+const MON=['Jun','Jul','Aug','Sep','Oct','Last 30d'],MF=[.88,.92,.95,.98,1.01,1];
+
+/* ============================== HELPERS ============================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const cl=id=>CL.find(c=>c.id===id);
+const toO=(ccy,m)=>m*R[ccy];
+const fm=v=>{const a=Math.abs(v);return a<0.0005?'—':'OMR '+(a>=1?v.toFixed(2)+' M':Math.round(v*1000).toLocaleString('en-US')+' K')};
+const fk=k=>k>=1000?'OMR '+(k/1000).toFixed(2)+' M':'OMR '+(k>=100?Math.round(k).toLocaleString('en-US'):k>=10?k.toFixed(1):k.toFixed(2))+' K';
+const nat=(ccy,m)=>ccy+' '+(m>=1?m.toFixed(2)+' M':Math.round(m*1000).toLocaleString('en-US')+' K');
+const pct=v=>Math.round(v*100)+'%';
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const shortN=n=>n.replace(/ (SAOC|SAOG|LLC|FZE|Ltd|Pte Ltd|Co)$/,'').replace(/ Pte$/,'');
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+const tile=(k,v,ic,bg,col,s,click)=>`<${click?`button onclick="${click}"`:'div'} class="tile"><div><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:''}</div><div class="ic" style="background:${bg};color:${col}">${I(ic)}</div></${click?'button':'div'}>`;
+const pbar=(p,c)=>`<div class="pb"><i style="width:${Math.max(0,Math.min(p,100))}%;background:${c}"></i></div>`;
+const ubar=(p,good)=>{const c=good?'var(--teal)':p>=.95?'var(--red)':p>=.85?'var(--orange)':'var(--teal)';return `<div class="ub">${pbar(p*100,c)}<span>${pct(p)}</span></div>`};
+const cn=c=>`<button class="lnk" onclick="event.stopPropagation();open360('${c.id}')">${esc(c.n)}</button>${c.off?' <span class="tag t-pu">Offshore</span>':''}`;
+function nice(m){if(m<=0)return 1;const s=m/4,p=Math.pow(10,Math.floor(Math.log10(s))),f=s/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p*4}
+const fmtAx=v=>Math.abs(v)>=1000?(v/1000).toFixed(v%1000?1:0)+'k':+v.toFixed(2);
+const lgd=a=>`<div class="lg">${a.map(x=>`<span><i style="background:${x[1]}"></i>${x[0]}</span>`).join('')}</div>`;
+function bars(o){
+  const W=o.w||600,H=o.h||230,pl=o.rot?104:40,pr=8,pt=16,pb=o.rot?50:26,n=o.labels.length,ser=o.series;
+  const totals=o.labels.map((_,i)=>o.stack?ser.reduce((s,x)=>s+x.v[i],0):Math.max(...ser.map(x=>x.v[i])));
+  const max=nice(Math.max(...totals,o.target||0)*1.1);
+  const ih=H-pt-pb,gw=(W-pl-pr)/n,bw=o.stack?gw*.55:Math.min(gw*.72/ser.length,46);
+  const y=v=>pt+ih-v/max*ih;
+  let g='';for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text class="axis" x="${pl-5}" y="${yy+3}" text-anchor="end">${fmtAx(v)}</text>`}
+  let b='';o.labels.forEach((l,i)=>{const x0=pl+i*gw+(gw-(o.stack?bw:bw*ser.length))/2;let acc=0;
+    const ck=o.click?` class="ck" onclick="${o.click(i)}"`:'';
+    ser.forEach((s,j)=>{const v=s.v[i];const h=Math.max(v/max*ih,0);const x=o.stack?x0:x0+j*bw;const yy=o.stack?y(acc+v):y(v);if(o.stack)acc+=v;
+      b+=`<rect${ck} x="${x}" y="${yy}" width="${bw-(o.stack?0:3)}" height="${h}" rx="2" fill="${s.c}"><title>${esc(s.n)} · ${esc(l)}: ${o.fmt?o.fmt(v):v}</title></rect>`;
+      if(o.vlab&&!o.stack)b+=`<text class="vlab" x="${x+(bw-3)/2}" y="${yy-4}" text-anchor="middle">${o.fmt?o.fmt(v):v}</text>`;});
+    if(o.stack&&o.vlab)b+=`<text class="vlab" x="${x0+bw/2}" y="${y(acc)-4}" text-anchor="middle">${o.fmt?o.fmt(acc):+acc.toFixed(2)}</text>`;
+    const lx=pl+i*gw+gw/2;b+=o.rot?`<text class="axis" transform="translate(${lx},${H-pb+12}) rotate(-28)" text-anchor="end">${esc(l)}</text>`:`<text class="axis" x="${lx}" y="${H-8}" text-anchor="middle">${esc(l)}</text>`});
+  if(o.target){const yy=y(o.target);b+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--pink)" stroke-dasharray="5 4" stroke-width="1.5"/><text class="axis" x="${W-pr}" y="${yy-4}" text-anchor="end" style="fill:var(--pink)">${o.tlab||'Target '+o.target}</text>`}
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||'Bar chart')}">${g}${b}</svg></div>`;
+}
+function smooth(pts){if(pts.length<2)return '';let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+  d+=` C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6},${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6},${p2[0]} ${p2[1]}`}return d}
+function lines(o){
+  const W=o.w||600,H=o.h||230,pl=40,pr=30,pt=16,pb=26,n=o.labels.length;
+  const all=o.series.flatMap(s=>s.v).concat(o.target?[o.target]:[]);
+  const lo=o.min!=null?o.min:0,hi=o.max!=null?o.max:nice(Math.max(...all)*1.1);
+  const ih=H-pt-pb,x=i=>pl+(n===1?0:i*(W-pl-pr)/(n-1)),y=v=>pt+ih-(v-lo)/(hi-lo)*ih;
+  let g='';for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text class="axis" x="${pl-5}" y="${yy+3}" text-anchor="end">${fmtAx(v)}</text>`}
+  o.labels.forEach((l,i)=>g+=`<text class="axis" x="${x(i)}" y="${H-8}" text-anchor="middle">${l}</text>`);
+  let s='';o.series.forEach((se,k)=>{const pts=se.v.map((v,i)=>[x(i),y(v)]);const d=smooth(pts);
+    if(o.area&&k===0)s+=`<path d="${d} L${pts[pts.length-1][0]} ${pt+ih} L${pts[0][0]} ${pt+ih}Z" fill="${se.fill||'var(--teal-s)'}"/>`;
+    s+=`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="2"/>`+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--card)" stroke="${se.c}" stroke-width="1.6"><title>${esc(se.n)} · ${o.labels[i]}: ${o.fmt?o.fmt(se.v[i]):se.v[i]}</title></circle>`).join('')});
+  if(o.target){const yy=y(o.target);s+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--pink)" stroke-dasharray="5 4" stroke-width="1.5"/><text class="axis" x="${W-pr}" y="${yy-4}" text-anchor="end" style="fill:var(--pink)">${o.tlab||'Target'}</text>`}
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||'Line chart')}">${g}${s}</svg></div>`;
+}
+function donut(segs,center,sub,fmtv){const tot=segs.reduce((a,b)=>a+b[1],0)||1;let acc=0;
+  const cg=segs.map(s=>{const a=acc;acc+=s[1]/tot*360;return `${s[2]} ${a}deg ${acc}deg`}).join(',');
+  return `<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${cg})"><b>${center}<small>${sub||''}</small></b></div>
+    <div class="lgv" style="min-width:180px">${segs.map(s=>{const inner=`<i style="background:${s[2]}"></i>${s[0]}<b>${fmtv?fmtv(s[1]):s[1]} <span class="mut" style="font-weight:400">(${Math.round(s[1]/tot*100)}%)</span></b>`;return s[3]?`<button onclick="${s[3]}" title="Drill down">${inner}</button>`:`<div>${inner}</div>`}).join('')}</div></div>`}
+const NUMC=['var(--purple)','var(--blue)','var(--green)','var(--orange)','var(--pink)'];
+function hbars(rows,fmtv){const m=Math.max(...rows.map(r=>r[1]))||1;
+  return rows.map((r,i)=>`<div class="hb ${r[2]?'click':''}" ${r[2]?`role="button" tabindex="0" onclick="${r[2]}" onkeydown="if(event.key==='Enter')${r[2]}"`:''}><span class="num" style="background:${NUMC[i%5]}">${i+1}</span><span>${esc(r[0])}</span><span class="n">${fmtv?fmtv(r[1]):r[1]}</span><span class="bar"><i style="width:${r[1]/m*100}%"></i></span></div>`).join('')}
+
+/* ============================== DERIVED METRICS ============================== */
+const accO=c=>sum(Object.entries(c.acc),([k,v])=>toO(k,v));
+const fcyO=c=>sum(Object.entries(c.acc).filter(([k])=>k!=='OMR'),([k,v])=>toO(k,v));
+const npShare=c=>sum(Object.values(c.fx.np),v=>v);
+const npVol=c=>c.fx.base*npShare(c);
+const fxIncK=c=>c.fx.base*(sum(Object.entries(c.fx.np),([k,v])=>v*SPREAD[k])+(1-npShare(c))*.0008);   /* OMR K per month */
+function payChg(c){const so=Math.round(c.pay.o*.55),lo=c.pay.o-so,si=Math.round(c.pay.i*.35);return {so,lo,si,li:c.pay.i-si,swiftOut:so*8,localOut:lo*.5,swiftIn:si*3}}
+const payChgK=c=>{const p=payChg(c);return (p.swiftOut+p.localOut+p.swiftIn)/1000};
+const tradeComK=c=>(c.tr.lc*10/12)+(c.tr.bg*12/12)+(c.tr.ib*2.5/12);  /* LC 1.0% p.a., BG 1.2% p.a., bills 0.25% p.a. on OMR M → K per month */
+const cmFeeK=c=>.15+Object.keys(c.acc).length*.08;
+const feeK=c=>fxIncK(c)+payChgK(c)+tradeComK(c)+cmFeeK(c);
+const loanO=l=>toO(l.ccy,l.amt);
+const allLoans=()=>CL.flatMap(c=>c.loans.map((l,i)=>({...l,c,lid:c.id+'-L'+(i+1),o:loanO(l)})));
+const fcyLoans=()=>allLoans().filter(l=>l.ccy!=='OMR');
+const loanCat=l=>/Working|Overdraft/.test(l.t)?'Working capital':/Trade loan/.test(l.t)?'Trade loans':'Term & project';
+const yrs=l=>{const [y,m]=l.mat.split('-').map(Number);return (y+m/12)-(2026+11/12)};
+function hedgeRec(l){
+  const un=1-(l.h||0);
+  if(un<=0.001) return {p:'Fully hedged',why:'Covered by existing swap.',prio:0};
+  if(PEG.includes(l.ccy)) return /SOFR|floating/i.test(l.rate)?{p:'Interest rate swap (SOFR → fixed)',why:'USD is pegged to OMR, so the FX risk is small; the open risk is the floating rate.',prio:1}:{p:'No hedge needed',why:'Pegged currency, fixed rate.',prio:0};
+  return yrs(l)>2?{p:`Cross-currency swap ${l.ccy}/OMR`,why:`${l.ccy} is not pegged to OMR; ${yrs(l).toFixed(1)} years remaining suits a CCS.`,prio:3}:{p:`FX forward strip ${l.ccy}/OMR`,why:`Short remaining tenor (${Math.max(yrs(l),0).toFixed(1)} yrs): forwards matched to repayments.`,prio:2};
+}
+const util=c=>c.fx.lim?c.fx.util/c.fx.lim:null;
+const cap=c=>c.fx.flows?c.fx.base/c.fx.flows:0;
+const d30=c=>(c.fx.l30-c.fx.base)/c.fx.base;
+const d60=c=>((c.fx.l30+c.fx.p30)/2-c.fx.base)/c.fx.base;
+const tradeGapK=c=>c.tr.tf*(1-c.tr.cap);
+const leakRows=()=>CL.flatMap(c=>Object.entries(c.rem).map(([k,out])=>({c,ccy:k,held:c.acc[k]||0,out,outO:toO(k,out),lostK:toO(k,out)*1000*SPREAD[k]*4})));
+const nonPegTrig=c=>npVol(c)>=150&&c.fx.str<.2;
+
+/* ============================== STATE ============================== */
+const S={tab:'mgmt',sub:{funded:'port',nf:'port',fee:'inc',acc:'cif'},win:30,fl:{},c360:null,t360:'sum',h360:'Funded',leads:[],notes:{},lseq:1,refreshed:'12:02'};
+const TABS=[['mgmt','Management Dashboard'],['funded','Funded'],['nf','Non-Funded'],['fee','Fee-Based'],['acc','Accounts & FCY Positions'],['leads','Leads & Actions']];
+const SUBS={funded:[['port','Funded portfolio'],['hedge','FCY loan hedging']],nf:[['port','Non-funded portfolio'],['tfx','Trade finance FX cross-sell'],['lim','FX limit optimisation']],
+  fee:[['inc','Fee income'],['np','Non-pegged currency penetration'],['leak','FCY leakage & remittance'],['drop','FX flow droppers']],acc:[['cif','CIF-level FCY positions'],['off','Offshore entity tracking']]};
+function go(t,sub){S.tab=t;if(sub)S.sub[t]=sub;S.fl={};render();window.scrollTo({top:0})}
+function goSub(s){S.sub[S.tab]=s;S.fl={};render()}
+function setFl(k,v){S.fl[k]=S.fl[k]===v?null:v;render()}
+const chips=()=>{const e=Object.entries(S.fl).filter(([,v])=>v);return e.length?`<div class="row" style="margin-bottom:10px">${e.map(([k,v])=>`<span class="chip">${esc(v)} <button aria-label="Remove filter" onclick="setFl('${k}','${esc(v)}')">×</button></span>`).join('')}<button class="lnk" style="font-size:12px" onclick="S.fl={};render()">Clear</button></div>`:''};
+
+/* ============================== LEADS / ACTIONS ============================== */
+function addLead(o){const id='L'+String(S.lseq++).padStart(3,'0');S.leads.unshift({id,status:'Assigned',created:'16/11/2026',...o});return id}
+const leadFor=(cu,type,ref)=>S.leads.find(l=>l.cu===cu&&l.type===type&&(ref?l.ref===ref:true)&&!/Closed/.test(l.status));
+function autoRun(){
+  CL.forEach(c=>{const d=S.win===30?d30(c):d60(c);
+    if(d<=-.2&&!leadFor(c.id,'FX retention'))addLead({cu:c.id,type:'FX retention',prod:'Retention call + pricing review',val:(c.fx.base-c.fx.l30)/1000,owner:c.dl,status:'Auto-assigned',due:'2026-11-18',src:`FX flow droppers (${S.win}d)`,created:'16/11/2026 06:00 · auto-run',note:`FX volume ${Math.round(d*100)}% vs 12-month baseline.${c.fx.why?' '+c.fx.why:''}`});
+    if(nonPegTrig(c)&&!leadFor(c.id,'Hedging prompt'))addLead({cu:c.id,type:'Hedging prompt',prod:'Move from spot to forwards / options',val:npVol(c)*3/1000,owner:ME,status:'Prompted',due:'2026-11-23',src:'Non-pegged penetration',created:'16/11/2026 06:00 · auto-run',note:`${fk(npVol(c))}/month in non-pegged currencies, ${pct(c.fx.str)} structured.`});
+  });
+  if($('actCt'))$('actCt').textContent=S.leads.filter(l=>!/Won|Closed/.test(l.status)).length;
+}
+const KIND={
+ hedge:{type:'FX hedge',src:'FCY loan hedging',team:'FX Sales'},
+ retention:{type:'FX retention',src:'FX flow droppers',team:'FX Dealer'},
+ fxline:{type:'New FX line',src:'FX limit scoping',team:'Facility Specialist RM'},
+ limitup:{type:'FX limit enhancement',src:'FX limit optimisation',team:'Facility Specialist RM'},
+ tradefx:{type:'Trade FX capture',src:'Trade finance FX cross-sell',team:'FX Sales'},
+ np:{type:'Hedging prompt',src:'Non-pegged penetration',team:'FX Sales'},
+ tm:{type:'Treasury management model',src:'FCY leakage & remittance',team:'Transaction Banking'}
+};
+function openAction(kind,cu,ref){
+  const c=cl(cu),K=KIND[kind];let prod='',val=0,owner=FXS,note='',prods=[];
+  if(kind==='hedge'){const l=allLoans().find(x=>x.lid===ref),r=hedgeRec(l);prod=r.p;prods=[r.p,`FX forward strip ${l.ccy}/OMR`,`Cross-currency swap ${l.ccy}/OMR`,'Interest rate swap (SOFR → fixed)','Participating forward'];val=l.o*(1-(l.h||0));note=`${l.t} ${nat(l.ccy,l.amt)}, ${pct(1-(l.h||0))} unhedged, matures ${l.mat}. ${r.why}`}
+  if(kind==='retention'){prod='Retention call + pricing review';prods=[prod,'Preferential rate for 90 days','Online FX booking enablement'];val=(c.fx.base-c.fx.l30)/1000;owner=c.dl;note=`Volume ${Math.round(d30(c)*100)}% (30d) / ${Math.round(d60(c)*100)}% (60d) vs baseline ${fk(c.fx.base)}/month.${c.fx.why?' '+c.fx.why:''}`}
+  if(kind==='fxline'){prod='FX pre-settlement line';prods=[prod,'FX + derivatives line (ISDA/GMRA)'];val=c.fx.flows*3/1000;owner=c.fsr;note=`${fk(c.fx.flows)}/month underlying FCY flows and no sanctioned FX line. Suggested notional ≈ 3 months of flows.`}
+  if(kind==='limitup'){prod='FX line enhancement';prods=[prod,'Temporary excess (90 days)'];val=c.fx.lim*.5;owner=c.fsr;note=`FX line ${fm(c.fx.lim)} is ${pct(util(c))} utilised.`}
+  if(kind==='tradefx'){prod='Capture FX on LC / BG / bill settlements';prods=[prod,'Forward cover on LC maturities','Auto-conversion on import bill payment'];val=tradeGapK(c)*12/1000;note=`Trade FCY ${fk(c.tr.tf)}/month (${c.tr.ccy}); only ${pct(c.tr.cap)} converted with us.`}
+  if(kind==='np'){prod='Move from spot to forwards / options';prods=[prod,'Participating forward','Range forward (zero-cost collar)','FX options'];val=npVol(c)*3/1000;note=`${fk(npVol(c))}/month in ${Object.keys(c.fx.np).join(', ')}; ${pct(c.fx.str)} structured today.`}
+  if(kind==='tm'){prod='FCY treasury management package (flat fee)';prods=[prod,'Multi-currency account + preferential conversion','Payment factory / netting'];val=sum(leakRows().filter(r=>r.c.id===cu),r=>r.outO);owner=TBS;note=`Remitting ${leakRows().filter(r=>r.c.id===cu).map(r=>nat(r.ccy,r.out)).join(' and ')} out without conversion (90 days).`}
+  const owners=Object.keys(TEAM);
+  $('modal').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><b>${K.type} · ${esc(c.n)}</b><button class="xbtn" aria-label="Close" onclick="closeModal()">×</button></div>
+   <p class="mut" style="font-size:12px;margin-bottom:10px">Source: ${K.src}. Routed to ${K.team}.</p>
+   <div class="mf">
+    <div><label for="aP">Product / action</label><select id="aP" class="sel inp">${prods.map(p=>`<option ${p===prod?'selected':''}>${esc(p)}</option>`).join('')}</select></div>
+    <div class="two"><div><label for="aV">Value (OMR M)</label><input id="aV" class="search inp" type="number" step="0.01" value="${val.toFixed(2)}"></div>
+      <div><label for="aD">Due (Sun–Thu)</label><input id="aD" class="search inp" type="date" value="2026-11-19" min="2026-11-16"></div></div>
+    <div><label for="aO">Assign to</label><select id="aO" class="sel inp">${owners.map(o=>`<option ${o===owner?'selected':''} value="${o}">${o} · ${TEAM[o]}</option>`).join('')}</select></div>
+    <div><label for="aN">Context for the assignee</label><textarea id="aN" class="search">${esc(note)}</textarea></div>
+    <div class="row" style="justify-content:flex-end"><button class="b" onclick="closeModal()">Cancel</button><button class="b b-lime" onclick="saveAction('${kind}','${cu}','${ref||''}')">Create &amp; assign</button></div>
+   </div>`;
+  $('modal').classList.add('open');$('mscrim').classList.add('open');
+}
+function saveAction(kind,cu,ref){
+  const d=$('aD').value,w=d?new Date(d+'T00:00:00Z').getUTCDay():0;
+  if(w===5||w===6){toast('Friday and Saturday are the weekend in Oman. Pick Sunday to Thursday.');return}
+  const owner=$('aO').value;
+  addLead({cu,type:KIND[kind].type,prod:$('aP').value,val:+$('aV').value||0,owner,due:d,src:KIND[kind].src,ref:ref||null,note:$('aN').value});
+  closeModal();autoRun();toast(`${KIND[kind].type} assigned to ${owner}`);render();if(S.c360)render360();
+}
+function closeModal(){$('modal').classList.remove('open');$('mscrim').classList.remove('open')}
+const actBtn=(kind,cu,ref,label)=>{const ex=S.leads.find(l=>l.cu===cu&&l.type===KIND[kind].type&&(ref?l.ref===ref:true));
+  return ex?`<button class="lnk" style="font-size:11.5px" onclick="event.stopPropagation();go('leads')" title="${esc(ex.owner)}">${ex.status} · ${ex.owner.split(' ')[0]}</button>`:`<button class="b b-sm" onclick="event.stopPropagation();openAction('${kind}','${cu}','${ref||''}')">${label}</button>`};
+
+/* ============================== TAB: MANAGEMENT ============================== */
+function vMgmt(){
+  const bal=sum(CL,accO),nAcc=sum(CL,c=>Object.keys(c.acc).length),vb=sum(VOS,v=>v[3]);
+  const pi=sum(CL,c=>c.pay.i),po=sum(CL,c=>c.pay.o),piv=sum(CL,c=>c.pay.iv),pov=sum(CL,c=>c.pay.ov);
+  const chg=sum(CL,payChgK),wv=sum(CL,c=>payChgK(c)*c.waive);
+  const pc=CL.map(payChg),so=sum(pc,p=>p.so),lo=sum(pc,p=>p.lo),si=sum(pc,p=>p.si),li=sum(pc,p=>p.li);
+  const funded=sum(allLoans(),l=>l.o),nf=sum(CL,c=>c.tr.lc+c.tr.bg+c.tr.ib),fee=sum(CL,feeK),fxv=sum(CL,c=>c.fx.l30);
+  const byCcy={};CL.forEach(c=>Object.entries(c.acc).forEach(([k,v])=>byCcy[k]=(byCcy[k]||0)+toO(k,v)));
+  const ccyS=Object.entries(byCcy).sort((a,b)=>b[1]-a[1]);
+  const top=[...CL].sort((a,b)=>accO(b)-accO(a)).slice(0,8);
+  const chgT=[['Outward SWIFT',sum(pc,p=>p.swiftOut)/1000],['Outward local (ACH/RTGS)',sum(pc,p=>p.localOut)/1000],['Inward SWIFT',sum(pc,p=>p.swiftIn)/1000],['Trade commissions',sum(CL,tradeComK)],['Account & cash management',sum(CL,cmFeeK)]];
+  return `<div class="tiles">
+    ${tile('Total CIFs',CL.length,'users','var(--teal-s)','var(--teal-i)',`${CL.filter(c=>c.off).length} offshore · ${CL.filter(c=>!c.off).length} onshore`,"go('acc','cif')")}
+    ${tile('Total accounts',nAcc,'wallet','var(--blue-s)','var(--blue)',`${nAcc-CL.filter(c=>c.acc.OMR).length} FCY accounts`,"go('acc','cif')")}
+    ${tile('Account balances',fm(bal),'coin','var(--green-s)','var(--green)',`${pct(sum(CL,fcyO)/bal)} in foreign currency`,"go('acc','cif')")}
+    ${tile('Vostro accounts',VOS.length,'bank','var(--purple-s)','var(--purple)',`${fm(vb)} · ${VOS.length} correspondents`,"document.getElementById('vos').scrollIntoView({behavior:'smooth'})")}
+    ${tile('Incoming payments (30d)',pi.toLocaleString('en-US'),'in','var(--teal-s)','var(--teal-i)',fm(piv))}
+    ${tile('Outgoing payments (30d)',po.toLocaleString('en-US'),'out','var(--pink-s)','var(--pink-i)',fm(pov))}
+    ${tile('Payment charges (30d)',fk(chg),'coin','var(--yellow-s)','var(--yellow-i)',`${fk(chg-wv)} collected after waivers`)}
+    ${tile('Charges waived (30d)',fk(wv),'cut','var(--red-s)','var(--red)',`${pct(wv/chg)} of charges`)}
+  </div>
+  <div class="tiles">
+    ${tile('Funded outstanding',fm(funded),'loan','var(--blue-s)','var(--blue)',`${fcyLoans().length} FCY loans`,"go('funded','port')")}
+    ${tile('Non-funded outstanding',fm(nf),'shield','var(--orange-s)','var(--orange)','LC · BG · import bills',"go('nf','port')")}
+    ${tile('Fee income (30d)',fk(fee),'chart','var(--green-s)','var(--green)','FX · payments · trade · cash mgmt',"go('fee','inc')")}
+    ${tile('FX volume with us (30d)',fk(fxv),'swap','var(--teal-s)','var(--teal-i)',`${pct(fxv/sum(CL,c=>c.fx.flows))} of underlying FCY flows`,"go('fee','np')")}
+  </div>
+  <div class="g g-2-1">
+    <div class="card"><h3>Incoming vs outgoing payments <small>count by month</small></h3>
+      ${bars({labels:MON,series:[{n:'Incoming',c:'var(--teal)',v:MF.map(f=>Math.round(pi*f))},{n:'Outgoing',c:'var(--pink)',v:MF.map(f=>Math.round(po*f))}],vlab:true,w:760,h:250,aria:'Payments trend'})}
+      ${lgd([['Incoming','var(--teal)'],['Outgoing','var(--pink)']])}</div>
+    <div class="card"><h3>Balances by currency <small>OMR equivalent</small></h3>${donut(ccyS.map(([k,v])=>[k,v,CC[k],`go('acc','cif');S.fl.ccy='${k}';render()`]),fm(bal).replace('OMR ',''),'OMR',v=>v.toFixed(2)+' M')}</div>
+  </div>
+  <div class="g g3 mt">
+    <div class="card"><h3>Payment mix <small>last 30 days</small></h3>${donut([['Outward SWIFT',so,'var(--pink)'],['Outward local',lo,'var(--orange)'],['Inward SWIFT',si,'var(--blue)'],['Inward local',li,'var(--teal)']],(pi+po).toLocaleString('en-US'),'payments')}</div>
+    <div class="card"><h3>Charges by type <small>OMR K · last 30 days</small></h3>${hbars(chgT.map(r=>[r[0],r[1]]),v=>v.toFixed(2)+' K')}<p class="cap">SWIFT outward OMR 8 · local OMR 0.500 · SWIFT inward OMR 3 per item (demo tariff).</p></div>
+    <div class="card"><h3>Top clients by balance <small>click to open Corporate 360</small></h3>${hbars(top.map(c=>[shortN(c.n),accO(c),`open360('${c.id}')`]),v=>v.toFixed(2)+' M')}</div>
+  </div>
+  <div class="card mt"><h3>Client payments &amp; charges <small>last 30 days · click a row for Corporate 360</small></h3><div class="tw"><table>
+    <thead><tr><th>Client</th><th>CIF</th><th class="n">Balance</th><th class="n">Incoming</th><th class="n">Incoming value</th><th class="n">Outgoing</th><th class="n">Outgoing value</th><th class="n">Charges</th><th class="n">Waived</th></tr></thead>
+    <tbody>${[...CL].sort((a,b)=>(b.pay.i+b.pay.o)-(a.pay.i+a.pay.o)).map(c=>`<tr class="click" tabindex="0" onclick="open360('${c.id}')"><td>${cn(c)}</td><td>${c.cif}</td><td class="n">${fm(accO(c))}</td><td class="n">${c.pay.i}</td><td class="n">${fm(c.pay.iv)}</td><td class="n">${c.pay.o}</td><td class="n">${fm(c.pay.ov)}</td><td class="n">${fk(payChgK(c))}</td><td class="n">${c.waive?pct(c.waive):'—'}</td></tr>`).join('')}
+    <tr class="tot"><td>Total</td><td></td><td class="n">${fm(bal)}</td><td class="n">${pi}</td><td class="n">${fm(piv)}</td><td class="n">${po}</td><td class="n">${fm(pov)}</td><td class="n">${fk(chg)}</td><td class="n">${fk(wv)}</td></tr></tbody></table></div></div>
+  <div class="card mt" id="vos"><h3>Vostro accounts <small>correspondent banks holding accounts with us · bank-level view shared from FI desk</small></h3>
+    <div class="g g2"><div>${bars({labels:VOS.map(v=>v[2]),series:[{n:'Balance (OMR M)',c:'var(--purple)',v:VOS.map(v=>v[3])}],vlab:true,w:620,h:380,aria:'Vostro balances'})}<p class="cap">Balance by account currency, OMR M.</p></div>
+    <div class="tw"><table><thead><tr><th>Correspondent</th><th>Country</th><th>Ccy</th><th class="n">Balance</th><th class="n">Incoming (30d)</th><th class="n">Outgoing (30d)</th></tr></thead>
+    <tbody>${VOS.map(v=>`<tr><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td><td class="n">${fm(v[3])}</td><td class="n">${v[4]}</td><td class="n">${v[5]}</td></tr>`).join('')}
+    <tr class="tot"><td>${VOS.length} accounts</td><td></td><td></td><td class="n">${fm(vb)}</td><td class="n">${sum(VOS,v=>v[4])}</td><td class="n">${sum(VOS,v=>v[5])}</td></tr></tbody></table></div></div></div>`;
+}
+
+/* ============================== TAB: FUNDED ============================== */
+function vFundedPort(){
+  const L=allLoans(),tot=sum(L,l=>l.o),f=S.fl;
+  const cats=['Term & project','Working capital','Trade loans'],catC=['var(--blue)','var(--teal)','var(--orange)'];
+  const byC={};L.forEach(l=>byC[l.ccy]=(byC[l.ccy]||0)+l.o);
+  const yrsL=['2027','2028','2029','2030','2031','2032+'];const yv=yrsL.map(y=>sum(L.filter(l=>{const yy=+l.mat.slice(0,4);return y==='2032+'?yy>=2032:yy===+y}),l=>l.o));
+  const rows=L.filter(l=>(!f.cat||loanCat(l)===f.cat)&&(!f.ccy||l.ccy===f.ccy)&&(!f.yr||(f.yr==='2032+'?+l.mat.slice(0,4)>=2032:l.mat.startsWith(f.yr))));
+  return `<div class="tiles">
+    ${tile('Funded outstanding',fm(tot),'loan','var(--blue-s)','var(--blue)',`${L.length} facilities · ${new Set(L.map(l=>l.c.id)).size} clients`)}
+    ${tile('FCY loans',fm(sum(fcyLoans(),l=>l.o)),'globe','var(--teal-s)','var(--teal-i)',`${pct(sum(fcyLoans(),l=>l.o)/tot)} of funded book`,"goSub('hedge')")}
+    ${tile('Unhedged non-pegged FCY',fm(sum(fcyLoans().filter(l=>!PEG.includes(l.ccy)),l=>l.o*(1-(l.h||0)))),'alert','var(--red-s)','var(--red)','EUR · GBP · CNY exposure',"goSub('hedge')")}
+    ${tile('Maturing in 2027',fm(yv[0]),'flag','var(--yellow-s)','var(--yellow-i)','Renewal pipeline for facility RMs',`setFl('yr','2027')`)}
+  </div>
+  <div class="g g3">
+    <div class="card"><h3>By product <small>click to filter</small></h3>${donut(cats.map((k,i)=>[k,sum(L.filter(l=>loanCat(l)===k),l=>l.o),catC[i],`setFl('cat','${k}')`]),fm(tot).replace('OMR ',''),'OMR',v=>v.toFixed(2)+' M')}</div>
+    <div class="card"><h3>By currency <small>OMR equivalent · click to filter</small></h3>${donut(Object.entries(byC).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,CC[k],`setFl('ccy','${k}')`]),Object.keys(byC).length,'currencies',v=>v.toFixed(2)+' M')}</div>
+    <div class="card"><h3>Maturity ladder <small>OMR M · click a bar</small></h3>${bars({labels:yrsL,series:[{n:'Outstanding',c:'var(--blue)',v:yv.map(v=>+v.toFixed(2))}],vlab:true,h:220,click:i=>`setFl('yr','${yrsL[i]}')`,aria:'Maturity ladder'})}</div>
+  </div>
+  <div class="card mt"><h3>Funded facilities <small>${rows.length} of ${L.length}</small></h3>${chips()}<div class="tw"><table>
+    <thead><tr><th>Client</th><th>Facility</th><th>Ccy</th><th class="n">Outstanding (native)</th><th class="n">OMR equiv.</th><th>Pricing</th><th>Maturity</th><th>Hedge</th><th>Facility RM</th></tr></thead>
+    <tbody>${rows.sort((a,b)=>b.o-a.o).map(l=>`<tr class="click" tabindex="0" onclick="open360('${l.c.id}','hold')"><td>${cn(l.c)}</td><td>${l.t}</td><td>${l.ccy}</td><td class="n">${nat(l.ccy,l.amt)}</td><td class="n">${fm(l.o)}</td><td>${l.rate}</td><td>${l.mat}</td><td>${l.ccy==='OMR'?'<span class="mut">n/a</span>':l.h>=1?'<span class="tag t-g">100%</span>':l.h>0?`<span class="tag t-y">${pct(l.h)}</span>`:'<span class="tag t-r">0%</span>'}</td><td>${l.c.fsr}</td></tr>`).join('')}
+    <tr class="tot"><td colspan="4">Total</td><td class="n">${fm(sum(rows,l=>l.o))}</td><td colspan="4"></td></tr></tbody></table></div></div>`;
+}
+function vHedge(){
+  const F=fcyLoans(),f=S.fl;const tot=sum(F,l=>l.o),un=sum(F,l=>l.o*(1-(l.h||0)));
+  const ccys=[...new Set(F.map(l=>l.ccy))];
+  const rows=F.filter(l=>!f.ccy||l.ccy===f.ccy).sort((a,b)=>hedgeRec(b).prio-hedgeRec(a).prio||b.o*(1-(b.h||0))-a.o*(1-(a.h||0)));
+  const npUn=sum(F.filter(l=>!PEG.includes(l.ccy)),l=>l.o*(1-(l.h||0)));
+  const notes=Object.entries(S.notes).flatMap(([k,a])=>a.map(n=>({...n,lid:k}))).sort((a,b)=>b.t.localeCompare(a.t));
+  const stat=l=>{const ld=S.leads.find(x=>x.ref===l.lid);return ld?ld.status:(hedgeRec(l).prio?'Identified':'—')};
+  return `<div class="note n-b">Shared view · Primary RM (${ME}) and FX Sales (${FXS}) both see this page, edit pitch status and add notes. Facility RMs have read access.</div>
+  <div class="tiles">
+    ${tile('Active FCY loans',F.length,'globe','var(--teal-s)','var(--teal-i)',`${new Set(F.map(l=>l.c.id)).size} clients`)}
+    ${tile('FCY outstanding',fm(tot),'loan','var(--blue-s)','var(--blue)',`${pct(1-un/tot)} hedged`)}
+    ${tile('Unhedged',fm(un),'alert','var(--orange-s)','var(--orange)','all FCY loans')}
+    ${tile('Unhedged non-pegged',fm(npUn),'target','var(--red-s)','var(--red)',`5% adverse move ≈ ${fm(npUn*.05)}`)}
+  </div>
+  <div class="g g-2-1">
+    <div class="card"><h3>Hedged vs unhedged by currency <small>OMR M · click a bar</small></h3>
+      ${bars({labels:ccys,series:[{n:'Hedged',c:'var(--teal)',v:ccys.map(k=>+sum(F.filter(l=>l.ccy===k),l=>l.o*(l.h||0)).toFixed(2))},{n:'Unhedged',c:'var(--pink)',v:ccys.map(k=>+sum(F.filter(l=>l.ccy===k),l=>l.o*(1-(l.h||0))).toFixed(2))}],stack:true,vlab:true,w:700,h:240,click:i=>`setFl('ccy','${ccys[i]}')`,aria:'Hedge by currency'})}
+      ${lgd([['Hedged','var(--teal)'],['Unhedged','var(--pink)']])}
+      <p class="cap">USD loans carry little FX risk because OMR is pegged to USD; the useful hedge there is an interest rate swap. EUR, GBP and CNY loans carry real FX risk.</p></div>
+    <div class="card notes"><h3>Joint notes <small>RM + FX Sales</small></h3>
+      ${notes.slice(0,5).map(n=>`<div class="nt ${n.who===FXS?'fx':''}"><div class="m">${n.who} · ${n.t} · ${n.lid}</div>${esc(n.m)}</div>`).join('')||'<p class="mut">No notes yet.</p>'}
+      <div class="mf mt"><select id="nL" class="sel" aria-label="Loan">${F.filter(l=>(l.h||0)<1).map(l=>`<option value="${l.lid}">${l.lid} · ${shortN(l.c.n)} ${l.ccy}</option>`).join('')}</select>
+      <div class="row"><select id="nW" class="sel" aria-label="Author"><option>${ME}</option><option>${FXS}</option></select><input id="nM" class="search" placeholder="Add a note" style="flex:1"><button class="b b-lime" onclick="addNote()">Post</button></div></div></div>
+  </div>
+  <div class="card mt"><h3>FCY loan register &amp; hedge recommendations <small>${rows.length} loans</small></h3>${chips()}<div class="tw"><table>
+    <thead><tr><th>Loan</th><th>Client</th><th>Ccy</th><th class="n">Outstanding</th><th class="n">OMR equiv.</th><th>Hedged</th><th class="n">Unhedged (OMR)</th><th>Rate</th><th>Maturity</th><th>Recommended</th><th>Status</th><th></th></tr></thead>
+    <tbody>${rows.map(l=>{const r=hedgeRec(l);return `<tr class="click" tabindex="0" onclick="open360('${l.c.id}','fx')"><td class="nw">${l.lid}</td><td>${cn(l.c)}</td><td>${l.ccy}${PEG.includes(l.ccy)?' <span class="tag t-n">pegged</span>':''}</td><td class="n">${nat(l.ccy,l.amt)}</td><td class="n">${fm(l.o)}</td><td>${ubar(l.h||0,1)}</td><td class="n">${fm(l.o*(1-(l.h||0)))}</td><td>${l.rate}</td><td>${l.mat}</td><td><b style="font-weight:500">${r.p}</b><div class="mut" style="font-size:11px">${r.why}</div></td><td>${stat(l)}</td><td>${r.prio?actBtn('hedge',l.c.id,l.lid,'Pitch hedge'):''}</td></tr>`}).join('')}</tbody></table></div></div>`;
+}
+function npCell(c){if(!nonPegTrig(c))return '<span class="mut">—</span>';const l=leadFor(c.id,'Hedging prompt');
+  if(l&&l.owner===ME)return `<span class="tag t-p">Prompted</span> <button class="b b-sm" onclick="event.stopPropagation();handoff('${l.id}')">Send to FX Sales</button>`;
+  return actBtn('np',c.id,null,'Pitch hedging')}
+function handoff(id){const l=S.leads.find(x=>x.id===id);l.owner=FXS;l.status='Assigned';l.note=(l.note||'')+' Handed to FX Sales by Primary RM.';autoRun();toast('Prompt handed to '+FXS);render();if(S.c360)render360()}
+function addNote(){const lid=$('nL').value,m=$('nM').value.trim();if(!m)return;(S.notes[lid]=S.notes[lid]||[]).push({who:$('nW').value,t:'16/11 12:'+String(10+Object.values(S.notes).flat().length).padStart(2,'0'),m});render();toast('Note shared')}
+
+/* ============================== TAB: NON-FUNDED ============================== */
+function vNfPort(){
+  const lc=sum(CL,c=>c.tr.lc),bg=sum(CL,c=>c.tr.bg),ib=sum(CL,c=>c.tr.ib),tot=lc+bg+ib,f=S.fl;
+  const users=CL.filter(c=>c.tr.lc+c.tr.bg+c.tr.ib>0).sort((a,b)=>(b.tr.lc+b.tr.bg+b.tr.ib)-(a.tr.lc+a.tr.bg+a.tr.ib));
+  const top=users.slice(0,10);
+  const rows=users.filter(c=>!f.prod||(f.prod==='Letters of credit'?c.tr.lc:f.prod==='Bank guarantees'?c.tr.bg:c.tr.ib)>0);
+  return `<div class="tiles">
+    ${tile('Non-funded outstanding',fm(tot),'shield','var(--orange-s)','var(--orange)',`${users.length} clients`)}
+    ${tile('Letters of credit',fm(lc),'doc','var(--blue-s)','var(--blue)',`${users.filter(c=>c.tr.lc).length} clients`,"setFl('prod','Letters of credit')")}
+    ${tile('Bank guarantees',fm(bg),'shield','var(--teal-s)','var(--teal-i)',`${users.filter(c=>c.tr.bg).length} clients`,"setFl('prod','Bank guarantees')")}
+    ${tile('Import bills',fm(ib),'trade','var(--pink-s)','var(--pink-i)',`${users.filter(c=>c.tr.ib).length} clients`,"setFl('prod','Import bills')")}
+  </div>
+  <div class="g g-1-2">
+    <div class="card"><h3>Product mix <small>click to filter</small></h3>${donut([['Letters of credit',lc,'var(--blue)',"setFl('prod','Letters of credit')"],['Bank guarantees',bg,'var(--teal)',"setFl('prod','Bank guarantees')"],['Import bills',ib,'var(--pink)',"setFl('prod','Import bills')"]],tot.toFixed(1),'OMR M',v=>v.toFixed(2)+' M')}
+      <p class="cap mt">Commission ≈ ${fk(sum(CL,tradeComK))}/month (LC 1.0%, BG 1.2%, bills 0.25% p.a.).</p></div>
+    <div class="card"><h3>Top 10 clients by non-funded exposure <small>OMR M · click a bar for Corporate 360</small></h3>
+      ${bars({labels:top.map(c=>shortN(c.n).split(' ').slice(0,2).join(' ')),series:[{n:'LC',c:'var(--blue)',v:top.map(c=>c.tr.lc)},{n:'BG',c:'var(--teal)',v:top.map(c=>c.tr.bg)},{n:'Import bills',c:'var(--pink)',v:top.map(c=>c.tr.ib)}],stack:true,vlab:true,w:820,h:260,rot:true,click:i=>`open360('${top[i].id}','hold')`,aria:'Non-funded by client'})}
+      ${lgd([['LC','var(--blue)'],['BG','var(--teal)'],['Import bills','var(--pink)']])}</div>
+  </div>
+  <div class="card mt"><h3>Non-funded holdings <small>${rows.length} clients</small></h3>${chips()}<div class="tw"><table>
+    <thead><tr><th>Client</th><th class="n">LC</th><th class="n">BG</th><th class="n">Import bills</th><th class="n">Total</th><th>Trade currencies</th><th class="n">Commission / month</th><th>FX captured on trade</th><th>Facility RM</th></tr></thead>
+    <tbody>${rows.map(c=>`<tr class="click" tabindex="0" onclick="open360('${c.id}','hold')"><td>${cn(c)}</td><td class="n">${c.tr.lc?fm(c.tr.lc):'—'}</td><td class="n">${c.tr.bg?fm(c.tr.bg):'—'}</td><td class="n">${c.tr.ib?fm(c.tr.ib):'—'}</td><td class="n"><b>${fm(c.tr.lc+c.tr.bg+c.tr.ib)}</b></td><td>${c.tr.ccy}</td><td class="n">${fk(tradeComK(c))}</td><td>${ubar(c.tr.cap,1)}</td><td>${c.fsr}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function vTfx(){
+  const T=CL.filter(c=>c.tr.lc+c.tr.bg+c.tr.ib>0&&c.tr.tf>0);
+  const cand=T.filter(c=>c.tr.cap<.7).sort((a,b)=>tradeGapK(b)-tradeGapK(a));
+  const gap=sum(cand,tradeGapK);
+  const inc=sum(cand,c=>tradeGapK(c)*12*(sum(Object.entries(c.fx.np),([k,v])=>v*SPREAD[k])+(1-npShare(c))*.0008));
+  const srt=[...T].sort((a,b)=>b.tr.tf-a.tr.tf);
+  return `<div class="tiles">
+    ${tile('Trade finance clients',T.length,'trade','var(--blue-s)','var(--blue)','using LC, BG or import bills')}
+    ${tile('Trade FCY flows / month',fk(sum(T,c=>c.tr.tf)),'globe','var(--teal-s)','var(--teal-i)',`${pct(sum(T,c=>c.tr.tf*c.tr.cap)/sum(T,c=>c.tr.tf))} converted with us`)}
+    ${tile('Leads (capture < 70%)',cand.length,'target','var(--pink-s)','var(--pink-i)',`${fk(gap)}/month converted elsewhere`)}
+    ${tile('Potential FX income / year',fk(inc),'coin','var(--green-s)','var(--green)','at current spreads')}
+  </div>
+  <div class="card"><h3>Trade FCY flows: converted with us vs elsewhere <small>OMR K per month · click a bar for Corporate 360</small></h3>
+    ${bars({labels:srt.map(c=>shortN(c.n).split(' ').slice(0,2).join(' ')),series:[{n:'Converted with us',c:'var(--teal)',v:srt.map(c=>Math.round(c.tr.tf*c.tr.cap))},{n:'Converted elsewhere',c:'var(--pink)',v:srt.map(c=>Math.round(c.tr.tf*(1-c.tr.cap)))}],stack:true,vlab:true,w:1200,h:270,rot:true,click:i=>`open360('${srt[i].id}','fx')`,aria:'Trade FX capture'})}
+    ${lgd([['Converted with us','var(--teal)'],['Converted elsewhere','var(--pink)']])}</div>
+  <div class="card mt"><h3>FX Sales leads from trade finance <small>${cand.length} clients · ranked by flow converted elsewhere</small></h3><div class="tw"><table>
+    <thead><tr><th>Client</th><th>Trade products</th><th>Currencies</th><th class="n">Trade FCY / month</th><th>Captured</th><th class="n">Converted elsewhere</th><th class="n">FX income at stake / yr</th><th>Lead</th></tr></thead>
+    <tbody>${cand.map(c=>`<tr class="click" tabindex="0" onclick="open360('${c.id}','fx')"><td>${cn(c)}</td><td>${[c.tr.lc&&'LC',c.tr.bg&&'BG',c.tr.ib&&'Import bills'].filter(Boolean).join(' · ')}</td><td>${c.tr.ccy}</td><td class="n">${fk(c.tr.tf)}</td><td>${ubar(c.tr.cap,1)}</td><td class="n">${fk(tradeGapK(c))}</td><td class="n">${fk(tradeGapK(c)*12*(sum(Object.entries(c.fx.np),([k,v])=>v*SPREAD[k])+(1-npShare(c))*.0008))}</td><td>${actBtn('tradefx',c.id,null,'Send to FX Sales')}</td></tr>`).join('')}</tbody></table></div>
+    <p class="cap">Capture = trade-linked FCY converted with us ÷ total trade FCY settled (LC payments, BG-related flows, import bill settlements).</p></div>`;
+}
+function vLim(){
+  const W=CL.filter(c=>c.fx.lim>0).sort((a,b)=>util(b)-util(a));
+  const scope=CL.filter(c=>!c.fx.lim&&c.fx.flows>=300).sort((a,b)=>b.fx.flows-a.fx.flows);
+  const sanc=sum(W,c=>c.fx.lim),used=sum(W,c=>c.fx.util);
+  return `<div class="tiles t6">
+    ${tile('Sanctioned FX lines',fm(sanc),'shield','var(--blue-s)','var(--blue)',`${W.length} clients`)}
+    ${tile('Utilised',fm(used),'gauge','var(--teal-s)','var(--teal-i)',pct(used/sanc)+' overall')}
+    ${tile('Near limit (≥ 85%)',W.filter(c=>util(c)>=.85).length,'alert','var(--orange-s)','var(--orange)','enhancement candidates')}
+    ${tile('Under-used (< 30%)',W.filter(c=>util(c)<.3).length,'drop','var(--yellow-s)','var(--yellow-i)','right-size or activate')}
+    ${tile('No FX line, FCY flows ≥ 300K',scope.length,'target','var(--pink-s)','var(--pink-i)',`${fk(sum(scope,c=>c.fx.flows))}/month`)}
+    ${tile('Real-time feed','12:02','check','var(--green-s)','var(--green)','treasury limit system')}
+  </div>
+  <div class="g g-2-1">
+    <div class="card"><h3>FX line utilisation vs sanctioned <small>OMR M · click a bar</small></h3>
+      ${bars({labels:W.map(c=>shortN(c.n).split(' ').slice(0,2).join(' ')),series:[{n:'Utilised',c:'var(--teal)',v:W.map(c=>c.fx.util)},{n:'Headroom',c:'#cfd3da',v:W.map(c=>+(c.fx.lim-c.fx.util).toFixed(2))}],stack:true,w:820,h:260,rot:true,click:i=>`open360('${W[i].id}','fx')`,aria:'FX limit utilisation'})}
+      ${lgd([['Utilised','var(--teal)'],['Headroom','#cfd3da']])}</div>
+    <div class="card"><h3>Scoping: active FCY, no FX line <small>click for Corporate 360</small></h3>${hbars(scope.map(c=>[shortN(c.n),c.fx.flows,`open360('${c.id}','fx')`]),v=>fk(v).replace('OMR ',''))}
+      <p class="cap">Monthly underlying FCY flows. These clients can only deal spot with prepayment; a line lets them hedge.</p></div>
+  </div>
+  <div class="card mt"><h3>Sanctioned FX lines <small>${W.length} clients</small></h3><div class="tw"><table>
+    <thead><tr><th>Client</th><th class="n">Sanctioned</th><th class="n">Utilised</th><th>Utilisation</th><th class="n">Headroom</th><th class="n">FX volume (30d)</th><th>Facility RM</th><th>Action</th></tr></thead>
+    <tbody>${W.map(c=>`<tr class="click" tabindex="0" onclick="open360('${c.id}','fx')"><td>${cn(c)}</td><td class="n">${fm(c.fx.lim)}</td><td class="n">${fm(c.fx.util)}</td><td style="min-width:150px">${ubar(util(c))}</td><td class="n">${fm(c.fx.lim-c.fx.util)}</td><td class="n">${fk(c.fx.l30)}</td><td>${c.fsr}</td><td>${util(c)>=.85?actBtn('limitup',c.id,null,'Request enhancement'):util(c)<.3?'<span class="tag t-y">Under-used</span>':'<span class="tag t-g">OK</span>'}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card mt"><h3>Clients with FCY flows but no sanctioned FX line <small>${scope.length} clients · route to Facility Specialist RM</small></h3><div class="tw"><table>
+    <thead><tr><th>Client</th><th class="n">FCY flows / month</th><th>Main currencies</th><th class="n">FX with us / month</th><th class="n">Suggested notional line</th><th>Facility RM</th><th>Action</th></tr></thead>
+    <tbody>${scope.map(c=>`<tr class="click" tabindex="0" onclick="open360('${c.id}','fx')"><td>${cn(c)}</td><td class="n">${fk(c.fx.flows)}</td><td>${Object.keys(c.fx.np).concat(['USD']).join(' · ')}</td><td class="n">${fk(c.fx.base)}</td><td class="n">${fm(c.fx.flows*3/1000)}</td><td>${c.fsr}</td><td>${actBtn('fxline',c.id,null,'Request FX line')}</td></tr>`).join('')}</tbody></table></div>
+    <p class="cap">Suggested notional ≈ 3 months of FCY flows; credit sizing (PFE add-on) is the Facility Specialist RM's call.</p></div>`;
+}
+
+/* ============================== TAB: FEE-BASED ============================== */
+function vFeeInc(){
+  const fx=sum(CL,fxIncK),pc=sum(CL,payChgK),tc=sum(CL,tradeComK),cm=sum(CL,cmFeeK),tot=fx+pc+tc+cm;
+  const top=[...CL].sort((a,b)=>feeK(b)-feeK(a)).slice(0,10);
+  return `<div class="tiles t6">
+    ${tile('Fee income (30d)',fk(tot),'chart','var(--green-s)','var(--green)','annualised '+fk(tot*12))}
+    ${tile('FX income',fk(fx),'swap','var(--teal-s)','var(--teal-i)',pct(fx/tot)+' of fees',"goSub('np')")}
+    ${tile('Payment charges',fk(pc),'out','var(--pink-s)','var(--pink-i)',pct(pc/tot)+' of fees')}
+    ${tile('Trade commissions',fk(tc),'doc','var(--blue-s)','var(--blue)',pct(tc/tot)+' of fees',"go('nf','port')")}
+    ${tile('Cash management',fk(cm),'wallet','var(--purple-s)','var(--purple)',pct(cm/tot)+' of fees')}
+    ${tile('FX income leakage / yr',fk(sum(leakRows(),r=>r.lostK)),'leak','var(--red-s)','var(--red)','FCY remitted without conversion',"goSub('leak')")}
+  </div>
+  <div class="g g-2-1">
+    <div class="card"><h3>Fee income trend by type <small>OMR K per month</small></h3>
+      ${bars({labels:MON,series:[{n:'FX income',c:'var(--teal)',v:MF.map(m=>+(fx*m).toFixed(1))},{n:'Payment charges',c:'var(--pink)',v:MF.map(m=>+(pc*m).toFixed(1))},{n:'Trade commissions',c:'var(--blue)',v:MF.map(m=>+(tc*m).toFixed(1))},{n:'Cash management',c:'var(--purple)',v:MF.map(()=>+cm.toFixed(1))}],stack:true,vlab:true,w:760,h:260,fmt:v=>v.toFixed(1),aria:'Fee trend'})}
+      ${lgd([['FX income','var(--teal)'],['Payment charges','var(--pink)'],['Trade commissions','var(--blue)'],['Cash management','var(--purple)']])}</div>
+    <div class="card"><h3>Fee mix <small>last 30 days</small></h3>${donut([['FX income',fx,'var(--teal)',"goSub('np')"],['Payment charges',pc,'var(--pink)'],['Trade commissions',tc,'var(--blue)',"go('nf','port')"],['Cash management',cm,'var(--purple)']],tot.toFixed(1),'OMR K',v=>v.toFixed(1)+' K')}</div>
+  </div>
+  <div class="card mt"><h3>Top 10 clients by fee income <small>last 30 days · click a row</small></h3><div class="tw"><table>
+    <thead><tr><th>Client</th><th class="n">FX income</th><th class="n">Payment charges</th><th class="n">Trade commissions</th><th class="n">Cash mgmt</th><th class="n">Total</th><th>FX share of fees</th></tr></thead>
+    <tbody>${top.map(c=>`<tr class="click" tabindex="0" onclick="open360('${c.id}','hold')"><td>${cn(c)}</td><td class="n">${fk(fxIncK(c))}</td><td class="n">${fk(payChgK(c))}</td><td class="n">${fk(tradeComK(c))}</td><td class="n">${fk(cmFeeK(c))}</td><td class="n"><b>${fk(feeK(c))}</b></td><td>${ubar(fxIncK(c)/feeK(c),1)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="cap">FX income uses indicative spreads: 8 bps on USD-pegged currencies, 35–60 bps on EUR, GBP, INR, CNY and JPY.</p></div>`;
+}
+function vNP(){
+  const np=['EUR','GBP','INR','CNY','JPY'],f=S.fl;
+  const A=CL.filter(c=>npShare(c)>0).sort((a,b)=>npVol(b)-npVol(a));
+  const rows=A.filter(c=>!f.ccy||c.fx.np[f.ccy]);
+  const byC=np.map(k=>[k,sum(CL,c=>c.fx.base*(c.fx.np[k]||0)),CC[k],`setFl('ccy','${k}')`]).filter(x=>x[1]>0);
+  const trig=A.filter(nonPegTrig);
+  const top=A.slice(0,10);
+  return `<div class="tiles">
+    ${tile('Clients dealing non-pegged',A.length,'globe','var(--teal-s)','var(--teal-i)','EUR · GBP · INR · CNY · JPY')}
+    ${tile('Non-pegged FX volume / month',fk(sum(A,npVol)),'swap','var(--blue-s)','var(--blue)',pct(sum(A,npVol)/sum(CL,c=>c.fx.base))+' of FX volume')}
+    ${tile('Structured share',pct(sum(A,c=>npVol(c)*c.fx.str)/sum(A,npVol)),'shield','var(--purple-s)','var(--purple)','forwards, swaps, options')}
+    ${tile('Prompts triggered',trig.length,'alert','var(--pink-s)','var(--pink-i)','≥ OMR 150 K/month and < 20% structured')}
+  </div>
+  <div class="g g-1-2">
+    <div class="card"><h3>Non-pegged volume by currency <small>OMR K / month · click</small></h3>${donut(byC,Math.round(sum(A,npVol)).toLocaleString('en-US'),'OMR K',v=>Math.round(v).toLocaleString('en-US'))}
+      <p class="cap mt">OMR is pegged to USD (0.3845), so USD, AED and SAR flows carry little FX risk. These five currencies are where clients actually need hedging.</p></div>
+    <div class="card"><h3>Spot vs structured, top 10 <small>OMR K / month · click a bar</small></h3>
+      ${bars({labels:top.map(c=>shortN(c.n).split(' ').slice(0,2).join(' ')),series:[{n:'Structured',c:'var(--teal)',v:top.map(c=>Math.round(npVol(c)*c.fx.str))},{n:'Spot',c:'var(--orange)',v:top.map(c=>Math.round(npVol(c)*(1-c.fx.str)))}],stack:true,vlab:true,w:820,h:260,rot:true,click:i=>`open360('${top[i].id}','fx')`,aria:'Spot vs structured'})}
+      ${lgd([['Structured','var(--teal)'],['Spot','var(--orange)']])}</div>
+  </div>
+  <div class="card mt"><h3>Penetration &amp; engagement <small>${rows.length} clients · prompt rule: non-pegged ≥ OMR 150 K/month and structured &lt; 20%</small></h3>${chips()}<div class="tw"><table class="heat">
+    <thead><tr><th>Client</th>${np.map(k=>`<th class="n">${k}</th>`).join('')}<th class="n">Non-pegged / month</th><th>Structured</th><th class="n">Meetings (90d)</th><th>Engagement</th><th>Prompt</th></tr></thead>
+    <tbody>${rows.map(c=>{const e=c.fx.mtg>=3?['High','t-g']:c.fx.mtg>=1?['Medium','t-y']:['None','t-r'];return `<tr class="click" tabindex="0" onclick="open360('${c.id}','fx')"><td>${cn(c)}</td>${np.map(k=>{const v=c.fx.np[k]||0;return `<td class="h" style="background:${v?`color-mix(in srgb, ${CC[k]} ${Math.round(12+v*70)}%, transparent)`:'transparent'}">${v?pct(v):'—'}</td>`}).join('')}<td class="n">${fk(npVol(c))}</td><td style="min-width:120px">${ubar(c.fx.str,1)}</td><td class="n">${c.fx.mtg}</td><td><span class="tag ${e[1]}">${e[0]}</span></td><td>${npCell(c)}</td></tr>`}).join('')}</tbody></table></div>
+    <p class="cap">Cells show each currency's share of the client's FX volume with us.</p></div>`;
+}
+function vLeak(){
+  const L=leakRows().sort((a,b)=>b.lostK-a.lostK);
+  const cs=[...new Set(L.map(r=>r.c.id))].map(cl);
+  return `<div class="tiles">
+    ${tile('Clients remitting FCY unconverted',cs.length,'leak','var(--red-s)','var(--red)','last 90 days')}
+    ${tile('FCY held (these clients)',fm(sum(cs,fcyO)),'wallet','var(--blue-s)','var(--blue)','OMR equivalent')}
+    ${tile('Remitted out unconverted',fm(sum(L,r=>r.outO)),'out','var(--pink-s)','var(--pink-i)','90 days, same currency')}
+    ${tile('FX income leakage / year',fk(sum(L,r=>r.lostK)),'coin','var(--orange-s)','var(--orange)','annualised at current spreads')}
+  </div>
+  <div class="g g-2-1">
+    <div class="card"><h3>FCY held vs remitted out unconverted <small>OMR M · click a bar</small></h3>
+      ${bars({labels:L.map(r=>shortN(r.c.n).split(' ').slice(0,2).join(' ')+' '+r.ccy),series:[{n:'Held (balance)',c:'var(--blue)',v:L.map(r=>+toO(r.ccy,r.held).toFixed(2))},{n:'Remitted out (90d)',c:'var(--pink)',v:L.map(r=>+r.outO.toFixed(2))}],vlab:true,w:820,h:260,rot:true,click:i=>`open360('${L[i].c.id}','acc')`,aria:'Held vs remitted'})}
+      ${lgd([['Held (balance)','var(--blue)'],['Remitted out unconverted (90d)','var(--pink)']])}</div>
+    <div class="card"><h3>Why this matters</h3>
+      <p style="font-size:12.5px;margin-bottom:8px">When a client funds an FCY account from abroad and pays suppliers out of the same account, no conversion happens with us, so no FX margin is earned.</p>
+      <p style="font-size:12.5px;margin-bottom:8px">A transaction-fee or treasury management model (flat monthly fee for multi-currency payments) monetises the flow without asking the client to convert.</p>
+      <p class="cap">Leakage = remitted amount × indicative spread × 4 (quarters). It is an upper bound: some flows would never convert regardless of pricing.</p></div>
+  </div>
+  <div class="card mt"><h3>FCY account leakage detail <small>${L.length} currency positions</small></h3><div class="tw"><table>
+    <thead><tr><th>Client</th><th>Ccy</th><th class="n">Held</th><th class="n">Remitted out (90d)</th><th class="n">OMR equiv.</th><th class="n">Out ÷ held</th><th class="n">Leakage / yr</th><th>Recommendation</th><th>Action</th></tr></thead>
+    <tbody>${L.map(r=>`<tr class="click" tabindex="0" onclick="open360('${r.c.id}','acc')"><td>${cn(r.c)}</td><td>${r.ccy}</td><td class="n">${nat(r.ccy,r.held)}</td><td class="n">${nat(r.ccy,r.out)}</td><td class="n">${fm(r.outO)}</td><td class="n">${(r.out/r.held).toFixed(1)}×</td><td class="n">${fk(r.lostK)}</td><td>${r.lostK>=5?'Treasury management package':'Preferential conversion on payments'}</td><td>${actBtn('tm',r.c.id,null,'Propose model')}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function vDrop(){
+  const w=S.win,dd=c=>w===30?d30(c):d60(c);
+  const D=CL.filter(c=>dd(c)<=-.2).sort((a,b)=>dd(a)-dd(b));
+  const all=[...CL].sort((a,b)=>dd(a)-dd(b));
+  return `<div class="ctx"><span>Compare FX volume to 12-month baseline over</span><div class="seg">${[30,60].map(n=>`<button class="${w===n?'on':''}" onclick="S.win=${n};autoRun();render()">Last ${n} days</button>`).join('')}</div>
+    <span class="mut r">Rule: decline &gt; 20% → retention action auto-assigned to the client's FX dealer · last auto-run 06:00 today</span></div>
+  <div class="tiles">
+    ${tile('Droppers',D.length,'drop','var(--red-s)','var(--red)',`> 20% below baseline (${w}d)`)}
+    ${tile('Volume lost / month',fk(sum(D,c=>c.fx.base-(w===30?c.fx.l30:(c.fx.l30+c.fx.p30)/2))),'out','var(--orange-s)','var(--orange)','vs baseline')}
+    ${tile('FX income at risk / year',fk(sum(D,c=>fxIncK(c)*-dd(c)*12)),'coin','var(--pink-s)','var(--pink-i)','at current spreads')}
+    ${tile('Retention actions',S.leads.filter(l=>l.type==='FX retention').length,'users','var(--teal-s)','var(--teal-i)','assigned to FX dealers',"go('leads')")}
+  </div>
+  <div class="card"><h3>Change vs 12-month baseline <small>${w}-day window · click a bar</small></h3>
+    ${bars({labels:all.map(c=>shortN(c.n).split(' ').slice(0,2).join(' ')),series:[{n:'Decline %',c:'var(--pink)',v:all.map(c=>Math.max(0,-Math.round(dd(c)*100)))}],vlab:true,target:20,tlab:'20% threshold',w:1200,h:260,rot:true,click:i=>`open360('${all[i].id}','fx')`,aria:'FX decline'})}
+    <p class="cap">Bars show decline only; clients flat or growing show 0.</p></div>
+  <div class="card mt"><h3>FX flow droppers <small>${D.length} clients</small></h3><div class="tw"><table>
+    <thead><tr><th>Client</th><th class="n">Baseline / month</th><th class="n">Prev 30d</th><th class="n">Last 30d</th><th class="n">Δ 30d</th><th class="n">Δ 60d</th><th>Likely cause</th><th>FX dealer</th><th>Retention action</th></tr></thead>
+    <tbody>${D.map(c=>`<tr class="click" tabindex="0" onclick="open360('${c.id}','fx')"><td>${cn(c)}</td><td class="n">${fk(c.fx.base)}</td><td class="n">${fk(c.fx.p30)}</td><td class="n">${fk(c.fx.l30)}</td><td class="n" style="color:var(--red)">${Math.round(d30(c)*100)}%</td><td class="n" style="color:var(--red)">${Math.round(d60(c)*100)}%</td><td style="max-width:260px;font-size:11.5px">${c.fx.why||(util(c)>=.9?`FX line ${pct(util(c))} used: client may be routing new deals to banks with headroom.`:cap(c)<.6?'Low share of wallet; likely dealing with another bank.':'Pricing or service; confirm on call.')}</td><td>${c.dl}</td><td>${actBtn('retention',c.id,null,'Assign')}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+/* ============================== TAB: ACCOUNTS & FCY ============================== */
+function vCif(){
+  const cc=['USD','EUR','AED','INR','CNY','GBP','JPY'],f=S.fl;
+  const myC={};cc.forEach(k=>myC[k]=sum(CL,c=>toO(k,c.acc[k]||0)));
+  const bankT=sum(Object.values(BANK.ccy),v=>v),myT=sum(cc,k=>myC[k]);
+  const rows=CL.filter(c=>fcyO(c)>0&&(!f.ccy||c.acc[f.ccy])).sort((a,b)=>fcyO(b)-fcyO(a));
+  const maxCell=Math.max(...CL.flatMap(c=>cc.map(k=>toO(k,c.acc[k]||0))));
+  return `<div class="tiles t6">
+    ${tile('Corporate CIFs with FCY (bank)',BANK.cifs.toLocaleString('en-US'),'bank','var(--blue-s)','var(--blue)','entire corporate client base')}
+    ${tile('FCY balances (bank)',fm(bankT),'globe','var(--teal-s)','var(--teal-i)','all corporate CIFs')}
+    ${tile('My CIFs with FCY',CL.filter(c=>fcyO(c)>0).length,'users','var(--purple-s)','var(--purple)',`of ${CL.length} in my portfolio`)}
+    ${tile('My FCY balances',fm(myT),'wallet','var(--green-s)','var(--green)',pct(myT/bankT)+' of bank total')}
+    ${tile('Non-pegged share (mine)',pct(sum(['EUR','INR','CNY','GBP','JPY'],k=>myC[k])/myT),'alert','var(--orange-s)','var(--orange)','EUR · INR · CNY · GBP · JPY')}
+    ${tile('Offshore FCY',fm(sum(CL.filter(c=>c.off),fcyO)),'flag','var(--pink-s)','var(--pink-i)',`${CL.filter(c=>c.off).length} offshore CIFs`,"goSub('off')")}
+  </div>
+  <div class="g g2">
+    <div class="card"><h3>Bank-wide corporate FCY by currency <small>OMR M</small></h3>${donut(Object.entries(BANK.ccy).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,CC[k]]),bankT.toFixed(0),'OMR M',v=>v.toFixed(1)+' M')}</div>
+    <div class="card"><h3>My portfolio vs bank by currency <small>my share of bank-wide balance · click a bar</small></h3>
+      ${bars({labels:cc,series:[{n:'My share %',c:'var(--blue)',v:cc.map(k=>+(myC[k]/(BANK.ccy[k]||1)*100).toFixed(1))}],vlab:true,h:240,fmt:v=>v+'%',click:i=>`setFl('ccy','${cc[i]}')`,aria:'Share of bank'})}</div>
+  </div>
+  <div class="card mt"><h3>CIF-level FCY positions <small>available balance, OMR equivalent (M) · click a row for accounts</small></h3>${chips()}
+    <div class="row" style="margin-bottom:8px">${cc.map(k=>`<button class="sp ${f.ccy===k?'on':''}" onclick="setFl('ccy','${k}')">${k}</button>`).join('')}</div>
+    <div class="tw"><table class="heat"><thead><tr><th>Client</th><th>CIF</th>${cc.map(k=>`<th class="n">${k}</th>`).join('')}<th class="n">Total FCY</th><th class="n">OMR</th><th class="n">FCY share</th></tr></thead>
+    <tbody>${rows.map(c=>`<tr class="click" tabindex="0" onclick="open360('${c.id}','acc')"><td>${cn(c)}</td><td>${c.cif}</td>${cc.map(k=>{const v=toO(k,c.acc[k]||0);return `<td class="h" style="background:${v?`color-mix(in srgb, var(--teal) ${Math.round(8+v/maxCell*60)}%, transparent)`:'transparent'}" title="${c.acc[k]?nat(k,c.acc[k]):''}">${v?v.toFixed(2):'—'}</td>`}).join('')}<td class="n"><b>${fcyO(c).toFixed(2)}</b></td><td class="n">${(c.acc.OMR||0).toFixed(2)}</td><td class="n">${pct(fcyO(c)/accO(c))}</td></tr>`).join('')}
+    <tr class="tot"><td>Total</td><td></td>${cc.map(k=>`<td class="n">${sum(rows,c=>toO(k,c.acc[k]||0)).toFixed(2)}</td>`).join('')}<td class="n">${sum(rows,fcyO).toFixed(2)}</td><td class="n">${sum(rows,c=>c.acc.OMR||0).toFixed(2)}</td><td></td></tr></tbody></table></div>
+    <p class="cap">Hover a cell for the native amount. Rates are indicative.</p></div>`;
+}
+function vOff(){
+  const O=CL.filter(c=>c.off),f=S.fl;
+  const accs=O.flatMap(c=>Object.entries(c.acc).map(([k,v],i)=>{const h=(c.hold||{})[k]||0;return {c,ccy:k,no:`${c.cif.slice(-4)}-${k}-${String(i+1).padStart(3,'0')}`,bal:v,hold:h,av:v-h}}));
+  const rows=accs.filter(a=>!f.ctry||a.c.off.country===f.ctry);
+  const ctry=[...new Set(O.map(c=>c.off.country))];
+  const avO=a=>toO(a.ccy,a.av);
+  return `<div class="ctx"><span>Offshore = registered outside Oman, non-resident for tax and reporting. Balances refresh from core banking in real time.</span><span class="mut r">Last refreshed ${S.refreshed} GST</span><button class="b b-sm" onclick="S.refreshed=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Muscat'});render();toast('Balances refreshed')">Refresh</button></div>
+  <div class="tiles">
+    ${tile('Offshore entities',O.length,'flag','var(--purple-s)','var(--purple)',`${ctry.length} countries of registration`)}
+    ${tile('Accounts',accs.length,'wallet','var(--blue-s)','var(--blue)',`${new Set(accs.map(a=>a.ccy)).size} currencies`)}
+    ${tile('Available balance',fm(sum(accs,avO)),'coin','var(--green-s)','var(--green)','OMR equivalent')}
+    ${tile('On hold / lien',fm(sum(accs,a=>toO(a.ccy,a.hold))),'shield','var(--orange-s)','var(--orange)','BG margin & liens')}
+  </div>
+  <div class="g g-1-2">
+    <div class="card"><h3>Available liquidity by country <small>OMR M · click a bar</small></h3>${bars({labels:ctry.map(x=>x.replace('United Arab Emirates','UAE').replace('Cayman Islands','Cayman')),series:[{n:'Available',c:'var(--purple)',v:ctry.map(k=>+sum(accs.filter(a=>a.c.off.country===k),avO).toFixed(2))}],vlab:true,w:420,h:300,click:i=>`setFl('ctry','${ctry[i]}')`,aria:'Offshore liquidity'})}</div>
+    <div class="card"><h3>Offshore entity register</h3><div class="tw"><table><thead><tr><th>Entity</th><th>Country of registration</th><th>Registration</th><th>Status</th><th>KYC review</th><th class="n">Available</th></tr></thead>
+      <tbody>${O.map(c=>`<tr class="click" tabindex="0" onclick="open360('${c.id}','acc')"><td>${cn(c)}</td><td>${c.off.country}</td><td>${c.off.reg}</td><td><span class="tag t-pu">${c.off.tax}</span></td><td>${c.off.kyc}</td><td class="n">${fm(sum(accs.filter(a=>a.c.id===c.id),avO))}</td></tr>`).join('')}</tbody></table></div></div>
+  </div>
+  <div class="card mt"><h3>Offshore accounts <small>${rows.length} accounts · real-time available balance</small></h3>${chips()}<div class="tw"><table>
+    <thead><tr><th>Entity</th><th>Country</th><th>Account</th><th>Ccy</th><th class="n">Ledger balance</th><th class="n">On hold</th><th class="n">Available</th><th class="n">Available (OMR)</th></tr></thead>
+    <tbody>${rows.map(a=>`<tr class="click" tabindex="0" onclick="open360('${a.c.id}','acc')"><td>${cn(a.c)}</td><td>${a.c.off.country}</td><td>${a.no}</td><td>${a.ccy}</td><td class="n">${nat(a.ccy,a.bal)}</td><td class="n">${a.hold?nat(a.ccy,a.hold):'—'}</td><td class="n"><b>${nat(a.ccy,a.av)}</b></td><td class="n">${fm(avO(a))}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+/* ============================== TAB: LEADS ============================== */
+function vLeads(){
+  const f=S.fl,teams=[...new Set(Object.values(TEAM))];
+  const rows=S.leads.filter(l=>(!f.team||TEAM[l.owner]===f.team)&&(!f.type||l.type===f.type));
+  const st=['Auto-assigned','Prompted','Assigned','In progress','Pitched','Pricing shared','Won','Closed – no action'];
+  const byT=teams.map(t=>[t,S.leads.filter(l=>TEAM[l.owner]===t).length]).filter(x=>x[1]);
+  return `<div class="tiles">
+    ${tile('Open actions',S.leads.filter(l=>!/Won|Closed/.test(l.status)).length,'flag','var(--pink-s)','var(--pink-i)','across all teams')}
+    ${tile('Auto-generated',S.leads.filter(l=>/auto/.test(l.created)).length,'check','var(--teal-s)','var(--teal-i)','droppers & prompts, 06:00 run')}
+    ${tile('Pipeline value',fm(sum(S.leads.filter(l=>!/Closed/.test(l.status)),l=>l.val)),'chart','var(--green-s)','var(--green)','notional / volume, OMR')}
+    ${tile('Won',S.leads.filter(l=>l.status==='Won').length,'target','var(--blue-s)','var(--blue)','this month')}
+  </div>
+  <div class="g g2">
+    <div class="card"><h3>By team <small>click to filter</small></h3>${donut(byT.map((t,i)=>[t[0],t[1],NUMC[i%5],`setFl('team','${t[0]}')`]),S.leads.length,'actions')}</div>
+    <div class="card"><h3>By type <small>click to filter</small></h3>${hbars([...new Set(S.leads.map(l=>l.type))].map(t=>[t,S.leads.filter(l=>l.type===t).length,`setFl('type','${t}')`]))}</div></div>
+    <div class="card mt"><h3>Actions &amp; leads <small>${rows.length} items · status is editable</small></h3>${chips()}<div class="tw"><table>
+      <thead><tr><th>ID</th><th>Client</th><th>Type</th><th>Product / action</th><th class="n">Value</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead>
+      <tbody>${rows.map(l=>`<tr><td class="nw">${l.id}</td><td>${cn(cl(l.cu))}</td><td><button class="lnk" onclick="setFl('type','${l.type}')">${l.type}</button><div class="mut" style="font-size:11px">${l.src}</div></td><td style="max-width:240px">${esc(l.prod)}<div class="mut" style="font-size:11px">${esc(l.note||'')}</div></td><td class="n">${fm(l.val)}</td><td>${l.owner}<div class="mut" style="font-size:11px">${TEAM[l.owner]}</div></td><td>${l.due?l.due.split('-').reverse().join('/'):'—'}</td><td><select class="sel" aria-label="Status" onchange="setLead('${l.id}',this.value)">${st.map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="8" class="mut" style="text-align:center;padding:16px">No actions match.</td></tr>'}</tbody></table></div></div>`;
+}
+function setLead(id,v){const l=S.leads.find(x=>x.id===id);l.status=v;autoRun();toast(`${id} → ${v}`);render()}
+
+/* ============================== CORPORATE 360 ============================== */
+function flags(c){const F=[];
+  c.loans.filter(l=>l.ccy!=='OMR'&&!PEG.includes(l.ccy)&&(l.h||0)<1).forEach((l,i)=>{const lid=c.id+'-L'+(c.loans.indexOf(l)+1);F.push(['alert','var(--red-s)','var(--red)',`Unhedged ${l.ccy} loan`,`${nat(l.ccy,l.amt*(1-(l.h||0)))} open; ${hedgeRec({...l}).p}.`,actBtn('hedge',c.id,lid,'Pitch hedge')])});
+  c.loans.filter(l=>l.ccy==='USD'&&(l.h||0)<1&&/SOFR/.test(l.rate)).forEach(l=>{const lid=c.id+'-L'+(c.loans.indexOf(l)+1);F.push(['swap','var(--teal-s)','var(--teal-i)','Floating-rate USD loan',`${nat('USD',l.amt*(1-(l.h||0)))} unhedged at ${l.rate}. USD is pegged, so rate risk is the issue: consider an IRS.`,actBtn('hedge',c.id,lid,'Pitch IRS')])});
+  if(util(c)!=null&&util(c)>=.85)F.push(['gauge','var(--orange-s)','var(--orange)','FX line near limit',`${pct(util(c))} of ${fm(c.fx.lim)} used.`,actBtn('limitup',c.id,null,'Request enhancement')]);
+  if(!c.fx.lim&&c.fx.flows>=300)F.push(['target','var(--pink-s)','var(--pink-i)','No FX line',`${fk(c.fx.flows)}/month FCY flows without a sanctioned line.`,actBtn('fxline',c.id,null,'Request FX line')]);
+  if(Math.min(d30(c),d60(c))<=-.2)F.push(['drop','var(--red-s)','var(--red)','FX flow dropper',`${Math.round(d30(c)*100)}% (30d), ${Math.round(d60(c)*100)}% (60d) vs baseline.`,actBtn('retention',c.id,null,'Assign retention')]);
+  if(c.tr.tf&&c.tr.cap<.7&&c.tr.lc+c.tr.bg+c.tr.ib>0)F.push(['trade','var(--blue-s)','var(--blue)','Trade FX converted elsewhere',`Only ${pct(c.tr.cap)} of ${fk(c.tr.tf)}/month trade FCY converted with us.`,actBtn('tradefx',c.id,null,'Send to FX Sales')]);
+  if(nonPegTrig(c))F.push(['swap','var(--purple-s)','var(--purple)','Spot-only in non-pegged currencies',`${fk(npVol(c))}/month, ${pct(c.fx.str)} structured.`,actBtn('np',c.id,null,'Pitch hedging')]);
+  const lr=leakRows().filter(r=>r.c.id===c.id);if(lr.length)F.push(['leak','var(--orange-s)','var(--orange)','FCY remitted without conversion',`${lr.map(r=>nat(r.ccy,r.out)).join(', ')} in 90 days · ${fk(sum(lr,r=>r.lostK))}/yr FX income foregone.`,actBtn('tm',c.id,null,'Propose model')]);
+  return F}
+function open360(id,t){S.c360=id;S.t360=t||'sum';render360();$('drawer').scrollTop=0}
+function close360(){S.c360=null;$('drawer').classList.remove('open');$('scrim').classList.remove('open');$('drawer').setAttribute('aria-hidden','true')}
+function render360(){
+  const c=cl(S.c360);if(!c)return;
+  const T=[['sum','Customer Summary'],['hold','Product Holdings'],['acc','Accounts & Balances'],['fx','FX & Treasury'],['act','Actions']];
+  const body={sum:s360,hold:h360,acc:a360,fx:x360,act:l360}[S.t360](c);
+  $('drawer').innerHTML=`<div class="dh"><span class="t">Corporate 360</span><button class="b b-sm" onclick="toast('Pulse: ${flags(c).length} live signals for this client')">Pulse</button><button class="b b-sm" onclick="S.t360='act';render360()">Action Center</button><button class="xbtn" aria-label="Close" onclick="close360()">×</button></div>
+  <div class="db"><div class="strip">${[['Account no.',c.cif],['Account name',esc(c.n)],['Parent account',c.grp?`<button class="lnk" onclick="toast('${esc(c.grp)} › ${esc(c.n)}')">(Show hierarchy)</button>`:'Standalone'],['Status code','Active'],['Residency',c.off?`<span class="tag t-pu">Offshore · ${c.off.country}</span>`:'Onshore · Oman']].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>
+  <div class="tabs" style="margin:12px 0">${T.map(t=>`<button class="tab ${S.t360===t[0]?'on':''}" onclick="S.t360='${t[0]}';render360()">${t[1]}</button>`).join('')}</div>${body}</div>`;
+  $('drawer').classList.add('open');$('scrim').classList.add('open');$('drawer').setAttribute('aria-hidden','false');
+}
+const kvs=a=>`<div class="kvg">${a.map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>`;
+function s360(c){const F=flags(c),fu=sum(c.loans,loanO),nf=c.tr.lc+c.tr.bg+c.tr.ib,b=c.fx.base;
+  return `<div class="tiles t3">
+    ${tile('Total deposits',fm(accO(c)),'wallet','var(--blue-s)','var(--blue)',pct(fcyO(c)/accO(c))+' FCY',`S.t360='acc';render360()`)}
+    ${tile('Funded outstanding',fu?fm(fu):'—','loan','var(--teal-s)','var(--teal-i)',`${c.loans.length} facilities`,`S.t360='hold';S.h360='Funded';render360()`)}
+    ${tile('Non-funded',nf?fm(nf):'—','shield','var(--orange-s)','var(--orange)','LC · BG · bills',`S.t360='hold';S.h360='Non-Funded';render360()`)}
+    ${tile('FX volume (30d)',fk(c.fx.l30),'swap','var(--purple-s)','var(--purple)',`${Math.round(d30(c)*100)}% vs baseline`,`S.t360='fx';render360()`)}
+    ${tile('Fee income (30d)',fk(feeK(c)),'chart','var(--green-s)','var(--green)','annualised '+fk(feeK(c)*12),`S.t360='hold';S.h360='Fee Based';render360()`)}
+    ${tile('FX line utilisation',util(c)==null?'No line':pct(util(c)),'gauge','var(--pink-s)','var(--pink-i)',c.fx.lim?fm(c.fx.lim)+' sanctioned':'not sanctioned',`S.t360='fx';render360()`)}
+  </div>
+  <div class="g g-2-1">
+    <div><div class="card"><h3>Insights &amp; next best actions <small>${F.length} signals</small></h3>${F.map(x=>`<div class="flag"><span class="ic" style="background:${x[1]};color:${x[2]}">${I(x[0])}</span><div><b>${x[3]}</b><p>${x[4]}</p></div><span class="act">${x[5]}</span></div>`).join('')||'<p class="mut">No open signals. Relationship is on track.</p>'}</div>
+    <div class="card mt"><h3>FX volume with us <small>OMR K / month</small></h3>${lines({labels:['Jul','Aug','Sep','Oct','Prev 30d','Last 30d'],series:[{n:'FX volume',c:'var(--teal)',v:[Math.round(b*.99),Math.round(b*1.02),Math.round(b*.98),Math.round(b*1.01),c.fx.p30,c.fx.l30]}],target:b,tlab:'Baseline',area:true,w:700,h:200,aria:'FX trend'})}</div></div>
+    <div><div class="card"><h3>Relationship team</h3>${[[ME,'Primary RM · relationship owner'],[c.fsr,'Facility Specialist RM · credit facilities'],[c.dl,'FX Dealer · execution'],[FXS,'FX Sales · hedging solutions']].map(t=>`<div class="team"><span class="av" style="background:var(--blue)">${t[0].split(' ').map(x=>x[0]).slice(0,2).join('')}</span><div><b style="font-weight:500">${t[0]}</b><div class="r">${t[1]}</div></div></div>`).join('')}</div>
+      <div class="card mt"><h3>Profile</h3>${kvs([['Sector',c.sec],['Location',c.city],['Customer since',c.since],['Internal rating',c.risk],['Payments in (30d)',`${c.pay.i} · ${fm(c.pay.iv)}`],['Payments out (30d)',`${c.pay.o} · ${fm(c.pay.ov)}`]])}</div></div>
+  </div>`}
+function h360(c){const H=S.h360;const pills=['Funded','Non-Funded','Fee Based'];
+  let body='';
+  if(H==='Funded') body=c.loans.length?`<div class="tw"><table><thead><tr><th>Facility</th><th>Ccy</th><th class="n">Outstanding</th><th class="n">OMR equiv.</th><th>Pricing</th><th>Maturity</th><th>Hedged</th><th>Recommendation</th></tr></thead><tbody>${c.loans.map((l,i)=>`<tr><td>${l.t}</td><td>${l.ccy}</td><td class="n">${nat(l.ccy,l.amt)}</td><td class="n">${fm(loanO(l))}</td><td>${l.rate}</td><td>${l.mat}</td><td>${l.ccy==='OMR'?'n/a':pct(l.h||0)}</td><td>${l.ccy==='OMR'?'—':hedgeRec(l).p}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">No funded facilities.</p>';
+  if(H==='Non-Funded') body=`<div class="g g3">${[['Letters of credit',c.tr.lc,'doc'],['Bank guarantees',c.tr.bg,'shield'],['Import bills',c.tr.ib,'trade']].map(x=>tile(x[0],x[1]?fm(x[1]):'—',x[2],'var(--blue-s)','var(--blue)')).join('')}</div>${kvs([['Trade currencies',c.tr.ccy],['Trade FCY / month',fk(c.tr.tf)],['FX captured on trade',pct(c.tr.cap)],['Commission / month',fk(tradeComK(c))]])}`;
+  if(H==='Fee Based') body=`<div class="g g2"><div>${donut([['FX income',fxIncK(c),'var(--teal)'],['Payment charges',payChgK(c),'var(--pink)'],['Trade commissions',tradeComK(c),'var(--blue)'],['Cash management',cmFeeK(c),'var(--purple)']],feeK(c).toFixed(1),'OMR K / month',v=>v.toFixed(2)+' K')}</div>
+    <div>${kvs([['Payments out (30d)',c.pay.o],['Payments in (30d)',c.pay.i],['Charge waiver',c.waive?pct(c.waive):'None'],['FX volume (30d)',fk(c.fx.l30)],['Non-pegged share',pct(npShare(c))],['Structured share',pct(c.fx.str)]])}</div></div>`;
+  return `<div class="card"><h3>Holdings</h3><div class="row" style="margin-bottom:12px">${pills.map(p=>`<button class="sp ${H===p?'on':''}" onclick="S.h360='${p}';render360()">${p}</button>`).join('')}</div>${body}</div>`}
+function a360(c){const rows=Object.entries(c.acc).map(([k,v],i)=>{const h=(c.hold||{})[k]||0;return {k,v,h,no:`${c.cif.slice(-4)}-${k}-${String(i+1).padStart(3,'0')}`}});
+  const lr=leakRows().filter(r=>r.c.id===c.id);
+  return `<div class="g g-1-2"><div class="card"><h3>Balance mix <small>OMR equivalent</small></h3>${donut(rows.map(r=>[r.k,toO(r.k,r.v),CC[r.k]]),accO(c).toFixed(2),'OMR M',v=>v.toFixed(2)+' M')}</div>
+   <div class="card"><h3>Accounts <small>real-time · ${S.refreshed} GST</small></h3><div class="tw"><table><thead><tr><th>Account</th><th>Ccy</th><th class="n">Ledger</th><th class="n">On hold</th><th class="n">Available</th><th class="n">OMR equiv.</th><th>Remitted out unconverted (90d)</th></tr></thead>
+   <tbody>${rows.map(r=>{const l=lr.find(x=>x.ccy===r.k);return `<tr><td>${r.no}</td><td>${r.k}</td><td class="n">${nat(r.k,r.v)}</td><td class="n">${r.h?nat(r.k,r.h):'—'}</td><td class="n"><b>${nat(r.k,r.v-r.h)}</b></td><td class="n">${fm(toO(r.k,r.v-r.h))}</td><td>${l?`<span class="tag t-r">${nat(r.k,l.out)}</span>`:'—'}</td></tr>`}).join('')}</tbody></table></div></div></div>`}
+function x360(c){const b=c.fx.base,tr=[Math.round(b*.99),Math.round(b*1.02),Math.round(b*.98),Math.round(b*1.01),c.fx.p30,c.fx.l30];
+  const np=Object.entries(c.fx.np);
+  return `<div class="g g-2-1"><div class="card"><h3>FX volume with us <small>OMR K / month</small></h3>${lines({labels:['Jul','Aug','Sep','Oct','Prev 30d','Last 30d'],series:[{n:'FX volume',c:'var(--teal)',v:tr}],target:b,tlab:'12-month baseline',area:true,w:700,h:230,aria:'FX trend'})}</div>
+   <div class="card"><h3>Currency mix of FX volume</h3>${donut([...np.map(([k,v])=>[k,Math.round(b*v),CC[k]]),['USD / pegged',Math.round(b*(1-npShare(c))),'var(--teal)']],fk(b).replace('OMR ',''),'per month',v=>v+' K')}</div></div>
+   <div class="card mt"><h3>FX line &amp; capture</h3>${kvs([['FX line sanctioned',c.fx.lim?fm(c.fx.lim):'None'],['Utilised',c.fx.lim?`${fm(c.fx.util)} (${pct(util(c))})`:'—'],['Underlying FCY flows / month',fk(c.fx.flows)],['Share of FX with us',pct(cap(c))],['Structured share (non-pegged)',pct(c.fx.str)],['Meetings last 90 days',c.fx.mtg]])}
+   ${c.fx.lim?`<div class="mt">${ubar(util(c))}</div>`:''}</div>`}
+function l360(c){const L=S.leads.filter(l=>l.cu===c.id);
+  return `<div class="card"><h3>Create an action</h3><div class="row">
+    ${c.loans.some(l=>l.ccy!=='OMR')?c.loans.map((l,i)=>l.ccy!=='OMR'&&(l.h||0)<1?`<button class="b" onclick="openAction('hedge','${c.id}','${c.id}-L${i+1}')">Hedge ${l.ccy} loan</button>`:'').join(''):''}
+    <button class="b" onclick="openAction('${c.fx.lim?'limitup':'fxline'}','${c.id}')">${c.fx.lim?'FX limit enhancement':'Request FX line'}</button>
+    <button class="b" onclick="openAction('tradefx','${c.id}')">Trade FX lead</button><button class="b" onclick="openAction('np','${c.id}')">Hedging pitch</button>
+    <button class="b" onclick="openAction('retention','${c.id}')">Retention</button><button class="b" onclick="openAction('tm','${c.id}')">Treasury mgmt model</button></div></div>
+  <div class="card mt"><h3>Open actions for this client <small>${L.length}</small></h3>${L.length?`<div class="tw"><table><thead><tr><th>ID</th><th>Type</th><th>Product</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${L.map(l=>`<tr><td>${l.id}</td><td>${l.type}</td><td>${esc(l.prod)}</td><td>${l.owner}</td><td>${l.due?l.due.split('-').reverse().join('/'):'—'}</td><td><span class="tag t-b">${l.status}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">No actions yet.</p>'}</div>`}
+
+/* ============================== SEARCH, RENDER ============================== */
+function gsearch(q){const r=$('gres');q=q.trim().toLowerCase();if(!q){r.hidden=true;return}
+  const m=CL.filter(c=>c.n.toLowerCase().includes(q)||c.cif.includes(q)).slice(0,8);
+  r.innerHTML=m.map(c=>`<button onmousedown="open360('${c.id}');$('gq').value=''">${esc(c.n)} <span class="mut">· ${c.cif}</span></button>`).join('')||'<div class="mut" style="padding:8px 12px;font-size:12px">No client found</div>';r.hidden=false}
+const VIEWS={mgmt:vMgmt,funded:{port:vFundedPort,hedge:vHedge},nf:{port:vNfPort,tfx:vTfx,lim:vLim},fee:{inc:vFeeInc,np:vNP,leak:vLeak,drop:vDrop},acc:{cif:vCif,off:vOff},leads:vLeads};
+function render(){
+  $('tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.tab===t[0]?'on':''}" role="tab" aria-selected="${S.tab===t[0]}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
+  const sb=SUBS[S.tab];$('subs').innerHTML=sb?sb.map(s=>`<button class="sp ${S.sub[S.tab]===s[0]?'on':''}" onclick="goSub('${s[0]}')">${s[1]}</button>`).join(''):'';$('subs').style.display=sb?'':'none';
+  const v=VIEWS[S.tab];$('view').innerHTML=typeof v==='function'?v():v[S.sub[S.tab]]();
+}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('modal').classList.contains('open'))closeModal();else if(S.c360)close360()});
+/* seed: one hedge already in discussion + joint notes */
+S.notes['C04-L1']=[{who:FXS,t:'14/11 15:20',m:'Indicative 3-yr EUR/OMR CCS on remaining 40% shared with CFO. Awaiting board approval.'}];
+S.notes['C01-L1']=[{who:ME,t:'15/11 10:05',m:'CFO open to hedging the ECA tranche ahead of Q1 drawdown review. Prefers no upfront premium.'},{who:FXS,t:'16/11 09:40',m:'Will price CCS vs participating forward strip; can share by Wednesday.'}];
+addLead({cu:'C04',type:'FX hedge',prod:'Cross-currency swap EUR/OMR',val:toO('EUR',9*.4),owner:FXS,status:'Pricing shared',due:'2026-11-19',src:'FCY loan hedging',ref:'C04-L1',created:'12/11/2026',note:'Remaining 40% of vessel financing.'});
+autoRun();render();
+</script>
+</body>
+</html>
