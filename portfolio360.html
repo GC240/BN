@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio Dashboard — Metro Priority Customers Q1 FY26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the product itself — BUSINESSNEXT Portfolio Dashboard, same system as Summary, Employees and RM 360
+   IDEA: an exact working replica of the portfolio screen from the demo video; every client, tab, card and button acts or drills
+   PICTURE: the live page is the picture
+   COLOUR+TYPE: #eceef1 canvas, white cards, black pills, pink accents, green progress, blue/orange charts; Poppins
+   LAYOUT: AI summary, portfolio card with two tab levels, then client split view, opportunities + kanban, revenue drill-down */
+:root{color-scheme:light;--ink:#1b1f29;--mut:#667085;--fnt:#98a2b3;--ln:#e4e7ec;--ln2:#f0f1f3;--bg:#eceef1;--pink:#e0245e;--pinks:#fde8ee;--blue:#0a5fb4;--blues:#eaf2fc;--green:#1f9d4c;--greens:#e7f6ec;--amber:#b26a00;--ambers:#fff3d6;--red:#c4283d;--reds:#fdeceb;--lime:#cfe14a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+button,input,select,textarea{font-family:'Poppins',system-ui,sans-serif;font-size:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mut{color:var(--mut)}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.lk{color:#1f4fa3;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;text-align:left;font-size:inherit}.lk:hover{color:#0a3a8a}
+.pill{display:inline-flex;align-items:center;border-radius:12px;padding:2px 10px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.t-g{background:var(--greens);color:var(--green)}.t-a{background:var(--ambers);color:var(--amber)}.t-r{background:var(--reds);color:var(--red)}.t-n{background:#f0f1f3;color:#475467}.t-b{background:var(--blues);color:var(--blue)}
+.btn{border:1px solid #d0d5dd;background:#fff;border-radius:8px;min-height:34px;padding:0 14px;font-size:12.5px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:#f7f8fa}.btn.dk{background:#000;border-color:#000;color:#fff}.btn.dk:hover{background:#222}.btn.rd{border-color:#e0455a;color:var(--red)}
+.ob{border:1px solid #d8dbe0;background:#fff;border-radius:20px;height:36px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;gap:6px}.ob:hover{background:#f7f8fa}
+.up{color:var(--green)}.dn{color:#e5484d}
+.pills{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.pb{border:1px solid #e4e7ec;background:#fff;border-radius:8px;height:40px;padding:0 13px;font-size:13.5px}.pb:hover{border-color:#b9bec7}.pb.on{background:#000;color:#fff;border-color:#000;font-weight:500}
+.view{display:none}.view.on{display:block;animation:fd .25s ease}
+@keyframes fd{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{padding:18px 20px 40px;max-width:1600px}
+.sum{border-radius:12px;padding:1.5px;background:linear-gradient(90deg,#f6c28b,#e8a6c6,#a59af0);margin-bottom:14px}
+.sum>div{background:linear-gradient(90deg,#fffbea,#fdf1f6 55%,#f3f0ff);border-radius:11px;padding:14px 18px 14px 18px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px 10px}
+.sum .lk{font-weight:600;color:var(--ink);font-size:14px}
+.sum p{grid-column:2;margin:0;font-size:13.5px;line-height:1.6;color:#262b36}.sum p b{font-weight:600}
+.pc{padding:20px 20px 0;margin-bottom:0}
+.pch{display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--ln2)}
+.pci{width:64px;height:64px;border-radius:50%;background:#fbeff2;display:grid;place-items:center;color:#7a2440;flex:none}
+.pch h1{margin:0 0 6px;font-size:18px;font-weight:600}
+.pch .m{font-size:13.5px;color:#475467;display:flex;flex-wrap:wrap;gap:4px 12px}.pch .m b{color:var(--ink);font-weight:500}
+.tt2{display:flex;gap:26px;padding:0 0 0 0}
+.tt2 button{background:none;border:0;padding:12px 0 10px;font-size:13px;color:#667085;border-bottom:2px solid transparent}
+.tt2 button.on{color:var(--ink);font-weight:500;border-bottom-color:var(--pink)}
+@media(max-width:600px){.wrap{padding:14px}.pch{align-items:flex-start}}
+</style>
+<main class="wrap">
+  <div class="sum"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="#e0245e" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg><button class="lk" data-dk="aisum:1">Summarization of Dashboard</button>
+    <p>Metro Priority Portfolio manages <b>1,280 customers</b> with Total Relationship Value of <b>₹142 Cr</b>, growing <b>4.1% over last month</b> driven by CASA inflows and new personal loan disbursals. Revenue generated YTD stands at <b>₹6.8 Cr (58% of annual target ₹11.7 Cr)</b>. Retail delinquency remains controlled at <b>2.9% (30+ DPD).</b></p></div></div>
+  <section class="card pc">
+    <div class="pch"><div class="pci"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18M11 12v2h2v-2"/></svg></div><div><h1>Metro Priority Customers – Q1 FY26</h1><div class="m"><span>Total Customers <b>1,280</b></span><span aria-hidden="true">•</span><span>Total Relationship Value <b>₹142 Cr</b></span><span aria-hidden="true">•</span><span>Last activity time <b>Feb 09, 2026 16:08 PM</b></span></div></div></div>
+    <div class="tt2" role="tablist" id="top"></div>
+  </section>
+
+<!-- ===================== ANALYTICS & STATS ===================== -->
+<style>
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.kc{padding:16px 16px 14px;border:1px solid transparent;text-align:left;width:100%;display:block;position:relative;transition:border-color .15s,box-shadow .15s}
+.kc:hover{border-color:#cfd4dc;box-shadow:0 4px 12px rgba(16,24,40,.06)}
+.kc .l{font-size:14px;color:#262b36;margin-bottom:10px}
+.kc .v{font-size:19px;font-weight:600;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.kc .v small{font-size:12.5px;font-weight:400}
+.kc .d{font-size:12px;color:#262b36;margin-top:8px}.kc .d b{font-weight:600}
+.kc .ic{position:absolute;right:16px;top:16px;width:18px;height:18px}
+.tg2{display:inline-flex;border-radius:4px;padding:2px 8px;font-size:11.5px;font-weight:500}
+.hb3{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:4px 0 12px}.hb3 i{display:block;height:100%}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px 12px}
+.ch h2{margin:0;font-size:17px;font-weight:600}
+.per{border:0;background:none;font-size:13.5px;font-weight:500;padding:4px 20px 4px 4px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;cursor:pointer}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:16px;margin-bottom:16px}
+.fig{position:relative;height:290px;padding:0 16px 8px}.fig svg{width:100%;height:100%;display:block}
+.fig [data-ci]{cursor:pointer}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 24px 18px}.lg span{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#475467}.lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.rpt{padding:6px 20px 20px}
+.rpt .big{font-size:26px;font-weight:600}.rpt .big small{font-size:13.5px;font-weight:400;margin-left:6px}
+.trk{position:relative;height:12px;background:#eceef1;border-radius:6px;margin:18px 0 26px}
+.trk i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3aa55a,#7cc68f);border-radius:6px}
+.trk b{position:absolute;top:-6px;width:2px;height:24px;background:#e0245e}
+.trk span{position:absolute;top:22px;transform:translateX(-50%);font-size:10.5px;color:#475467;white-space:nowrap}
+.rq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rq button{background:#f6f7f8;border:1px solid transparent;border-radius:8px;padding:10px 12px;text-align:left}.rq button:hover{border-color:#d6d9de}
+.rq .l{font-size:11.5px;color:#475467}.rq .v{font-size:15px;font-weight:600;margin-top:2px}
+.pp{padding:4px 20px 18px}
+.pp .avg{display:flex;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1.5px dashed #d0d5dd;margin-bottom:12px}.pp .avg b{font-size:26px;font-weight:500}
+.pr{display:grid;grid-template-columns:130px minmax(0,1fr) 42px;gap:10px;align-items:center;width:100%;background:none;border:0;padding:9px 0;text-align:left;font-size:13.5px}
+.pr:hover{background:#fafbfc}.pr .t{height:8px;background:#dcdfe3;border-radius:4px;overflow:hidden}.pr .t i{display:block;height:100%;background:#3aa55a;border-radius:4px}.pr .p{text-align:right;font-size:13px}
+.pi4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:4px 20px 20px}
+.pib{background:#f6f7f8;border:1px solid transparent;border-radius:8px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}.pib:hover{border-color:#d6d9de}
+.pib .l{font-size:14px;color:#262b36}.pib .v{font-size:19px;font-weight:600;margin-top:8px}.pib .v small{font-size:13px;font-weight:400}
+@media(max-width:1100px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.pi4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.kp,.pi4,.rq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view on" id="v-analytics">
+  <div class="pills" role="tablist" id="anT"></div>
+  <div class="view on" id="a-summary">
+    <div class="kp" id="smK"></div>
+    <div class="g2">
+      <div class="card"><div class="ch"><h2>Revenue Progress Tracker</h2><select class="per" id="rptP" aria-label="Period"><option>Half Yearly</option><option>Quarterly</option><option>Yearly</option></select></div><div class="rpt" id="rpt"></div></div>
+      <div class="card"><div class="ch"><h2>Portfolio Income Performance</h2><select class="per" data-cp="pip" aria-label="Period"><option value="0">Half Yearly</option><option value="1">Quarterly</option><option value="2">Yearly</option></select></div><div class="fig" id="cPip"></div><div class="lg" id="lPip"></div></div>
+    </div>
+  </div>
+  <div class="view" id="a-analytics">
+    <div class="g2">
+      <div class="card"><div class="ch"><h2>Product Penetration</h2></div><div class="pp" id="ppen"></div></div>
+      <div class="card"><div class="ch"><h2>Product wise Distribution</h2><select class="per" data-cp="pwd" aria-label="Period"><option value="0">Half Yearly</option><option value="1">Quarterly</option><option value="2">Yearly</option></select></div><div class="fig" id="cPwd"></div><div class="lg" id="lPwd"></div></div>
+    </div>
+    <div class="card"><div class="ch"><h2>Performance Indicator</h2></div><div class="pi4" id="pind"></div></div>
+  </div>
+</section>
+
+<!-- ===================== CLIENT PORTFOLIO ===================== -->
+<style>
+.rd{display:flex;gap:6px;flex-wrap:wrap}.rd button{border:0;border-radius:4px;padding:2px 8px;font-size:11.5px;font-weight:500}
+.rd .lo{background:#e7f6ec;color:#2b9a55}.rd .mo2{background:#fff3d6;color:#b26a00}.rd .hi{background:#fde8ea;color:#d43a4f}
+.vc{background:none;border:0;padding:0;font-size:12px;color:#262b36;display:inline-flex;gap:4px;align-items:center}.vc:hover{text-decoration:underline}
+.cl{margin-bottom:16px;overflow:hidden}
+.clh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;flex-wrap:wrap}
+.clh h2{margin:0;font-size:17px;font-weight:600}
+.clh .a{display:flex;align-items:center;gap:0}.clh .a>button{background:none;border:0;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;font-size:13.5px}
+.clh .a>button+button{border-left:1px solid #d6d9de}.clh .a svg{width:17px;height:17px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 20px 10px}.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:#fff;border-radius:14px;padding:3px 6px 3px 10px;font-size:12px}
+.chip button{border:0;background:none;width:18px;height:18px;border-radius:50%;line-height:1;color:#475467}.chip button:hover{background:#f0f1f3}
+.sp{display:grid;grid-template-columns:306px minmax(0,1fr);border-top:1px solid var(--ln2)}
+.sl{background:#f5f6f7;border-right:1px solid var(--ln2);display:flex;flex-direction:column;max-height:980px}
+.srch{margin:14px 12px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e1e3e7;border-radius:6px;padding:0 12px;height:44px}
+.srch input{border:0;outline:0;flex:1;font-size:13.5px;background:transparent}
+.cls{overflow:auto;flex:1}
+.ci{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-left:3px solid transparent;border-bottom:1px solid #eceef1;padding:16px 20px;text-align:left}
+.ci:hover{background:#eef0f2}.ci.on{background:#fff;border-left-color:var(--pink)}
+.av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;font-size:13px}
+.ci .n{font-size:15px;font-weight:500}.ci .id{font-size:13px;color:#475467}
+.ci .fl2{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.sr{min-width:0}
+.crh{background:#f5f6f7;display:flex;gap:16px;align-items:flex-start;padding:16px 20px 14px;border-bottom:1px solid var(--ln2)}
+.crh h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.crh .g{display:flex;gap:6px 34px;flex-wrap:wrap}.crh .k{font-size:13px;color:#475467}.crh .v{font-size:13.5px;font-weight:500}
+.crh .hh{margin-left:auto;border:1px solid #1b1f29;border-radius:16px;padding:3px 12px;font-size:12px;background:#fff;white-space:nowrap}
+.ct{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px 4px}
+.ct button{border:1px solid #d8dbe0;background:#fff;border-radius:8px;height:38px;padding:0 12px;font-size:13.5px}.ct button.on{background:#000;color:#fff;border-color:#000;font-weight:500}
+.cb{padding:12px 20px 20px}
+.g2b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bx{border:1px solid #eceef1;border-radius:10px;padding:16px 20px;background:#fff}
+.bx h4{margin:0 0 12px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.bx h4 span{display:flex;align-items:center;gap:8px}
+.it{display:inline-grid;place-items:center;width:16px;height:16px;border:1.5px solid #475467;border-radius:50%;font-size:10px;font-weight:700;color:#475467;font-style:normal}
+.ut{display:flex;gap:30px;border-bottom:1px solid var(--ln2);margin-bottom:14px}
+.ut button{background:none;border:0;padding:4px 0 10px;font-size:13.5px;color:#262b36;border-bottom:2px solid transparent;margin-bottom:-1px}.ut button.on{border-bottom-color:var(--pink);font-weight:500}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}.kv .k{font-size:13px;color:#475467}.kv .v{font-size:13.5px;margin-top:2px;overflow-wrap:anywhere}
+.rl{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:13.5px;color:#262b36}
+.sub{font-size:14px;font-weight:500;margin:12px 0 6px}
+.aw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.awb{border:1px solid #eceef1;border-radius:8px;background:#fff;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;text-align:center;line-height:1.25}
+.awb:hover{border-color:#cfd4dc;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+.awb .ico{width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+.awb small{font-size:11px;color:var(--mut)}
+.awb.off{opacity:.55}
+.nba{padding:14px 0;border-bottom:1px solid var(--ln2)}.nba:last-child{border:0}
+.nba h5{margin:8px 0 8px;font-size:15px;font-weight:500}.nba .t{font-size:13px;color:#475467}.nba .t b{color:var(--ink);font-weight:500}
+.nba .mm{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:8px 0 12px;font-size:13px;color:#475467}.nba .mm b{display:block;color:var(--ink);font-weight:400;font-size:13.5px}
+.bs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bs .sep{width:1px;height:22px;background:#d6d9de}
+.aii{background:#f6f7f8;border-radius:8px;padding:14px 18px;margin-top:10px}
+.aii h5{margin:0 0 12px;font-size:14px;font-weight:500}
+.aig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-bottom:12px;border-bottom:1px solid #e3e5e8}.aig .k{font-size:12.5px;color:#475467}.aig .v{font-size:13.5px;font-weight:500;margin-top:2px}
+.air{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin:6px 0 0;padding-left:16px;font-size:12.5px;line-height:1.7}
+.aia{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px;color:#475467}
+.ld{padding:14px 0;border-bottom:1px solid var(--ln2)}.ld:last-child{border:0}
+.ld h5{margin:8px 0 10px;font-size:15px;font-weight:500}
+.ld .mm{display:flex;gap:40px;margin-bottom:12px;font-size:13px;color:#475467}.ld .mm b{display:block;color:var(--ink);font-weight:400;font-size:13.5px}
+.oc{border:1px solid #eceef1;border-radius:10px;overflow:hidden;margin-bottom:14px;background:#fff}
+.oc .bd{padding:16px}
+.oc .icn{width:34px;height:34px;border:1px solid #e3e5e8;border-radius:6px;display:grid;place-items:center;color:#475467;margin-bottom:12px}
+.oc .tgs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.oc .tgs span{background:#f2f3f5;border-radius:4px;padding:2px 8px;font-size:12px}
+.oc h5{margin:0 0 6px;font-size:15.5px;font-weight:600}.oc p{margin:0;font-size:12.5px;color:#475467;line-height:1.55}
+.oc .mt{display:flex;gap:10px;font-size:12.5px;color:#475467;margin-top:12px}.oc .mt b{color:var(--ink);font-weight:500}
+.oc .ft{display:grid;grid-template-columns:1fr 1fr;background:#f5f6f7;border-top:1px solid #eceef1}
+.oc .ft button{background:none;border:0;padding:12px;font-size:12.5px;color:#475467;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.oc .ft button+button{border-left:1px solid #dcdfe3}.oc .ft button:hover{background:#eceef0}
+.oc .ft button.done{color:var(--green)}
+.at{display:flex;gap:26px;border-bottom:1px solid var(--ln2);margin-bottom:6px}
+.at button{background:none;border:0;padding:2px 0 10px;font-size:15px;color:#475467;border-bottom:2px solid transparent;margin-bottom:-1px}.at button.on{color:var(--ink);border-bottom-color:var(--pink);font-weight:500}
+.tbr{display:flex;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln2);flex-wrap:wrap}
+.tbr button{background:none;border:0;display:inline-flex;gap:6px;align-items:center;font-size:13.5px;padding:2px}
+.tbr input{border:1px solid var(--ln);border-radius:6px;height:30px;padding:0 8px;font-size:13px;width:140px}
+.fc{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 4px}.fc button{border:1px solid #d8dbe0;background:#fff;border-radius:20px;height:36px;padding:0 14px;font-size:13px}.fc button.on{background:#000;color:#fff;border-color:#000}
+.av2{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;position:relative}
+.av2::before{content:'';position:absolute;left:19px;top:58px;bottom:0;border-left:1.5px dashed #d0d5dd}.av2:last-child::before{display:none}
+.dt{width:38px;height:42px;border:1px solid #d8dbe0;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:500;line-height:1}.dt small{font-size:9px;color:var(--red);text-transform:uppercase;margin-bottom:3px}
+.av2 h6{margin:0;font-size:14px;font-weight:500}.av2 h6 button{all:unset;cursor:pointer}.av2 h6 button:hover{text-decoration:underline}
+.av2 .s{font-size:13px;color:#262b36;margin:2px 0 8px}
+.av2 .g{display:grid;grid-template-columns:auto auto 1fr;gap:4px 28px;font-size:12.5px;color:#475467;align-items:end}.av2 .g b{display:block;font-weight:400;color:var(--ink);font-size:13.5px}
+.csi{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--ln)}.csi:last-child{border:0}
+.org{background:#eef5ef;border-radius:8px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;color:#475467}.org b{font-size:12px;color:var(--ink);font-weight:500}
+.csi .id2{font-size:15px;font-weight:500;margin-bottom:8px;display:inline-block}
+.ms{border:1px solid #eceef1;border-radius:10px}
+.msh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 16px 4px;flex-wrap:wrap}.msh h4{margin:0;font-size:15px;font-weight:500}
+.msh .a{display:flex;align-items:center;gap:0}.msh .a button{background:none;border:0;display:inline-flex;gap:8px;align-items:center;padding:4px 14px;font-size:13.5px}.msh .a button+button{border-left:1px solid #d6d9de}
+.msd{padding:0 16px 10px;font-size:13px;color:#475467}
+.tl{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(120px,1fr);gap:8px;padding:10px 16px 24px;overflow-x:auto;border-bottom:1px solid var(--ln2)}
+.tl::after{content:'';position:absolute;left:16px;right:16px;bottom:30px;height:12px;background:#eceef1;border-radius:6px;clip-path:polygon(0 0,98% 0,100% 50%,98% 100%,0 100%);z-index:0}
+.tli{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;background:none;border:0;padding:0 0 0}
+.tli .ic{width:38px;height:38px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;background:#fff}
+.tli .st2{width:2px;height:10px;background:currentColor}
+.tli b{color:var(--ink);font-weight:500;font-size:13.5px;margin-top:4px}.tli small{color:#475467;font-size:11px}
+.tli .stem{width:2px;height:20px;background:currentColor;margin-top:4px}.tli .dt2{width:9px;height:9px;border-radius:50%;background:currentColor;margin-top:-2px}
+.tli.on b{text-decoration:underline}
+.fg{padding:12px 16px 16px}
+.fgh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.fgh h5{margin:0;font-size:15px;font-weight:500}
+.gi{border-left:1.5px solid #c8ccd2;padding:10px 0 10px 24px;position:relative}
+.gi::before{content:'';position:absolute;left:-1px;top:20px;width:14px;border-top:1.5px solid #c8ccd2}
+.gi h6{margin:0 0 8px;font-size:14px;font-weight:500;display:flex;justify-content:space-between}
+.gg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 150px;gap:8px;align-items:center;font-size:12.5px;color:#475467}.gg b{display:block;font-weight:400;font-size:13.5px;color:var(--ink)}
+.rng{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--ink)}
+.lv table{width:100%;border-collapse:collapse;font-size:13.5px}.lv th{background:var(--pinks);text-align:left;font-weight:600;padding:12px 20px;white-space:nowrap}.lv td{padding:11px 20px;border-bottom:1px solid #e9ebee;white-space:nowrap}.lv tr:hover td{background:#fafbfc}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+@media(max-width:1100px){.sp{grid-template-columns:minmax(0,1fr)}.sl{max-height:320px}.g2b{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.aig{grid-template-columns:repeat(2,minmax(0,1fr))}.air{grid-template-columns:1fr}.gg{grid-template-columns:repeat(2,minmax(0,1fr))}.aw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-client">
+  <div class="pills" role="tablist" id="cpT"></div>
+
+  <div class="view on" id="c-clients">
+    <div class="kp" id="clK"></div>
+    <div class="card cl">
+      <div class="clh"><h2>Clients</h2><div class="a"><button id="addCl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add New Client</button><button id="tileV" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg><span id="tileL">Tile view</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="width:14px;height:14px"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+      <div class="chips" id="clChips"></div>
+      <div id="clBody"></div>
+    </div>
+  </div>
+
+<style>
+.os{margin-bottom:16px}
+.ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:6px 20px 20px}
+.ogrid .oc{margin:0;display:flex;flex-direction:column}.ogrid .oc .bd{flex:1}
+.pl{margin-bottom:16px}
+.plh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px 10px}
+.plh h2{margin:0;font-size:17px;font-weight:600}
+.plb{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 20px 14px;border-bottom:1px solid var(--ln2);flex-wrap:wrap}
+.plb label{font-size:13.5px;display:flex;gap:10px;align-items:center}
+.plb select{border:1px solid #d8dbe0;border-radius:6px;height:36px;padding:0 30px 0 12px;font-size:13.5px;min-width:170px;background:#fff;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c4283d' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.kb2{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;padding:14px 20px 20px}
+.kc2{background:#f5f6f7;border:1px solid #eceef1;border-radius:8px;min-height:360px;display:flex;flex-direction:column}
+.kc2.over{outline:2px dashed var(--pink);outline-offset:-2px}
+.kh{background:#fff;border-radius:8px 8px 0 0;padding:12px 12px 10px;border-bottom:1px solid #eceef1}
+.kh b{font-size:15px;font-weight:600}.kh .n{display:inline-grid;place-items:center;background:#eceef1;border-radius:10px;font-size:10.5px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.kh small{display:block;font-size:12px;color:#475467;margin-top:4px}.kh small b{font-size:12px;font-weight:500;color:var(--green)}
+.kl{padding:10px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kd{background:#fff;border-radius:8px;padding:12px;box-shadow:0 1px 2px rgba(16,24,40,.05);cursor:grab;border:1px solid transparent}
+.kd:hover{border-color:#d6d9de}.kd.new{animation:nw 1.6s ease}@keyframes nw{0%{box-shadow:0 0 0 3px #3aa55a}100%{box-shadow:0 1px 2px rgba(16,24,40,.05)}}
+.kd .t{display:flex;justify-content:space-between;gap:6px}.kd h6{margin:0;font-size:13.5px;font-weight:600}
+.kd .who{font-size:13.5px;margin:6px 0 10px}
+.kd .r{display:flex;justify-content:space-between;font-size:12.5px;color:#475467;padding:3px 0}.kd .r b{font-weight:400;color:var(--ink)}
+.kb{background:none;border:0;width:26px;height:26px;border-radius:6px;font-size:15px;color:#475467;flex:none}.kb:hover{background:#f0f1f3}
+@media(max-width:1100px){.ogrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="view" id="c-opp">
+    <div class="kp" id="opK"></div>
+    <div class="card os"><div class="clh"><h2>Opportunity</h2><button class="kb" id="oppRef" aria-label="Refresh opportunities"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></svg></button></div>
+      <div class="fc" id="opT" style="padding:0 20px 8px"></div><div class="ogrid" id="opG"></div></div>
+    <div class="card pl" id="pipe"><div class="plh"><h2>Sales Pipeline</h2><div style="display:flex;gap:8px;align-items:center"><input id="pq" placeholder="Search pipeline" aria-label="Search pipeline" hidden style="border:1px solid var(--ln);border-radius:6px;height:32px;padding:0 10px;font-size:13px"><button class="kb" id="pqB" aria-label="Search pipeline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div></div>
+      <div class="plb"><label>Views <select id="pv"><option value="all">All</option><option value="mine">My Opportunities</option><option value="hi">High Score (85%+)</option></select></label><button class="ob" id="pf" style="border:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filters<span id="pfc"></span></button></div>
+      <div class="kb2" id="kan"></div>
+      <p class="mut" style="font-size:11.5px;margin:0 20px 14px">Drag a card to another column, or use its ⋮ menu to move it.</p></div>
+  </div>
+
+<style>
+.rv{overflow:hidden;margin-bottom:16px}
+.rvh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;flex-wrap:wrap}
+.rvh h2{margin:0;font-size:17px;font-weight:600}
+.rvh select{border:1px solid #e3e5e8;border-radius:6px;height:38px;padding:0 32px 0 12px;font-size:13.5px;max-width:220px;background:#fff;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.pli{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-left:3px solid transparent;border-bottom:1px solid #eceef1;padding:16px 20px;text-align:left;font-size:15px}
+.pli:hover{background:#eef0f2}.pli.on{background:#fff;border-left-color:var(--pink)}
+.pli .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
+.prh{background:#f5f6f7;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 20px;border-bottom:1px solid var(--ln2);flex-wrap:wrap}
+.prh h3{margin:0 0 4px;font-size:17px;font-weight:600}.prh .m{font-size:13.5px}.prh .m b{font-weight:600}
+.prh .la{font-size:12.5px;color:#475467}
+.psn{border:1px solid #eceef1;border-radius:10px;padding:16px 20px;margin-bottom:16px}
+.psn h4{margin:0;font-size:16px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.psn .big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 0 14px;border-bottom:1.5px dashed #d0d5dd}.psn .big b{font-size:24px;font-weight:600}
+.m4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:12px}.m4 .k{font-size:13px;color:#262b36}.m4 .v{font-size:13.5px;font-weight:500;margin-top:2px}
+.nii{display:flex;gap:40px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1.5px dashed #d0d5dd;margin-bottom:8px}.nii .k{font-size:12px;color:#262b36}.nii .v{font-size:19px;font-weight:500;margin-top:2px}.nii .v small{font-size:13px;color:var(--ink)}
+.stk{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:12px 0 10px}.stk i{display:block;height:100%}
+.lr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:13.5px;width:100%;background:none;border:0;text-align:left}.lr span{display:flex;align-items:center;gap:8px}.lr i{width:9px;height:9px;border-radius:50%;display:inline-block}
+button.lr:hover{background:#fafbfc}
+@media(max-width:640px){.m4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+  <div class="view" id="c-rev">
+    <div class="card rv">
+      <div class="rvh"><h2>Product Wise Revenue</h2><select id="rvPf" aria-label="Portfolio"><option>Metro Priority Customers – Q1 FY26</option><option>Wealth Management</option><option>Corporate Salary</option></select></div>
+      <div class="sp"><div class="sl"><label class="srch"><input id="rvQ" placeholder="Search" aria-label="Search products"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label><div class="cls" id="rvL"></div></div><div class="sr" id="rvR"></div></div>
+    </div>
+  </div>
+</section>
+  <p class="mut" style="font-size:11px;margin:16px 2px 0">Figures on screen follow the BUSINESSNEXT demo video. Clients other than Amit Verma, other products, and drill-down detail are sample data.</p>
+</main>
+
+<style>
+.mo{position:fixed;inset:0;background:rgba(16,18,24,.45);z-index:50;display:flex;justify-content:flex-end}
+.mo[hidden]{display:none}
+.mbx{background:#fff;width:min(560px,100%);height:100%;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.18);animation:sl .22s ease}
+@keyframes sl{from{transform:translateX(30px);opacity:.6}to{transform:none;opacity:1}}
+.mbx header{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--ln2)}
+.mbx header h3{margin:0;font-size:17px;font-weight:600;flex:1;display:flex;align-items:center;gap:10px}
+.crumb{font-size:11.5px;color:var(--mut);padding:8px 20px 0}
+.bk{border:1px solid var(--ln);background:#fff;border-radius:8px;height:30px;padding:0 10px;font-size:12px;font-weight:500}
+.mb{flex:1;overflow:auto;padding:16px 20px 24px}
+.mbx footer{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--ln2)}
+.mbx footer[hidden]{display:none}
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:16px}
+.mk div{background:#f7f8fa;border-radius:10px;padding:10px 12px}.mk .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:#3d4350}.mk .v{font-size:16px;font-weight:700;margin-top:4px}
+.sh{font-size:13.5px;font-weight:600;margin:18px 0 10px}
+.br{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln2);padding:10px 4px;font-size:12.5px}
+button.br:hover{background:#fafbfc}
+.br .bt{height:8px;background:#eef0f2;border-radius:4px;overflow:hidden}.br .bt i{display:block;height:100%;background:#0b72cc;border-radius:4px}
+.br .vv{font-weight:600;white-space:nowrap}.br .go{color:var(--fnt);margin-left:6px}
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fl{display:flex;flex-direction:column;gap:5px}.fl.w{grid-column:1/-1}
+.fl>label,.fl>.lb{font-size:12px;color:#475467;font-weight:500}
+.fl input:not([type=checkbox]),.fl select,.fl textarea{border:1px solid #d0d5dd;border-radius:8px;padding:0 10px;min-height:40px;font-size:14px;background:#fff}
+.fl textarea{padding:8px 10px;min-height:90px;resize:vertical}
+.err{color:var(--red);font-size:12px;margin-top:8px}
+.okv{text-align:center;padding:40px 10px}.okv .ck{width:64px;height:64px;border-radius:50%;background:var(--greens);color:var(--green);display:grid;place-items:center;margin:0 auto 14px;font-size:30px}
+.okv h4{margin:0 0 6px;font-size:17px;font-weight:600}.okv p{margin:0;color:var(--mut)}
+.dd h4{margin:0 0 10px;font-size:16px;font-weight:600}.dd .tgs{display:flex;gap:6px;margin-bottom:12px}.dd .tgs span{background:#f2f3f5;border-radius:4px;padding:2px 8px;font-size:12px}
+.dd p{margin:0 0 16px;line-height:1.6;font-size:13.5px}
+.dd .row{display:flex;gap:30px;align-items:center;margin-bottom:18px;flex-wrap:wrap}.dd .row .k{font-size:13px;color:#475467}.dd .row .v{font-size:13.5px;font-weight:500}
+.dd .an{background:#f5f6f7;border:1px solid #e3e5e8;border-radius:10px;padding:16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+.dd .an .i{width:40px;height:40px;background:#fff;border-radius:8px;display:grid;place-items:center}
+.dd .an h5{margin:4px 0 8px;font-size:16px;font-weight:600}.dd .an h6{margin:12px 0 4px;font-size:13.5px;font-weight:600}.dd .an p{margin:0;font-size:13px;color:#475467}
+.pop{position:fixed;z-index:55;background:#fff;border:1px solid var(--ln);border-radius:10px;box-shadow:0 10px 30px rgba(16,24,40,.15);padding:6px;min-width:200px;display:none}
+.pop.on{display:block}.pop button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:6px;font-size:12.5px}.pop button:hover{background:#f4f5f7}
+.pop button.sel::after{content:'✓';margin-left:auto;color:var(--green);font-weight:700}
+.pop hr{border:0;border-top:1px solid var(--ln2);margin:4px 0}.pop .h{font-size:11px;color:var(--mut);padding:6px 10px 2px}
+.tip{position:fixed;pointer-events:none;background:#1b1f29;color:#fff;border-radius:6px;padding:6px 9px;font-size:11.5px;opacity:0;transition:opacity .12s;z-index:80;white-space:nowrap;line-height:1.5}
+.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-20px);background:#3aa55a;color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;z-index:90;pointer-events:none;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast.dk{background:#1b1f29}
+</style>
+<div class="mo" id="mo" hidden><div class="mbx" role="dialog" aria-modal="true" aria-labelledby="moT"><header><h3 id="moT"></h3><button class="kb" id="moX" aria-label="Close">✕</button></header><div class="crumb" id="moC"></div><div class="mb" id="moB"></div><footer id="moF"></footer></div></div>
+<div class="pop" id="pop" role="menu"></div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=(m,ok=true)=>{const t=$('#toast');t.innerHTML=(ok?'<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,.25)"/><path d="m7 12 3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none"/></svg>':'')+esc(m);t.className='toast on'+(ok?'':' dk');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+const inr=n=>n>=1e7?'₹'+(+(n/1e7).toFixed(2))+' Cr':n>=1e5?'₹'+(+(n/1e5).toFixed(2))+' L':'₹'+Math.round(n).toLocaleString('en-IN');
+const inrF=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+const SPK='<svg width="16" height="16" viewBox="0 0 24 24" fill="#e0245e" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>';
+const ICS={pulse:c=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>`,warn:c=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18h.01"/></svg>`};
+const barsH=rows=>{const mx=Math.max(...rows.map(r=>r[1]))||1;return rows.map(r=>{const i=`<span>${esc(r[0])}</span><span class="bt"><i style="width:${Math.max(0,r[1])/mx*100}%"></i></span><span class="vv">${r[2]}${r[3]?'<span class="go">›</span>':''}</span>`;return r[3]?`<button class="br" data-dk="${esc(r[3])}">${i}</button>`:`<div class="br">${i}</div>`}).join('')};
+const mkH=a=>`<div class="mk">${a.map(x=>`<div><div class="l">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>`;
+const okH=(h,p)=>`<div class="okv"><div class="ck">✓</div><h4>${h}</h4><p>${p||''}</p></div>`;
+const val=id=>{const e=$('#moB').querySelector('#'+id);return e?(e.type==='checkbox'?e.checked:e.value.trim()):''};
+const tip=$('#tip');const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY-tip.offsetHeight-10)+'px'};const hideTip=()=>tip.style.opacity=0;
+const pills=(el,items,cur,attr)=>{$(el).innerHTML=items.map(([id,l])=>`<button class="pb${id===cur?' on':''}" role="tab" aria-selected="${id===cur}" data-${attr}="${id}">${esc(l)}</button>`).join('')};
+
+/* ================= navigation (2 levels) ================= */
+let top='analytics',an='summary',cp='clients';
+const TOP=[['analytics','Analytics & Stats'],['client','Client Portfolio']];
+function nav(){
+ $('#top').innerHTML=TOP.map(([id,l])=>`<button class="${id===top?'on':''}" role="tab" aria-selected="${id===top}" data-top="${id}">${l}</button>`).join('');
+ document.querySelectorAll('#v-analytics,#v-client').forEach(v=>v.classList.toggle('on',v.id==='v-'+top));
+ pills('#anT',[['summary','Summary'],['analytics','Portfolio Analytics']],an,'an');
+ pills('#cpT',[['clients','Client in Portfolio'],['opp','Opportunity'],['rev','Revenue Drill down']],cp,'cp');
+ ['summary','analytics'].forEach(k=>$('#a-'+k).classList.toggle('on',k===an));
+ ['clients','opp','rev'].forEach(k=>$('#c-'+k).classList.toggle('on',k===cp));
+ try{history.replaceState(null,'','#'+(top==='analytics'?an:cp))}catch(e){}
+ requestAnimationFrame(drawAll);
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-top]');if(t){top=t.dataset.top;nav()}const a=e.target.closest('[data-an]');if(a){an=a.dataset.an;nav()}const c=e.target.closest('[data-cp]');if(c&&c.tagName==='BUTTON'){cp=c.dataset.cp;nav()}});
+const go=(t,s)=>{top=t;if(t==='analytics')an=s;else cp=s;nav()};
+(()=>{try{const h=location.hash.slice(1);if(['summary','analytics'].includes(h))go('analytics',h);else if(['clients','opp','rev'].includes(h))go('client',h)}catch(e){}})();
+
+/* ================= charts ================= */
+const PERF=[1,.52,1.95];
+const CH={
+ pip:{el:'cPip',lg:'lPip',cats:['Jul','Aug','Sep','Oct','Nov','Dec'],ser:[{n:'Actual income (₹ L)',c:'#1677d2',v:[62,68,71,75,84,96],t:'line'},{n:'Target (₹ L)',c:'#f07f2a',v:[70,72,74,76,78,80],t:'line',dash:1}],per:0,dk:'pipm',max:100},
+ pwd:{el:'cPwd',lg:'lPwd',cats:['Savings','Credit Card','Personal Loan','Home Loan','Insurance','FD'],ser:[{n:'Planned Target',c:'#1677d2',v:[410,330,450,260,385,185],t:'pill'},{n:'Revenue Generated',c:'#f0922d',v:[340,260,450,215,360,150],t:'line'}],per:0,dk:'pwdc',max:500,yl:'Revenue (₹)',k:1}};
+function draw(k){const c=CH[k],host=$('#'+c.el);if(!host||!host.offsetWidth)return;
+ const W=host.clientWidth-32,H=host.clientHeight-8,Lp=c.yl?62:42,B=c.k?46:28,T=14,R=10,cw=W-Lp-R,ch=H-B-T,f=PERF[c.per];
+ const S=c.ser.map(s=>({...s,v:s.v.map(x=>Math.round(x*f))}));const mx=Math.max(...S.flatMap(s=>s.v));const top=c.max*Math.ceil(mx/c.max/.999)>=mx?Math.ceil(mx/(c.max/5))*(c.max/5):mx;const tp=Math.max(c.max*(f>1?2:1),Math.ceil(mx/(c.max/5))*(c.max/5));
+ const band=cw/c.cats.length,y=v=>T+ch-(v/tp)*ch;let o='';
+ for(let i=0;i<=5;i++){const v=tp/5*i;o+=`<line x1="${Lp}" x2="${Lp+cw}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f2"/><text x="${Lp-12}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#475467" font-family="Poppins">${c.k?(v?Math.round(v)+'k':0):Math.round(v)}</text>`}
+ if(c.yl)o+=`<text transform="translate(16 ${T+ch/2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#475467" font-family="Poppins">${c.yl}</text>`;
+ c.cats.forEach((cat,i)=>{const x0=Lp+band*i,cx=x0+band/2;o+=`<rect data-ci="${i}" x="${x0}" y="${T}" width="${band}" height="${ch}" fill="transparent"/>`;
+  S.filter(s=>s.t==='pill').forEach(s=>{const bw=Math.min(26,band*.26),v=s.v[i];o+=`<rect data-ci="${i}" x="${cx-bw/2}" y="${y(v)}" width="${bw}" height="${y(0)-y(v)}" rx="${bw/2}" fill="url(#gb)"/>`});
+  const words=cat.split(' ');o+=words.map((w,j)=>`<text x="${cx}" y="${T+ch+18+j*15}" text-anchor="middle" font-size="12.5" fill="#475467" font-family="Poppins">${W<480?w.slice(0,5):w}</text>`).join('')});
+ S.filter(s=>s.t==='line').forEach(s=>{const pts=s.v.map((v,i)=>[Lp+band*(i+.5),y(v)]);o+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2" ${s.dash?'stroke-dasharray="6 5"':''}/>`+pts.map((p,i)=>`<circle data-ci="${i}" cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${s.c}" stroke="#fff" stroke-width="1.5"/>`).join('')});
+ if(c.k)o+=`<text x="${Lp+cw/2}" y="${H-2}" text-anchor="middle" font-size="12.5" fill="#475467" font-family="Poppins">Products</text>`;
+ host.innerHTML=`<svg role="img" aria-label="${esc(c.cats.map((cat,i)=>cat+': '+S.map(s=>s.n+' '+s.v[i]).join(', ')).join('; '))}"><defs><linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1677d2"/><stop offset="1" stop-color="#0b5cad"/></linearGradient></defs>${o}</svg>`;
+ host.onmousemove=e=>{const r=e.target.closest('[data-ci]');if(!r)return hideTip();const i=+r.dataset.ci;showTip(e,`<b>${c.cats[i]}</b><br>${S.map(s=>`<span style="color:${s.c}">●</span> ${s.n}: ${c.k?s.v[i]+'k':s.v[i]}`).join('<br>')}<br><i>Click to drill in</i>`)};
+ host.onmouseleave=hideTip;host.onclick=e=>{const r=e.target.closest('[data-ci]');if(r)drill(c.dk+':'+r.dataset.ci)};
+ $('#'+c.lg).innerHTML=c.ser.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('');
+}
+const drawAll=()=>Object.keys(CH).forEach(draw);
+const roF=new ResizeObserver(drawAll);document.querySelectorAll('.fig').forEach(f=>roF.observe(f));
+document.addEventListener('change',e=>{if(e.target.dataset.cp&&e.target.tagName==='SELECT'){CH[e.target.dataset.cp].per=+e.target.value;draw(e.target.dataset.cp)}});
+
+/* ================= Analytics: Summary ================= */
+const kc=(k)=>`<button class="card kc" data-dk="${esc(k.dk)}">${k.ic||''}<div class="l">${k.l}</div>${k.body}</button>`;
+$('#smK').innerHTML=[
+ {l:'Portfolio Value',ic:ICS.pulse('#f5a524'),dk:'sk:value',body:'<div class="v">₹142 Cr</div><div class="d">Up by <b>4.1%</b> vs previous cycle <b>₹136.4 Cr</b></div>'},
+ {l:'Portfolio Health',ic:ICS.pulse('#1f9d4c'),dk:'sk:health',body:'<div class="v">86% <small class="up">+02% vs last month ↗</small></div><div class="d" style="display:flex;gap:8px"><span class="tg2 t-r">09% At-Risk</span><span class="tg2 t-a">05% Needs Attention</span></div>'},
+ {l:'Customer Engagement Status',ic:ICS.warn('#d92d20'),dk:'sk:eng',body:'<div class="hb3"><i style="width:53%;background:#3aa55a"></i><i style="width:38%;background:#f5b020"></i><i style="width:9%;background:#d92d20"></i></div><div class="d" style="display:flex;gap:8px;flex-wrap:wrap"><span class="tg2 t-g">Completed: 680</span><span class="tg2 t-a">Due: 491</span><span class="tg2 t-r">Overdue: 109</span></div>'},
+ {l:'Revenue Yield',ic:ICS.warn('#d92d20'),dk:'sk:yield',body:'<div class="v">4.8%</div><div class="d">Up by <b>0.3%</b> vs previous cycle</div>'}].map(kc).join('');
+const RPT={'Half Yearly':{g:6.8,t:11.7,m:[['Q1',3.1],['Q2',3.7]],lbl:'H1'},Quarterly:{g:3.7,t:2.9,m:[['Oct',1.1],['Nov',1.2],['Dec',1.4]],lbl:'Q2'},Yearly:{g:6.8,t:11.7,m:[['H1',6.8],['H2 (to date)',0]],lbl:'FY26'}};
+function rpt(){const r=RPT[$('#rptP').value],p=Math.min(100,r.g/r.t*100);$('#rpt').innerHTML=`<div class="big">₹${r.g} Cr<small>Revenue Generated Till Now</small></div><div class="trk" role="img" aria-label="${Math.round(p)}% of ₹${r.t} Cr target"><i style="width:${p}%"></i>${[25,50,75].map(m=>`<b style="left:${m}%"></b><span style="left:${m}%">${m}%</span>`).join('')}<span style="left:${Math.max(6,Math.min(94,p))}%;top:-20px;font-weight:600;color:var(--green)">${Math.round(p)}%</span></div><div class="rq">${[['Target ('+r.lbl+')','₹'+r.t+' Cr','rpt:target'],['Remaining',p>=100?'Achieved':'₹'+(r.t-r.g).toFixed(1)+' Cr','rpt:gap'],...r.m.map(x=>[x[0],x[1]?'₹'+x[1]+' Cr':'—','rpt:'+x[0]])].map(x=>`<button data-dk="${x[2]}"><div class="l">${x[0]}</div><div class="v">${x[1]}</div></button>`).join('')}</div>`}
+$('#rptP').onchange=rpt;rpt();
+
+/* ================= Analytics: Portfolio Analytics ================= */
+const PEN=[['Saving Account',100],['Credit Card',46],['Insurance',41],['Personal Loan',32],['Home Loan',18]];
+$('#ppen').innerHTML=`<div class="avg"><b>2.8</b><span>Avg Products Per Customer</span></div>`+PEN.map(p=>`<button class="pr" data-dk="pen:${p[0]}"><span>${p[0]}</span><span class="t"><i style="width:${p[1]}%"></i></span><span class="p">${p[1]}%</span></button>`).join('');
+const pie=(p,c)=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="${c}33"/><path d="M22 22 L22 2 A20 20 0 ${p>50?1:0} 1 ${22+20*Math.sin(p/100*2*Math.PI)} ${22-20*Math.cos(p/100*2*Math.PI)} Z" fill="${c}"/></svg>`;
+$('#pind').innerHTML=[['Average Churn Score','16%',pie(16,'#d6336c'),'pi:churn'],['Wallet Shares','62%',pie(62,'#1677d2'),'pi:wallet'],['CLTV','₹ 42 Cr','<svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><path d="M2 36 L14 28 L24 31 L36 20 L46 22 L62 6 L62 38 L2 38Z" fill="#3aa55a55"/><polyline points="2,36 14,28 24,31 36,20 46,22 62,6" fill="none" stroke="#3aa55a" stroke-width="2"/></svg>','pi:cltv'],['NPS Score','82<small>/100</small>',pie(82,'#f0922d'),'pi:nps']].map(x=>`<button class="pib" data-dk="${x[3]}"><div><div class="l">${x[0]}</div><div class="v">${x[1]}</div></div>${x[2]}</button>`).join('');
+
+/* ================= Clients ================= */
+const AVC=[['#dcebfb','#1f4fa3'],['#fdf0d5','#8a5a00'],['#ece3f7','#5b2a86'],['#fde3e3','#a1262f'],['#dcf3e6','#1f7a45'],['#e6e8ff','#3a46a8']];
+const NAMES=[['Amit Verma','56787456'],['Rakhi Sinha','87657456'],['Sneha Kapoor','56787456'],['Rohan Desai','65277456'],['Teena Mitra','87657456'],['Utkarsh Singh','56787456'],['Kavya Iyer','76543210'],['Nikhil Bansal','66789012'],['Farhan Ali','58901234'],['Meghna Rao','71234567'],['Deepak Joshi','69012345'],['Pooja Nair','73456789'],['Varun Khanna','64567890'],['Ishita Shah','70123456']];
+let sd=5;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const RISK=['Low','Low','Moderate','Low','High','Low','Moderate','Low','High','Low','Low','Moderate','Low','High'];
+const CL=NAMES.map(([n,id],i)=>{const trv=i===0?1840000:Math.round((6+rnd()*40)*1e5);return {i,n,id,acc:String(2510+i*37).padStart(8,'0'),since:i===0?'12/09/2015':`${String(1+Math.floor(rnd()*28)).padStart(2,'0')}/${String(1+Math.floor(rnd()*12)).padStart(2,'0')}/${2012+Math.floor(rnd()*11)}`,risk:RISK[i],trv,hh:i%3!==2?'Household':'Individual',att:[0,4,8,11,13].includes(i),exp:RISK[i]==='High'||i===2,rev:i%2===0,col:AVC[i%AVC.length]}});
+const fam=c=>c.i===0?[['Priya Verma(Spouse)','Joint Acc Holder'],['Rahul Verma(Son)','Minor Acc'],['Anjali Verma(Doughter)','Minor Acc']]:[[c.n.split(' ')[1]==='Singh'?'Neha Singh(Spouse)':'Spouse','Joint Acc Holder'],['Child','Minor Acc']];
+const det=c=>c.i===0?{short:'Amit Kumar',kyc:c.kycDone?'Updated':'Pending',pan:'DFRET2345K',dob:'14/08/1984',bank:'Multiple',occ:'Salaried-IT',rating:'High Value',mob:'+91 98765 43210',em:'amit.verma@example.com',addr:'Flat 1204, Lodha Splendora, Thane West, Mumbai 400615'}:{short:c.n.split(' ')[0],kyc:c.kycDone||c.i%3?'Updated':'Pending',pan:'ABCDE'+(1000+c.i*77)+'F',dob:`${10+c.i}/0${1+c.i%9}/19${78+c.i%15}`,bank:c.i%2?'Single':'Multiple',occ:['Business Owner','Salaried-Finance','Doctor','Salaried-IT','Consultant'][c.i%5],rating:c.trv>2e6?'High Value':'Standard',mob:'+91 9'+String(800000000+c.i*1234567).slice(0,9),em:c.n.toLowerCase().replace(' ','.')+'@example.com',addr:['Bandra West, Mumbai','Koramangala, Bengaluru','Powai, Mumbai','Salt Lake, Kolkata','Banjara Hills, Hyderabad'][c.i%5]};
+const ACCS=[['Home Loan','home','#f3e7d6'],['Savings','pig','#dff1f5'],['Deposits','cash','#e8f3df'],['Auto Loan','car','#fde3e3'],['Property Loan','key','#e9e7f8'],['Agri Loan','leaf','#e3f2e6'],['Personal Loan','wallet','#fdeedc'],['Gold Loan','coin','#fbf0d1'],['Current Account','bank','#e6eef8']];
+const ACI={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',pig:'<path d="M5 11a7 6 0 0 1 13-2h2v4h-2a7 6 0 0 1-3 3v3h-3v-2h-3v2H6v-3a6 6 0 0 1-1-5"/><circle cx="15" cy="11" r=".8"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v2M17 19v2"/>',key:'<circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M17 5l2 2"/>',leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 14 10"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h3"/>',coin:'<ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v8c0 1.7 3 3 7 3s7-1.3 7-3V8"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>'};
+const held=c=>ACCS.map((a,j)=>({...a,on:c.i===0?true:((c.i*7+j*3)%4)!==0,bal:Math.round((c.trv/9)*(0.4+((c.i+j)%5)/5))}));
+let CNBA={},CLEADS={},CAI={},CACT={},CCASE={},CGOALS={},CMS={};
+function seed(c){if(CNBA[c.i])return;const f=c.n.split(' ')[0];
+ CNBA[c.i]=[{tg:'Needs Attention',cls:'t-a',t:'High Value FD Maturing, retention needed',on:"09 Feb' 26 | 11:30",k1:'Customer:',v1:c.n,k2:'Maturity Amount:',v2:'₹45 Lakhs',act:'Schedule Call'},{tg:'At Risk',cls:'t-r',t:'EMI Bounce - Personal Loan',on:"09 Feb' 26 | 11:30",k1:'Customer:',v1:c.n,k2:'EMI Amount:',v2:'₹18,450',act:'Schedule Call'}];
+ CLEADS[c.i]=[{st:'In-Review',cls:'t-n',t:'Auto Loan Application',k1:'Amount',v1:'₹5.6 L',k2:'Probability',v2:'85%',bt:['Follow Up','Edit','Delete']},{st:'Approved',cls:'t-g',t:'Credit Card Upgrade',k1:'Card Type',v1:'Signature',k2:'Amount',v2:'₹5 Lakhs',bt:['Dispatch Status']}];
+ CAI[c.i]=[{tg:['Wealth Management','Investment Growth'],t:'Mutual Fund SIP Initiation',d:'Significant surplus in savings account. Client has shown interest in equity markets based on recent app browsing history.',amt:'₹25,000 / month',sc:81},{tg:['Protection','Life Insurance'],t:'Term Life Insurance Upgrade',d:'Current coverage is inadequate based on recent income increase and new dependants.',amt:'₹1 Cr cover',sc:74}];
+ CACT[c.i]=[{d:'12',m:'Feb',t:'PL Cross - Sell Pitch',s:'Pre-approve offer ₹8L Discussion',ty:'Meeting',to:'Rahul Mehta (Lead)',st:'In Progress',open:true},{d:'12',m:'Feb',t:'FR Renewal Follow-up',s:'₹25L FD Maturing next week',ty:'Call',to:'Priya Sharma',st:'Scheduled',open:true},{d:'16',m:'Feb',t:'Customer is interested car Loan',s:'Pre-approve offer of ₹12L loan',ty:'Meeting',to:'Rahul Mehta (Lead)',st:'Scheduled',open:true},{d:'28',m:'Jan',t:'KYC document collection',s:'Address proof received',ty:'Task',to:'Priya Sharma',st:'Completed',open:false}];
+ CCASE[c.i]=[{id:'00366294',org:'Walk-In',cat:'Service Request',sub:'Major Alteration',on:'23/9/2025',st:'New',open:true},{id:'00366291',org:'Walk-In',cat:'Service Request',sub:'Major Alteration',on:'21/9/2025',st:'In Progress',open:true},{id:'00366188',org:'Phone',cat:'Complaint',sub:'Debit Card Blocked',on:'02/9/2025',st:'In Progress',open:true},{id:'00365902',org:'Email',cat:'Query',sub:'Statement Request',on:'14/8/2025',st:'Closed',open:false}];
+ CMS[c.i]=[['First Job Started','#1677d2','job',2,4],['Marriage','#3aa55a','ring',3,2],['Home Purchase','#d6336c','house',5,7],["Child's Education",'#f07f2a','book',2,4],['Retirement Planning','#c2185b','rocket',1,3]].map(m=>({n:m[0],c:m[1],ic:m[2],e:m[3],g:m[4]}));
+ CGOALS[c.i]=[{n:'Fixed Deposit',tv:5e5,av:1.8e5,dt:'12/08/2029',st:'In Progress',p:85,ms:"Home Purchase"},{n:'Educational Loan',tv:5e5,av:1.8e5,dt:'12/08/2029',st:'Open',p:85,ms:"Child's Education"},{n:'New Office Lease Fund',tv:5e5,av:1.8e5,dt:'12/08/2029',st:'Closed',p:85,ms:'First Job Started'},{n:'Retirement Corpus',tv:2e7,av:3.2e6,dt:'01/04/2044',st:'In Progress',p:16,ms:'Retirement Planning'}];
+}
+let sel=0,ctab='summary',ptab='key',clQ='',clF=null,clMode='tile',actOpen=true,caseOpen=true,caseF='All',actQ='',caseQ='',actAsc=true,showGoals=true,msSel=null;
+$('#clK').innerHTML=[
+ {l:'Client Needing Attention',ic:ICS.pulse('#f5a524'),dk:'clf:att',body:`<div class="v">${CL.filter(c=>c.att).length*0+12} <small style="font-size:17px">Clients</small></div><div class="d"><span class="vc">View Clients ›</span></div>`},
+ {l:'Risk Distribution',ic:ICS.warn('#d92d20'),dk:'clf:riskall',body:'<div class="hb3" style="height:5px;margin:10px 0 14px"><i style="width:62%;background:#3aa55a"></i><i style="width:26%;background:#f5b020"></i><i style="width:12%;background:#d92d20"></i></div><div class="rd"><span class="tg2 t-g" data-dk="clf:Low">Low: 840</span><span class="tg2 t-a" data-dk="clf:Moderate">Moderate: 120</span><span class="tg2 t-r" data-dk="clf:High">High: 120</span></div>'},
+ {l:'Exposure at Risk',ic:ICS.pulse('#1f9d4c'),dk:'clf:exp',body:'<div class="v">₹72 Cr <small class="dn">+04% vs last month ↗</small></div><div class="d"><span class="vc">View High Exposure Clients ›</span></div>'},
+ {l:'Upcoming Review',ic:ICS.pulse('#1f9d4c'),dk:'clf:rev',body:'<div class="v">45 <small style="font-size:17px">Client review pending</small></div><div class="d"><span class="vc">View Clients ›</span></div>'}].map(kc).join('');
+const FL={att:['Needing attention',c=>c.att],exp:['High exposure',c=>c.exp],rev:['Review pending',c=>c.rev],Low:['Low risk',c=>c.risk==='Low'],Moderate:['Moderate risk',c=>c.risk==='Moderate'],High:['High risk',c=>c.risk==='High']};
+const clRows=()=>CL.filter(c=>(!clQ||(c.n+' '+c.id).toLowerCase().includes(clQ))&&(!clF||FL[clF][1](c)));
+function clients(){
+ $('#clChips').innerHTML=clF?`<span class="chip">${FL[clF][0]} · ${clRows().length} shown<button data-clx="1" aria-label="Clear filter">✕</button></span>`:'';
+ $('#tileL').textContent=clMode==='tile'?'Tile view':'List view';
+ if(clMode==='list'){$('#clBody').innerHTML=`<div class="lv" style="overflow-x:auto;border-top:1px solid var(--ln2)"><table><thead><tr><th>Client</th><th>Mobile ID</th><th>Account No</th><th>Customer Since</th><th>Risk</th><th>Total Relationship Value</th><th>Type</th></tr></thead><tbody>${clRows().map(c=>`<tr><td><button class="lk" data-sel="${c.i}">${esc(c.n)}</button></td><td>${c.id}</td><td>${c.acc}</td><td>${c.since}</td><td><span class="pill ${c.risk==='Low'?'t-g':c.risk==='High'?'t-r':'t-a'}">${c.risk}</span></td><td>${inrF(c.trv)}</td><td>${c.hh}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No clients match.</td></tr>'}</tbody></table></div>`;return}
+ if(!$('#cls'))$('#clBody').innerHTML=`<div class="sp"><div class="sl"><label class="srch"><input id="clQ" placeholder="Search" aria-label="Search clients" value="${esc(clQ)}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label><div class="cls" id="cls"></div></div><div class="sr" id="clR"></div></div>`;
+ const R=clRows();if(R.length&&!R.some(c=>c.i===sel))sel=R[0].i;
+ $('#cls').innerHTML=R.map(c=>`<button class="ci${c.i===sel?' on':''}" data-sel="${c.i}"><span class="av" style="background:${c.col[0]};color:${c.col[1]}">${ini(c.n)}</span><span><span class="n" style="display:block">${esc(c.n)}</span><span class="id">${c.id}</span></span>${clF?`<span class="fl2"><span class="pill ${c.risk==='Low'?'t-g':c.risk==='High'?'t-r':'t-a'}">${c.risk}</span></span>`:''}</button>`).join('')||'<div class="empty">No clients match.</div>';
+ detail();
+}
+function detail(){const c=CL[sel];seed(c);const d=det(c);
+ const TABS=[['summary','Summary'],['fin','Financial & Compliance'],['risk','Risk & Intelligence'],['deals','Deals & Leads'],['act','Activities & Cases'],['ms','Milestones']];
+ let body='';
+ if(ctab==='summary'){const keyI=ptab==='key';
+  body=`<div class="g2b"><div class="bx"><h4>Profile Details</h4><div class="ut"><button class="${keyI?'on':''}" data-pt="key">Key Information</button><button class="${keyI?'':'on'}" data-pt="contact">Contact Details</button></div>${keyI?`<div class="kv">${[['Short Name',d.short],['KYC Updated',`<span class="tg2 ${d.kyc==='Pending'?'t-r':'t-g'}">${d.kyc}</span>`],['PAN Number',d.pan],['Date of Birth',d.dob],['Existing Bank Setup',d.bank],['Occupation',d.occ],['Customer Since',c.since],['Account Rating',d.rating]].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>${d.kyc==='Pending'?`<button class="btn" style="margin-top:14px" data-dk="kyc:${c.i}">Update KYC</button>`:''}`:`<div class="kv">${[['Mobile',d.mob],['Email',d.em],['Preferred Channel','WhatsApp'],['Preferred Time','10 AM – 1 PM'],['Address',d.addr]].map(x=>`<div${x[0]==='Address'?' style="grid-column:1/-1"':''}><div class="k">${x[0]}</div><div class="v">${esc(x[1])}</div></div>`).join('')}</div><div class="bs" style="margin-top:14px"><button class="btn" data-dk="call:${c.i}">Call</button><button class="btn" data-dk="mail:${c.i}">Email</button><button class="btn" data-dk="editc:${c.i}">Edit contact</button></div>`}</div>
+  <div class="bx"><h4><span>Family &amp; Relationships <i class="it">i</i></span></h4><div class="sub" style="margin-top:0">Household Members</div>${fam(c).map(f=>`<div class="rl"><span>${esc(f[0])}</span><span>${f[1]}</span></div>`).join('')}<div class="sub">Key Nominees</div>${[['Savings Account',fam(c)[0][0].split('(')[0]],['Fixed Deposits',fam(c)[0][0].split('(')[0]],['Life Insurance',(fam(c)[1]||fam(c)[0])[0].split('(')[0]]].map(x=>`<div class="rl"><span>${x[0]}</span><button class="lk" data-dk="nom:${esc(x[1])}|${esc(x[0])}">${esc(x[1])}</button></div>`).join('')}</div>
+  <div class="bx"><h4><span>Account Wise <i class="it">i</i></span></h4><div class="aw">${held(c).map((a,j)=>`<button class="awb${a.on?'':' off'}" data-dk="acc:${c.i}:${j}"><span class="ico" style="background:${a[2]}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d4350" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ACI[a[1]]}</svg></span>${a[0].replace(' ','<br>')}${a.on?'':'<small>Not held</small>'}</button>`).join('')}</div></div>
+  <div class="bx"><h4><span>Next Best Action <i class="it">i</i></span></h4>${CNBA[c.i].map((x,j)=>`<div class="nba"><span class="tg2 ${x.cls}">${x.tg}</span><h5>${esc(x.t)}</h5><div class="t">Triggered on : <b>${x.on}</b></div><div class="mm"><span>${x.k1}<b>${esc(x.v1)}</b></span><span>${x.k2}<b>${x.v2}</b></span></div><div class="bs"><button class="ob" data-dk="nbacall:${c.i}:${j}">${x.done?'✓ Call scheduled':x.act}</button><span class="sep"></span><button class="ob" data-dk="nbaedit:${c.i}:${j}">Edit</button><span class="sep"></span><button class="ob" data-dk="nbadel:${c.i}:${j}">Delete</button></div></div>`).join('')||'<div class="empty">No actions. <button class="lk" data-dk="nbaedit:'+c.i+':new">Add one</button></div>'}</div></div>`}
+ if(ctab==='fin')body=`<div class="g2b"><div class="bx"><h4><span>Income &amp; Financial Summary <i class="it">i</i></span></h4><div class="kv">${[['Estimated Annual Income',inrF(c.i?c.trv*1.3:2400000)],['Total Relationship Value',inrF(c.trv)],['Total Assets (Deposits/Investments)',inrF(c.i?c.trv*.66:1220000)],['Total Liabilities (Loans)',inrF(c.i?c.trv*.34:620000)],['Average Monthly Balance',inrF(c.i?c.trv*.08:145000)],['Expected Wallet Share',(c.i?50+c.i%30:65)+'%']].map((x,j)=>`<button class="br" style="display:block;border:0;padding:0" data-dk="fin:${c.i}:${j}"><div class="k" style="font-size:13px;color:#475467">${x[0]}</div><div class="v" style="font-size:13.5px;font-weight:400;margin-top:2px">${x[1]}</div></button>`).join('')}</div></div>
+ <div class="bx"><h4><span>Compliance Status <i class="it">i</i></span></h4><div class="kv">${[['CIBIL Score',`<span class="up">${c.i?700+c.i*7:782} (${c.i&&700+c.i*7<750?'Good':'Excellent'})</span>`],['AML Risk Rating',c.risk==='High'?'Medium':'Low'],['Income Tax Filings','Filed (FY25)'],['FATCA Status','Compliant'],['KYC Review Status',`<span style="color:#c98a00">Due in ${15+c.i} Days</span>`],['Last Reviewed','Q3 FY25']].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div><button class="btn" style="margin-top:16px" data-dk="kycrev:${c.i}">Schedule KYC review</button></div></div>`;
+ if(ctab==='risk')body=`<div class="bx"><h4><span>${SPK} AI Insight</span></h4><div class="aii"><h5>Advanced analytics indicate a ${88-c.i%10}% propensity score for onboarding a Home Loan Top-up or Personal Loan</h5><div class="aig">${[['Estimated Incremental NII:','₹45,000 Annually'],['Additional Fee Income Potential:','₹8,000-12,000'],['Credit Optimization Scope','₹5L–₹8L'],['Average Cycle','36 Months']].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div><div class="sub" style="font-size:13.5px">AI Rationale</div><ul class="air"><li>Consistent salary credits with 15% YoY increment</li><li>Excellent repayment history on existing credit cards</li><li>Recent high-value transactions indicating home renovation</li><li>Peer segment customers highly leverage personal loans</li></ul></div>${CAI[c.i].dismissed?'<p class="mut" style="margin:12px 0 0">Insight dismissed. <button class="lk" data-dk="aiundo:'+c.i+'">Undo</button></p>':`<div class="aia">AI Action <button class="ob" data-dk="aiprop:${c.i}">Generate Proposal</button><button class="ob" data-dk="call:${c.i}">Schedule Call</button><button class="ob" data-dk="aipre:${c.i}">Initiate Pre Approval</button><button class="ob" data-dk="aidis:${c.i}">Dismiss</button></div>`}</div>
+ <div class="bx" style="margin-top:16px"><h4><span>Risk Signals</span><span class="pill ${c.risk==='Low'?'t-g':c.risk==='High'?'t-r':'t-a'}">${c.risk} risk</span></h4>${barsH([['Credit utilisation',38+c.i%20,(38+c.i%20)+'%'],['Missed EMIs (12m)',c.risk==='High'?3:c.risk==='Moderate'?1:0,String(c.risk==='High'?3:c.risk==='Moderate'?1:0)],['Balance trend (90d)',c.risk==='High'?20:70,c.risk==='High'?'Falling':'Stable'],['Churn score',c.risk==='High'?61:c.risk==='Moderate'?34:12,(c.risk==='High'?61:c.risk==='Moderate'?34:12)+'%']])}</div>`;
+ if(ctab==='deals')body=`<div class="g2b"><div class="bx"><h4><span>Active Leads <i class="it">i</i></span><button class="lk" style="font-size:12.5px;font-weight:400" data-dk="lead:${c.i}:new">+ Add lead</button></h4>${CLEADS[c.i].map((x,j)=>`<div class="ld"><span class="tg2 ${x.cls}">${x.st}</span><h5>${esc(x.t)}</h5><div class="mm"><span>${x.k1}<b>${esc(x.v1)}</b></span><span>${x.k2}<b>${esc(x.v2)}</b></span></div><div class="bs">${x.bt.map((b,k)=>`${k?'<span class="sep"></span>':''}<button class="ob" data-dk="ld:${c.i}:${j}:${b}">${b}</button>`).join('')}</div></div>`).join('')||'<div class="empty">No active leads.</div>'}</div>
+ <div class="bx"><h4><span>${SPK} AI Identified Opportunities <i class="it">i</i></span></h4>${CAI[c.i].map((x,j)=>`<div class="oc"><div class="bd"><div class="icn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></div><div class="tgs">${x.tg.map(t=>`<span>${t}</span>`).join('')}</div><h5>${esc(x.t)}</h5><p>${esc(x.d)}</p></div><div class="ft"><button data-dk="aideep:${c.i}:${j}">${SPK} Deep Dive Analysis</button><button class="${x.inP?'done':''}" data-dk="aimove:${c.i}:${j}">${x.inP?'✓ In Pipeline':'⇄ Move to Pipeline'}</button></div></div>`).join('')}</div></div>`;
+ if(ctab==='act'){const A=CACT[c.i].map((a,j)=>({...a,j})).filter(a=>a.open===actOpen&&(!actQ||a.t.toLowerCase().includes(actQ)));if(!actAsc)A.reverse();const K=CCASE[c.i].map((a,j)=>({...a,j})).filter(a=>a.open===caseOpen&&(caseF==='All'||a.cat===caseF)&&(!caseQ||(a.id+a.sub).toLowerCase().includes(caseQ)));
+  body=`<div class="g2b"><div class="bx"><div class="at"><button class="${actOpen?'on':''}" data-ao="1">Open Activities</button><button class="${actOpen?'':'on'}" data-ao="0">Closed Activities</button></div><div class="tbr"><button data-dk="aref:${c.i}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></svg>Refresh</button><label style="display:inline-flex;gap:6px;align-items:center;font-size:13.5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="aq" placeholder="Search" value="${esc(actQ)}" aria-label="Search activities"></label><button data-dk="asort:1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg>Sort By</button><button data-dk="anew:${c.i}">+ Add</button></div>
+  ${A.map(a=>`<div class="av2"><div class="dt"><small>${a.m}</small>${a.d}</div><div><h6><button data-dk="act:${c.i}:${a.j}">${esc(a.t)}</button></h6><div class="s">${esc(a.s)}</div><div class="g"><span>Type<b>${a.ty}</b></span><span>Assigned to<b>${esc(a.to)}</b></span><span style="justify-self:end"><span class="tg2 ${a.st==='In Progress'?'t-a':a.st==='Scheduled'?'t-b':'t-g'}">${a.st}</span></span></div></div></div>`).join('')||'<div class="empty">No activities.</div>'}</div>
+  <div class="bx"><div class="at"><button class="${caseOpen?'on':''}" data-co="1">Open Cases</button><button class="${caseOpen?'':'on'}" data-co="0">Closed Cases</button></div><div class="fc">${['All','Service Request','Complaint','Query'].map(f=>`<button class="${f===caseF?'on':''}" data-cf="${f}">${f}</button>`).join('')}</div><div class="tbr"><button data-dk="cref:${c.i}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></svg>Refresh</button><label style="display:inline-flex;gap:6px;align-items:center;font-size:13.5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="cq" placeholder="Search" value="${esc(caseQ)}" aria-label="Search cases"></label><button data-dk="cnew:${c.i}">+ Add</button></div>
+  ${K.map(k=>`<div class="csi"><div class="org">Origin<b>${k.org}</b></div><div><button class="lk id2" data-dk="case:${c.i}:${k.j}">${k.id}</button><div class="kv">${[['Category',k.cat],['Sub Category',k.sub],['Created On',k.on],['Status Code',k.st]].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${esc(x[1])}</div></div>`).join('')}</div></div></div>`).join('')||'<div class="empty">No cases.</div>'}</div></div>`}
+ if(ctab==='ms'){const G=CGOALS[c.i].filter(g=>!msSel||g.ms===msSel);
+  const MI={job:'<path d="M7 11V7a5 5 0 0 1 10 0v4M4 11h16v9H4z"/>',ring:'<circle cx="12" cy="14" r="6"/><path d="m9 4 3 4 3-4"/>',house:'<circle cx="9" cy="10" r="3"/><circle cx="15" cy="10" r="3"/><path d="M4 20c0-3 2-5 5-5s5 2 5 5M10 20c0-3 2-5 5-5s5 2 5 5"/>',book:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',rocket:'<path d="M12 2c4 3 5 8 3 13H9C7 10 8 5 12 2z"/><circle cx="12" cy="9" r="1.5"/><path d="M9 15l-3 4M15 15l3 4"/>'};
+  body=`<div class="ms"><div class="msh"><h4>Milestones</h4><div class="a"><button data-dk="msref:${c.i}" aria-label="Refresh milestones"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></svg></button><button data-dk="msadd:${c.i}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add Milestone</button></div></div><div class="msd">Track ${esc(c.n)}’s key milestones, marriage, home purchase, and financial targets across ${c.i===0?'his':'their'} growth journey.</div>
+  <div class="tl">${CMS[c.i].map(m=>`<button class="tli${msSel===m.n?' on':''}" style="color:${m.c}" data-ms="${esc(m.n)}" aria-pressed="${msSel===m.n}"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${MI[m.ic]||MI.job}</svg></span><span class="st2"></span><b>${esc(m.n)}</b><small>${String(m.e).padStart(2,'0')} Events, ${String(m.g).padStart(2,'0')} Goals</small><span class="stem"></span><span class="dt2"></span></button>`).join('')}</div>
+  <div class="fg"><div class="fgh"><h5>${msSel?esc(msSel)+' goals':'All Financial Goals'}${msSel?` <button class="lk" style="font-size:12px;font-weight:400" data-ms="">Show all</button>`:''}</h5><button class="lk" data-dk="goals:${c.i}">${showGoals?'Hide Goals':'Show Goals'}</button></div>${showGoals?(G.map(g=>{const j=CGOALS[c.i].indexOf(g);const C=2*Math.PI*9;return `<div class="gi"><h6>${esc(g.n)}<button class="kb" data-gm="${c.i}:${j}" aria-label="Goal options" aria-haspopup="menu">⋮</button></h6><div class="gg"><span>Target Value<b>${inr(g.tv).replace(' L',' Lakhs')}</b></span><span>Actual Value<b>${inr(g.av).replace(' L',' Lakhs')}</b></span><span>Target Date<b>${g.dt}</b></span><span>Status<b><span class="tg2 ${g.st==='In Progress'?'t-a':g.st==='Open'?'t-r':'t-g'}">${g.st}</span></b></span><span class="rng"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#e3e5e8" stroke-width="3"/><circle cx="12" cy="12" r="9" fill="none" stroke="#3aa55a" stroke-width="3" stroke-dasharray="${C*g.p/100} ${C}" transform="rotate(-90 12 12)"/></svg>${g.p}% Completed</span></div></div>`}).join('')||'<div class="empty">No goals under this milestone. <button class="lk" data-dk="goaladd:'+c.i+'">Add goal</button></div>')+`<button class="lk" style="margin:10px 0 0 24px;font-size:12.5px" data-dk="goaladd:${c.i}">+ Add goal</button>`:''}</div></div>`}
+ $('#clR').innerHTML=`<div class="crh"><span class="av" style="background:${c.col[0]};color:${c.col[1]}">${ini(c.n)}</span><div><h3>${esc(c.n)}</h3><div class="g">${[['Account No',c.acc],['Customer Since',c.since],['Risk Category',c.risk],['Total Relationship Value',inrF(c.trv)]].map(x=>`<div><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div></div><span class="hh">${c.hh}</span></div><div class="ct" role="tablist">${TABS.map(([id,l])=>`<button class="${id===ctab?'on':''}" role="tab" aria-selected="${id===ctab}" data-ct="${id}">${l}</button>`).join('')}</div><div class="cb">${body}</div>`;
+ const aq=$('#aq');if(aq)aq.oninput=e=>{actQ=e.target.value.toLowerCase();const p=e.target.selectionStart;detail();const n=$('#aq');n.focus();n.setSelectionRange(p,p)};
+ const cq=$('#cq');if(cq)cq.oninput=e=>{caseQ=e.target.value.toLowerCase();const p=e.target.selectionStart;detail();const n=$('#cq');n.focus();n.setSelectionRange(p,p)};
+}
+$('#clBody').addEventListener('click',e=>{let b;
+ if(b=e.target.closest('[data-sel]')){sel=+b.dataset.sel;if(clMode==='list'){clMode='tile';$('#clBody').innerHTML=''}clients();return}
+ if(b=e.target.closest('[data-ct]')){ctab=b.dataset.ct;detail();return}
+ if(b=e.target.closest('[data-pt]')){ptab=b.dataset.pt;detail();return}
+ if(b=e.target.closest('[data-ao]')){actOpen=b.dataset.ao==='1';detail();return}
+ if(b=e.target.closest('[data-co]')){caseOpen=b.dataset.co==='1';detail();return}
+ if(b=e.target.closest('[data-cf]')){caseF=b.dataset.cf;detail();return}
+ if(b=e.target.closest('[data-ms]')){msSel=b.dataset.ms&&msSel!==b.dataset.ms?b.dataset.ms:null;detail();return}
+ if(b=e.target.closest('[data-gm]')){e.stopPropagation();const[ci,j]=b.dataset.gm.split(':');openPop(b,`<button data-dk="goal:${ci}:${j}">Update progress</button><button data-dk="goalst:${ci}:${j}:Closed">Mark closed</button><button data-dk="goaldel:${ci}:${j}">Delete goal</button>`)}});
+$('#clBody').addEventListener('input',e=>{if(e.target.id==='clQ'){clQ=e.target.value.trim().toLowerCase();const R=clRows();if(R.length&&!R.some(c=>c.i===sel))sel=R[0].i;$('#cls').innerHTML='';clients()}});
+$('#clChips').onclick=e=>{if(e.target.closest('[data-clx]')){clF=null;clients()}};
+$('#addCl').onclick=()=>drill('newcl:1');
+$('#tileV').onclick=e=>openPop(e.currentTarget,`<button data-cm="tile" class="${clMode==='tile'?'sel':''}">Tile view</button><button data-cm="list" class="${clMode==='list'?'sel':''}">List view</button>`);
+
+/* ================= Opportunity + Pipeline ================= */
+const OPP={up:[{tg:['Credit Expansion','Pre-approved'],t:'Pre-approved Personal Loan Upgrade',d:'Strong repayment history on existing auto loan. Client eligible for ₹5L pre-approved personal loan with 40% probability of conversion based on recent salary credits.',sd:'Mar, 2026',ex:'₹5 L',amt:5e5,sc:72,who:'Zeenat Khan',pc:'Personal Loan',imp:'High potential to increase unsecured lending book. Client has maintained average quarterly balance of ₹2.5L and has no other active personal loans.',mkt:'Retail credit demand is peaking ahead of the festive season. Pre-approved offers have shown a 25% higher conversion rate in this segment.',sen:'Positive. Client recently inquired about home renovation financing options.'},
+ {tg:['Card Upgrade','Fee Income'],t:'Premium Credit Card Upgrade',d:'Client spending pattern indicates high travel and dining expenses. Eligible for Signature Credit Card upgrade with enhanced rewards and lounge access.',sd:'Jul, 2026',ex:'₹2L Limit',amt:2e5,sc:81,who:'Rakhi Sinha',pc:'Credit Card Upgrade',imp:'Upgrade raises annual fee income and interchange; travel spend of ₹1.4L per quarter would move to the premium card.',mkt:'Premium card adoption in the metro priority segment grew 18% this year.',sen:'Neutral to positive. Client asked about lounge access on the last call.'},
+ {tg:['Investment','CASA to Wealth'],t:'Wealth Management Onboarding',d:'High idle balance in Savings Account (₹15L+ for 6 months). Opportunity to pitch Mutual Funds and structured products for better yield.',sd:'May, 2026',ex:'₹10L',amt:1e6,sc:76,who:'Sneha Kapoor',pc:'Wealth Onboarding',imp:'Moves ₹10L of idle CASA into fee-earning wealth products with an estimated ₹22K annual trail income.',mkt:'Equity inflows remain strong; balanced advantage funds are the most requested product this quarter.',sen:'Positive. Client opened two research reports in the app last week.'}],
+ cross:[{tg:['Protection','Health'],t:'Family Floater Health Cover',d:'Household of four with no health insurance on record. Eligible for ₹25L family floater with tax benefit under Section 80D.',sd:'Apr, 2026',ex:'₹25L cover',amt:3.2e4,sc:68,who:'Amit Verma',pc:'Health Insurance',imp:'Adds a protection product and lifts products-per-customer from 3 to 4.',mkt:'Health cover renewals peak in Q1; bundled family plans convert 30% better.',sen:'Positive. Client mentioned a hospital visit in the last RM call.'},{tg:['Investment','Demat'],t:'Demat & Trading Account',d:'Frequent IPO applications through another broker. Offer an integrated 3-in-1 account linked to the existing savings account.',sd:'Jun, 2026',ex:'₹0 (fee based)',amt:1.5e4,sc:64,who:'Rohan Desai',pc:'Demat Account',imp:'Brokerage and AMC income; deepens wallet share in investments.',mkt:'Retail participation in IPOs is at a three-year high.',sen:'Neutral. Client is price-sensitive about brokerage.'}]};
+let oppT='up';
+const STAGES=['Qualified','Proposed','On Hold','Won','Closed Won','Closed Lost'];
+let PIPE=[{t:'Auto Loan Top-Up',who:'Rahul Sharma',amt:18.5e5,sc:78,st:'Qualified',mine:true},{t:'Home Loan Balance Transfer',who:'Priya Patel',amt:45e5,sc:85,st:'Proposed',mine:false},{t:'Credit Card Limit Enhancement',who:'Amit Kumar',amt:1.5e5,sc:92,st:'Won',mine:true}];
+let pv='all',pq='',PF={min:0,max:0};
+function oppK(){const q=PIPE.filter(p=>['Qualified','Proposed'].includes(p.st)).length,open=PIPE.filter(p=>!['Closed Won','Closed Lost'].includes(p.st)).length;
+ $('#opK').innerHTML=[{l:'Opportunity Value',ic:ICS.pulse('#f5a524'),dk:'ok:value',body:`<div class="v">₹ 4.5 Cr</div><div class="d" style="font-size:11.5px">Up Sell Opportunity <b>12</b></div>`},{l:'Target Revenue',ic:ICS.pulse('#f5a524'),dk:'ok:target',body:`<div class="v">₹ 24 Cr</div><div class="d" style="font-size:11.5px">Cross Sell Opportunity <b>${OPP.cross.length}</b></div>`},{l:'Projected Income',ic:ICS.pulse('#f5a524'),dk:'ok:proj',body:`<div class="v">₹1.2 Cr</div><div class="d" style="font-size:11.5px"><b>${q}</b> Qualified Opportunity in Pipeline</div>`},{l:'Avg Loan Disbursal Time',ic:ICS.warn('#d92d20'),dk:'ok:tat',body:`<div class="v">4 Days</div><div class="d" style="font-size:11.5px"><b>${open}</b> Opportunity in Pipeline</div>`}].map(kc).join('')}
+function opps(){$('#opT').innerHTML=[['up','Up-Sell'],['cross','Cross-Sell']].map(([k,l])=>`<button class="${k===oppT?'on':''}" data-ot="${k}">${l}</button>`).join('');
+ $('#opG').innerHTML=OPP[oppT].map((o,j)=>`<div class="oc"><div class="bd"><div class="icn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></div><div class="tgs">${o.tg.map(t=>`<span>${t}</span>`).join('')}</div><h5>${esc(o.t)}</h5><p>${esc(o.d)}</p><div class="mt"><span>Start Date <b>${o.sd}</b></span><span>|</span><span>Exposure <b>${o.ex}</b></span></div></div><div class="ft"><button data-dk="deep:${oppT}:${j}">${SPK} Deep Dive Analysis</button><button class="${o.inP?'done':''}" data-dk="move:${oppT}:${j}">${o.inP?'✓ In Pipeline':'⇄ Move to Pipeline'}</button></div></div>`).join('')}
+$('#opT').onclick=e=>{const b=e.target.closest('[data-ot]');if(b){oppT=b.dataset.ot;opps()}};
+$('#oppRef').onclick=()=>{opps();oppK();toast('Opportunities refreshed')};
+const pRows=()=>PIPE.map((p,i)=>({...p,i})).filter(p=>(pv==='all'||(pv==='mine'&&p.mine)||(pv==='hi'&&p.sc>=85))&&(!pq||(p.t+' '+p.who).toLowerCase().includes(pq))&&p.sc>=PF.min&&(!PF.max||p.amt<=PF.max*1e5));
+function kanban(newI){const R=pRows();
+ $('#kan').innerHTML=STAGES.map(s=>{const L=R.filter(p=>p.st===s);const tot=L.reduce((t,p)=>t+p.amt,0);return `<div class="kc2" data-stage="${s}"><div class="kh"><b>${s}</b><span class="n">${String(L.length).padStart(2,'0')}</span><small>Total - ${tot?`<b>${inr(tot)}</b>`:'0'}</small></div><div class="kl">${L.map(p=>`<div class="kd${p.i===newI?' new':''}" draggable="true" data-pi="${p.i}" tabindex="0" aria-label="${esc(p.t)} for ${esc(p.who)}, ${inr(p.amt)}, stage ${s}"><div class="t"><h6>${esc(p.t)}</h6><button class="kb" data-km="${p.i}" aria-label="Card options" aria-haspopup="menu">⋮</button></div><div class="who">${esc(p.who)}</div><div class="r"><span>Amount</span><b>${inr(p.amt)}</b></div><div class="r"><span>Opportunity Score</span><b>${p.sc}%</b></div></div>`).join('')}</div></div>`}).join('');
+ const n=(PF.min?1:0)+(PF.max?1:0);$('#pfc').textContent=n?` (${n})`:'';}
+let dragI=null;
+$('#kan').addEventListener('dragstart',e=>{const c=e.target.closest('[data-pi]');if(c){dragI=+c.dataset.pi;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(dragI))}catch(x){}}});
+$('#kan').addEventListener('dragover',e=>{const col=e.target.closest('[data-stage]');if(col&&dragI!==null){e.preventDefault();document.querySelectorAll('.kc2.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')}});
+$('#kan').addEventListener('dragleave',e=>{const col=e.target.closest('[data-stage]');if(col&&!col.contains(e.relatedTarget))col.classList.remove('over')});
+$('#kan').addEventListener('drop',e=>{const col=e.target.closest('[data-stage]');if(col&&dragI!==null){e.preventDefault();moveTo(dragI,col.dataset.stage)}dragI=null});
+$('#kan').addEventListener('dragend',()=>{dragI=null;document.querySelectorAll('.kc2.over').forEach(x=>x.classList.remove('over'))});
+const moveTo=(i,s)=>{const p=PIPE[i];if(p.st===s){kanban();return}p.st=s;kanban(i);oppK();toast(`${p.t} moved to ${s}`)};
+$('#kan').addEventListener('click',e=>{const k=e.target.closest('[data-km]');if(k){e.stopPropagation();const i=+k.dataset.km;openPop(k,`<button data-dk="pc:${i}">View details</button><div class="h">Move to</div>${STAGES.filter(s=>s!==PIPE[i].st).map(s=>`<button data-mv="${i}|${s}">${s}</button>`).join('')}<hr><button data-dk="pdel:${i}">Remove from pipeline</button>`);return}const c=e.target.closest('[data-pi]');if(c)drill('pc:'+c.dataset.pi)});
+$('#kan').addEventListener('keydown',e=>{const c=e.target.closest('[data-pi]');if(c&&e.key==='Enter'&&e.target===c)drill('pc:'+c.dataset.pi)});
+$('#pv').onchange=e=>{pv=e.target.value;kanban()};
+$('#pqB').onclick=()=>{const i=$('#pq');i.hidden=!i.hidden;if(!i.hidden)i.focus();else{i.value='';pq='';kanban()}};
+$('#pq').oninput=e=>{pq=e.target.value.trim().toLowerCase();kanban()};
+$('#pf').onclick=()=>push({t:'Pipeline filters',c:'Filters',b:`<div class="fm"><div class="fl"><label for="fmin">Minimum opportunity score (%)</label><input id="fmin" type="number" min="0" max="100" value="${PF.min||''}" placeholder="0"></div><div class="fl"><label for="fmax">Maximum amount (₹ lakh)</label><input id="fmax" type="number" min="0" value="${PF.max||''}" placeholder="No limit"></div></div>`,f:[['Reset','btn',()=>{PF={min:0,max:0};kanban();closeM()}],['Apply','btn dk',()=>{PF={min:+val('fmin')||0,max:+val('fmax')||0};kanban();closeM();toast(pRows().length+' opportunities match',false)}]]});
+
+/* ================= Revenue drill-down ================= */
+const PR=[{n:'Savings & CASA',ic:'cash',bg:'#fbf0d1',acc:1180,tot:1.94,d:0.21,m:[['Total CASA Balance','₹96.4 Cr'],['Average Balance','₹8.17 L'],['CASA Ratio','44%'],['Dormancy','3.8%','r']],nr:1.32,nm:68,rt:'+0.1%',rl:'(Low)',rows:[['Net Interest Margin on Float',1.18],['Debit Card Interchange',0.31],['Account Maintenance Fees',0.24],['Transaction Charges',0.21]]},
+ {n:'Credit Cards',ic:'bank',bg:'#dfe9f8',acc:590,tot:0.82,d:0.09,m:[['Total Spend Volume','₹28.4 Cr'],['Average Ticket Size','₹4,810'],['Average Utilisation Ratio','41%'],['Delinquency (30+DPD)','2.1%','r']],nr:0.51,nm:62,rt:'+0.3%',rl:'(Low-Moderate)',rows:[['Gross Interest Income',0.46],['Interchange Income',0.22],['Annual Fees',0.08],['Late Payment Charges',0.06]]},
+ {n:'Personal Loans',ic:'coin',bg:'#ece3f7',acc:312,tot:1.38,d:0.17,m:[['Total Book','₹38.6 Cr'],['Average Ticket Size','₹12.4 L'],['Average Tenure','42 months'],['Delinquency (30+DPD)','2.9%','r']],nr:0.96,nm:70,rt:'+0.4%',rl:'(Moderate)',rows:[['Gross Interest Income',1.12],['Processing Fees',0.14],['Foreclosure Charges',0.07],['Insurance Cross-sell',0.05]]},
+ {n:'Home Loans',ic:'home',bg:'#fde3e3',acc:204,tot:1.12,d:0.08,m:[['Total Book','₹64.2 Cr'],['Average Ticket Size','₹31.5 L'],['Average LTV','62%'],['Delinquency (30+DPD)','0.9%','g']],nr:0.74,nm:66,rt:'-0.1%',rl:'(Low)',rows:[['Gross Interest Income',0.96],['Processing Fees',0.08],['Insurance Cross-sell',0.05],['Other Charges',0.03]]},
+ {n:'Investments & FDs',ic:'cash',bg:'#dcf3e6',acc:640,tot:0.96,d:0.14,m:[['Total AUM','₹48.6 Cr'],['SIP Book','₹1.2 Cr / month'],['FD Renewal Rate','78%'],['Redemptions (90d)','4.2%','r']],nr:0.71,nm:74,rt:'+0.2%',rl:'(Low)',rows:[['MF Trail Commission',0.42],['FD Spread',0.31],['PMS / AIF Fees',0.15],['Bond Distribution',0.08]]},
+ {n:'Insurance & Third Party',ic:'leaf',bg:'#e6e8ff',acc:455,tot:0.58,d:0.06,m:[['Premium Collected','₹7.4 Cr'],['Policies Active','612'],['Renewal Rate','83%'],['Lapse Rate','6.1%','r']],nr:0.44,nm:76,rt:'+0.2%',rl:'(Low)',rows:[['Life Insurance Commission',0.27],['Health Insurance Commission',0.16],['General Insurance',0.09],['Other Third Party',0.06]]}];
+const FIC=['#3aa55a','#e5533d','#f5b020','#1677d2'];
+let prSel=1,prQ='',qtr='Quarter 4';
+function revenue(){const L=PR.map((p,i)=>({...p,i})).filter(p=>!prQ||p.n.toLowerCase().includes(prQ));
+ $('#rvL').innerHTML=L.map(p=>`<button class="pli${p.i===prSel?' on':''}" data-pr="${p.i}"><span class="ico" style="background:${p.bg}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d4350" stroke-width="1.7" aria-hidden="true">${ACI[p.ic]}</svg></span>${esc(p.n)}</button>`).join('')||'<div class="empty">No products match.</div>';
+ const p=PR[prSel],f={'Quarter 1':.82,'Quarter 2':.9,'Quarter 3':.95,'Quarter 4':1}[qtr],T=p.rows.reduce((s,r)=>s+r[1],0)*f;
+ $('#rvR').innerHTML=`<div class="prh"><div><h3>${p.n==='Credit Cards'?'Credit Card':esc(p.n)}</h3><div class="m">Active Accounts <b>${p.acc}</b></div></div><div class="la">Last activity time : Jan 29, 2025 09:09 PM</div></div>
+ <div style="padding:20px">
+ <div class="psn"><h4>Portfolio Snapshot<select class="per" id="qtr" aria-label="Quarter">${['Quarter 1','Quarter 2','Quarter 3','Quarter 4'].map(q=>`<option${q===qtr?' selected':''}>${q}</option>`).join('')}</select></h4><div class="big"><b>₹${(p.tot*f).toFixed(2)} Cr</b><span>Total Revenue Contributed</span><span class="up" style="font-size:12px">+₹${(p.d*f).toFixed(2)} Cr ↗</span></div><div class="m4">${p.m.map(x=>`<div><div class="k">${x[0]}</div><div class="v" style="${x[2]==='r'?'color:#d43a4f':x[2]==='g'?'color:var(--green)':''}">${x[1]}</div></div>`).join('')}</div></div>
+ <div class="g2b"><div class="bx"><div style="font-size:14px;font-weight:500;margin-bottom:12px">Net Income Income Analysis</div><div class="nii"><div><div class="k">Net Revenue</div><div class="v">₹${(p.nr*f).toFixed(2)} Cr</div></div><div><div class="k">Net Margin</div><div class="v up">${p.nm}%</div></div><div><div class="k">Risk Trend</div><div class="v ${p.rt[0]==='-'?'up':'up'}">${p.rt} <small>${p.rl}</small></div></div></div>${p.rows.map((r,j)=>`<button class="lr" data-dk="rvrow:${prSel}:${j}"><span>${r[0]}</span><span>₹${(r[1]*f).toFixed(2)} Cr</span></button>`).join('')}<div class="lr" style="color:#d43a4f;border-top:1px solid var(--ln2);margin-top:4px;padding-top:9px"><span>Direct Cost (Rewards + Processing)</span><span>-₹${((T-p.nr*f)).toFixed(2)} Cr</span></div></div>
+ <div class="bx"><div style="font-size:14px;font-weight:500;margin-bottom:12px">Fee Income Breakdown</div><div><b style="font-size:15px">₹${T.toFixed(2)} Cr</b> Total Consolidated NFI</div><div class="stk">${p.rows.map((r,j)=>`<i style="width:${r[1]*f/T*100}%;background:${FIC[j]}" title="${esc(r[0])}"></i>`).join('')}</div>${p.rows.map((r,j)=>`<button class="lr" data-dk="rvrow:${prSel}:${j}"><span><i style="background:${FIC[j]}"></i>${r[0].replace('Gross Interest Income','Interest Income').replace('Interchange Income','Interchange')}</span><span>₹${(r[1]*f).toFixed(2)} Cr</span></button>`).join('')}</div></div></div>`;
+ $('#qtr').onchange=e=>{qtr=e.target.value;revenue()};
+}
+$('#rvL').onclick=e=>{const b=e.target.closest('[data-pr]');if(b){prSel=+b.dataset.pr;revenue()}};
+$('#rvQ').oninput=e=>{prQ=e.target.value.trim().toLowerCase();revenue()};
+$('#rvPf').onchange=e=>{toast('Showing '+e.target.value,false);revenue()};
+
+/* ================= popover ================= */
+const pop=$('#pop');let popFor=null;
+function openPop(btn,html){pop.innerHTML=html;pop.classList.add('on');const r=btn.getBoundingClientRect();pop.style.top=Math.min(r.bottom+6,innerHeight-pop.offsetHeight-8)+'px';pop.style.left=Math.max(8,Math.min(r.right-pop.offsetWidth,innerWidth-pop.offsetWidth-8))+'px';popFor=btn;const f=pop.querySelector('button');if(f)f.focus()}
+function hidePop(){pop.classList.remove('on');popFor=null}
+document.addEventListener('click',e=>{if(!e.target.closest('#pop')&&e.target.closest('button')!==popFor)hidePop()},true);
+pop.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-cm]')){clMode=b.dataset.cm;$('#clBody').innerHTML='';hidePop();clients()}if(b=e.target.closest('[data-mv]')){const[i,s]=b.dataset.mv.split('|');hidePop();moveTo(+i,s)}});
+
+/* ================= drill-down panel ================= */
+const ST=[],mo=$('#mo');let lastFocus=null;
+function push(o){hidePop();hideTip();if(!ST.length)lastFocus=document.activeElement;ST.push(o);rM(true)}
+function swap(o){ST[ST.length-1]=o;rM(true)}
+function rM(scroll){const o=ST[ST.length-1];
+ if(!o){mo.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus();return}
+ mo.hidden=false;document.body.style.overflow='hidden';
+ $('#moT').innerHTML=(ST.length>1?'<button class="bk" id="moBk">‹ Back</button>':'')+`<span>${o.t}</span>`;
+ $('#moC').textContent=ST.length>1?ST.map(x=>x.c).join('  ›  '):'';
+ $('#moB').innerHTML=typeof o.b==='function'?o.b():o.b;
+ const f=o._f=(typeof o.f==='function'?o.f():o.f)||[];$('#moF').innerHTML=f.map((x,i)=>`<button class="${x[1]||'btn'}" data-fi="${i}">${x[0]}</button>`).join('');$('#moF').hidden=!f.length;
+ if(scroll){$('#moB').scrollTop=0;setTimeout(()=>{const t=$('#moB').querySelector('input:not([type=checkbox]),select,textarea')||$('#moX');t.focus()},30)}}
+const closeM=()=>{ST.length=0;rM()};const back=()=>{ST.pop();rM(true)};
+mo.addEventListener('click',e=>{if(e.target===mo||e.target.closest('#moX'))return closeM();if(e.target.closest('#moBk'))return back();const fb=e.target.closest('[data-fi]');if(fb)return ST[ST.length-1]._f[+fb.dataset.fi][2]()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(pop.classList.contains('on'))return hidePop();if(ST.length)ST.length>1?back():closeM()}});
+document.addEventListener('click',e=>{const d=e.target.closest('[data-dk]');if(d){e.preventDefault();e.stopPropagation();hidePop();hideTip();drill(d.dataset.dk)}});
+const done=(h,p)=>swap({t:'Done',c:'Done',b:okH(h,p),f:[['Close','btn dk',closeM]]});
+const cancel=['Cancel','btn',()=>ST.length>1?back():closeM()];
+function form(t,c,fields,btn,ok){return {t:esc(t),c,b:`<div class="fm">${fields.map((f,j)=>`<div class="fl${f[1]==='ta'||f[4]==='w'?' w':''}"><label for="f${j}">${f[0]}</label>${f[1]==='sel'?`<select id="f${j}">${f[2].map(o=>`<option${o===f[3]?' selected':''}>${esc(o)}</option>`).join('')}</select>`:f[1]==='ta'?`<textarea id="f${j}">${esc(f[2]||'')}</textarea>`:`<input id="f${j}" type="${f[1]}" value="${esc(f[2]||'')}">`}</div>`).join('')}</div><div class="err" id="fe"></div>`,f:[cancel,[btn,'btn dk',()=>{const v=fields.map((_,j)=>val('f'+j));const r=ok(v);if(typeof r==='string')$('#fe').textContent=r}]]}}
+const trendH=(v,lab,fm=x=>x)=>{const mx=Math.max(...v)||1;return `<div style="display:flex;align-items:flex-end;gap:10px;height:120px;border-bottom:1px solid var(--ln);padding:0 4px">${v.map(x=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:10.5px;color:#475467">${fm(x)}<i style="display:block;width:100%;max-width:34px;background:#1677d2;border-radius:3px 3px 0 0;height:${Math.max(4,x/mx*90)}px"></i></div>`).join('')}</div><div style="display:flex;gap:10px;padding:4px 4px 0">${lab.map(m=>`<span style="flex:1;text-align:center;font-size:10.5px;color:var(--mut)">${m}</span>`).join('')}</div>`};
+const M6=['Jul','Aug','Sep','Oct','Nov','Dec'];
+const clList=(title,list)=>({t:esc(title),c:title,b:`<p class="mut" style="margin:0 0 10px">${list.length} of the sample clients shown · click to open.</p>${barsH(list.map(c=>[c.n+' · '+c.risk+' risk',c.trv,inrF(c.trv),'open:'+c.i]))}`});
+const deepH=o=>`<div class="dd"><h4>Opportunity Details</h4><div class="tgs">${o.tg.map(t=>`<span>${t}</span>`).join('')}</div><p>${esc(o.d)}</p><div class="row"><div><div class="k">Start Date</div><div class="v">${o.sd}</div></div><div><div class="k">Exposure</div><div class="v">${o.ex}</div></div><div style="display:flex;align-items:center;gap:8px"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#f3d6de" stroke-width="3.5"/><circle cx="20" cy="20" r="16" fill="none" stroke="#d6336c" stroke-width="3.5" stroke-dasharray="${2*Math.PI*16*o.sc/100} 200" transform="rotate(-90 20 20)"/><text x="20" y="24" text-anchor="middle" font-size="10" font-weight="600" font-family="Poppins">${o.sc}%</text></svg><span>Opportunity Score</span></div></div><div class="an"><div class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><div><h5>Detailed Analysis</h5><h6>Opportunity Impact</h6><p>${esc(o.imp||'Adds a new product line for the client and raises relationship value.')}</p><h6>Market Context</h6><p>${esc(o.mkt||'Peer customers in this segment have adopted this product at a 22% rate this year.')}</p><h6>Client Sentiment</h6><p>${esc(o.sen||'Positive, based on recent engagement.')}</p></div></div></div>`;
+function addToPipe(o,who){const i=PIPE.push({t:o.pc||o.t,who:who||o.who,amt:o.amt||5e5,sc:o.sc,st:'Qualified',mine:true})-1;o.inP=true;kanban(i);oppK();toast('New Opportunity has been added in Qualified list');return i}
+
+function drill(key){const i=key.indexOf(':'),k=key.slice(0,i),a=key.slice(i+1),P=a.split(':');
+ switch(k){
+ case 'aisum':return push({t:SPK+' Summarization of Dashboard',c:'AI summary',b:`<p style="line-height:1.7;margin-top:0">Metro Priority Portfolio manages <b>1,280 customers</b> with Total Relationship Value of <b>₹142 Cr</b>, growing <b>4.1% over last month</b> driven by CASA inflows and new personal loan disbursals. Revenue generated YTD stands at <b>₹6.8 Cr (58% of annual target ₹11.7 Cr)</b>. Retail delinquency remains controlled at <b>2.9% (30+ DPD)</b>.</p><div class="sh">What changed this month</div>${barsH([['CASA inflows',42,'+₹3.4 Cr','pen:Saving Account'],['Personal loan disbursals',28,'+₹2.1 Cr','pen:Personal Loan'],['Card spends',14,'+₹0.9 Cr','pen:Credit Card'],['FD maturities (outflow)',9,'-₹0.6 Cr']])}<div class="sh">Suggested focus</div><ul style="line-height:1.8;padding-left:18px;margin:0"><li>12 clients need attention — 3 are high risk.</li><li>45 client reviews are pending this quarter.</li><li>Insurance penetration is 41% — lowest after home loans.</li></ul>`,f:[['Clients needing attention','btn',()=>{closeM();go('client','clients');drill('clf:att')}],['Open opportunities','btn dk',()=>{closeM();go('client','opp')}]]});
+ case 'sk':{const D={value:['Portfolio Value','₹142 Cr',[121.8,126.3,129.9,133.2,136.4,142],x=>'₹'+x,[['Savings & CASA',96.4,'₹96.4 Cr'],['Loans',28.6,'₹28.6 Cr'],['Investments',11.8,'₹11.8 Cr'],['Cards & others',5.2,'₹5.2 Cr']]],health:['Portfolio Health','86%',[80,81,83,84,84,86],x=>x+'%',[['Healthy',86,'86%'],['At-Risk',9,'9%','clf:High'],['Needs Attention',5,'5%','clf:att']]],eng:['Customer Engagement Status','1,280 customers',[580,610,620,640,660,680],x=>x,[['Completed',680,'680'],['Due',491,'491','clf:rev'],['Overdue',109,'109','clf:att']]],yield:['Revenue Yield','4.8%',[4.2,4.3,4.4,4.5,4.5,4.8],x=>x+'%',[['Savings & CASA',2.0,'2.0%'],['Credit Cards',9.1,'9.1%'],['Personal Loans',3.6,'3.6%'],['Investments',2.0,'2.0%']]]}[a];
+  return push({t:D[0],c:D[0],b:`<div style="font-size:26px;font-weight:700;margin-bottom:14px">${D[1]}</div><div class="sh">Trend</div>${trendH(D[2],M6,D[3])}<div class="sh">Breakdown</div>${barsH(D[4])}`})}
+ case 'rpt':{const r=RPT[$('#rptP').value];return push({t:'Revenue Progress — '+$('#rptP').value,c:'Revenue',b:`<div style="font-size:26px;font-weight:700">₹${r.g} Cr <span style="font-size:14px;font-weight:400" class="mut">of ₹${r.t} Cr target</span></div><div class="sh">By period</div>${barsH(r.m.map(x=>[x[0],x[1],x[1]?'₹'+x[1]+' Cr':'—']))}<div class="sh">By product (YTD)</div>${barsH(PR.map((p,j)=>[p.n,p.tot,'₹'+p.tot+' Cr','rvp:'+j]))}`})}
+ case 'pipm':{const j=+a,c=CH.pip;const v=c.ser[0].v[j],t=c.ser[1].v[j];return push({t:c.cats[j]+' income',c:c.cats[j],b:`${mkH([['Actual','₹'+v+' L'],['Target','₹'+t+' L'],['Vs target',(v>=t?'+':'')+(v-t)+' L']])}<div class="sh">By product</div>${barsH(PR.map((p,k2)=>[p.n,p.tot,'₹'+(v*p.tot/6.8).toFixed(1)+' L','rvp:'+k2]))}`})}
+ case 'pwdc':{const j=+a,c=CH.pwd;return drill('pen:'+['Saving Account','Credit Card','Personal Loan','Home Loan','Insurance','FD'][j]+'|'+c.ser[0].v[j]+'|'+c.ser[1].v[j])}
+ case 'pen':{const[n,t,r]=a.split('|');const p=PEN.find(x=>x[0]===n);const pc=p?p[1]:22;return push({t:esc(n),c:n,b:`${mkH([['Penetration',pc+'%'],['Customers',Math.round(1280*pc/100).toLocaleString('en-IN')],['Not holding',Math.round(1280*(100-pc)/100).toLocaleString('en-IN')],...(t?[['Target vs revenue',r+'k / '+t+'k']]:[])])}<div class="sh">Monthly adoption</div>${trendH([.8,.84,.88,.92,.96,1].map(x=>Math.round(pc*x)),M6,x=>x+'%')}`,f:[['Plan cross-sell for non-holders','btn dk',()=>{closeM();go('client','opp');oppT='cross';opps()}]]})}
+ case 'pi':{const D={churn:['Average Churn Score','16%',[19,18,18,17,17,16],[['High churn risk',120,'120','clf:High'],['Moderate',120,'120','clf:Moderate'],['Low',1040,'1,040']]],wallet:['Wallet Shares','62%',[55,57,58,60,61,62],[['Deposits',71,'71%'],['Loans',58,'58%'],['Investments',44,'44%'],['Insurance',39,'39%']]],cltv:['CLTV','₹ 42 Cr',[33,35,36,38,40,42],[['Imperia',18,'₹18 Cr'],['Preferred',14,'₹14 Cr'],['Classic',10,'₹10 Cr']]],nps:['NPS Score','82/100',[74,76,77,79,80,82],[['Promoters',86,'86%'],['Passives',10,'10%'],['Detractors',4,'4%']]]}[a];return push({t:D[0],c:D[0],b:`<div style="font-size:26px;font-weight:700">${D[1]}</div><div class="sh">Trend</div>${trendH(D[2],M6)}<div class="sh">Breakdown</div>${barsH(D[3])}`})}
+ case 'clf':{if(a==='riskall'){return push({t:'Risk Distribution',c:'Risk',b:`<div style="font-size:15px;margin-bottom:10px">1,080 customers rated</div>${barsH([['Low',840,'840','clf:Low'],['Moderate',120,'120','clf:Moderate'],['High',120,'120','clf:High']])}<p class="mut" style="font-size:12px">Click a band to filter the client list.</p>`})}
+  closeM();go('client','clients');clF=a;clMode='tile';$('#clBody').innerHTML='';clients();$('#clChips').scrollIntoView({behavior:'smooth',block:'center'});return toast('Filtered: '+FL[a][0],false)}
+ case 'open':{closeM();go('client','clients');clF=null;sel=+a;clMode='tile';$('#clBody').innerHTML='';clients();return}
+ case 'kyc':{const c=CL[+a];return push(form('Update KYC — '+c.n,'KYC',[['Document type','sel',['Aadhaar','Passport','Voter ID','Driving Licence']],['Document number','text',''],['Verified on','date','2026-02-10']],'Mark updated',v=>{if(!v[1])return 'Enter the document number.';c.kycDone=true;detail();done('KYC updated',esc(c.n));}))}
+ case 'call':{const c=CL[+a];return push(form('Schedule call — '+c.n,'Call',[['Date','date','2026-02-12'],['Time','sel',['10:00 AM','11:30 AM','2:00 PM','4:30 PM']],['Purpose','ta','Relationship review and new offers']],'Schedule',v=>{if(!v[0])return 'Pick a date.';const[y,m,d]=v[0].split('-');CACT[c.i].unshift({d,m:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1],t:'Call — '+v[2].slice(0,40),s:v[1],ty:'Call',to:'Rahul Sharma',st:'Scheduled',open:true});detail();done('Call scheduled',`${esc(c.n)} · ${v[0]} at ${v[1]}`)}))}
+ case 'mail':{const c=CL[+a];return push(form('Email — '+c.n,'Email',[['To','text',det(c).em,null,'w'],['Subject','text','Your relationship update',null,'w'],['Message','ta',`Dear ${c.n.split(' ')[0]},\n\nI would like to share a few opportunities for your portfolio.\n\nRegards,\nRahul Sharma`]],'Send',v=>{if(!v[0])return 'Add a recipient.';done('Email queued','This demo does not actually send mail.')}))}
+ case 'editc':{const c=CL[+a];return push(form('Edit contact — '+c.n,'Contact',[['Mobile','text',det(c).mob],['Email','email',det(c).em],['Preferred channel','sel',['WhatsApp','Phone','Email']]],'Save',v=>{if(!/^[+\d\s]{10,16}$/.test(v[0]))return 'Enter a valid mobile.';done('Contact updated',esc(c.n))}))}
+ case 'nom':{const[n,acc]=a.split('|');return push({t:esc(n),c:n,b:`${mkH([['Nominee for',acc],['Relationship',n.includes('Priya')?'Spouse':'Son'],['Share','100%']])}<p class="mut">Nominee details are on file and verified.</p>`,f:[['Change nominee','btn dk',()=>push(form('Change nominee — '+acc,'Nominee',[['New nominee','text',''],['Relationship','sel',['Spouse','Son','Daughter','Parent','Other']]],'Submit request',v=>{if(!v[0])return 'Enter a name.';done('Request submitted','Nominee change for '+esc(acc))}))]]})}
+ case 'acc':{const c=CL[+P[0]],h=held(c)[+P[1]];return push(h.on?{t:esc(h[0])+' — '+esc(c.n),c:h[0],b:`${mkH([['Balance / outstanding',inrF(h.bal)],['Status','Active'],['Opened',c.since]])}<div class="sh">Last 6 months</div>${trendH([.8,.86,.9,.93,.97,1].map(x=>Math.round(h.bal*x/1000)),M6,x=>'₹'+x+'k')}`,f:[['Raise service request','btn dk',()=>drill('cnew:'+c.i)]]}:{t:esc(h[0])+' — not held',c:h[0],b:`<p>${esc(c.n)} does not hold a ${esc(h[0].toLowerCase())} with the bank.</p>`,f:[['Create lead','btn dk',()=>drill('lead:'+c.i+':'+h[0])]]})}
+ case 'nbacall':{const c=CL[+P[0]],x=CNBA[c.i][+P[1]];return push(form(x.act+' — '+x.t,'Schedule call',[['Date','date','2026-02-10'],['Time','sel',['10:00 AM','11:30 AM','2:00 PM','4:30 PM']],['Notes','ta',x.t]],'Schedule',v=>{if(!v[0])return 'Pick a date.';x.done=true;detail();done('Call scheduled',`${esc(c.n)} · ${v[0]} ${v[1]}`)}))}
+ case 'nbaedit':{const c=CL[+P[0]],nw=P[1]==='new',x=nw?{tg:'Needs Attention',t:'',k2:'Amount:',v2:'',on:"10 Feb' 26 | 10:00",k1:'Customer:',v1:c.n,act:'Schedule Call',cls:'t-a'}:CNBA[c.i][+P[1]];return push(form(nw?'Add next best action':'Edit action','Action',[['Action','text',x.t,null,'w'],['Tag','sel',['Needs Attention','At Risk','Opportunity'],x.tg],['Amount','text',x.v2]],nw?'Add':'Save',v=>{if(!v[0])return 'Describe the action.';Object.assign(x,{t:v[0],tg:v[1],cls:v[1]==='At Risk'?'t-r':v[1]==='Opportunity'?'t-g':'t-a',v2:v[2]||'—'});if(nw)CNBA[c.i].unshift(x);detail();done(nw?'Action added':'Action updated')}))}
+ case 'nbadel':{const c=CL[+P[0]],x=CNBA[c.i][+P[1]];return push({t:'Delete action?',c:'Delete',b:`<p>“${esc(x.t)}” will be removed.</p>`,f:[cancel,['Delete','btn rd',()=>{CNBA[c.i].splice(+P[1],1);detail();done('Action deleted')}]]})}
+ case 'fin':{const c=CL[+P[0]];return push({t:'Financial detail — '+esc(c.n),c:'Financials',b:`<div class="sh" style="margin-top:0">Balance trend (₹ L)</div>${trendH([.84,.88,.9,.94,.97,1].map(x=>+(c.trv/1e5*x).toFixed(1)),M6,x=>'₹'+x)}<div class="sh">Holdings</div>${barsH(held(c).filter(h=>h.on).map((h,j)=>[h[0],h.bal,inrF(h.bal),'acc:'+c.i+':'+ACCS.findIndex(x=>x[0]===h[0])]))}`})}
+ case 'kycrev':{const c=CL[+a];return push(form('KYC review — '+c.n,'KYC review',[['Review date','date','2026-02-20'],['Mode','sel',['Branch visit','Video KYC','Doorstep']]],'Schedule',v=>{if(!v[0])return 'Pick a date.';done('KYC review scheduled',`${esc(c.n)} · ${v[0]} · ${v[1]}`)}))}
+ case 'aiprop':{const c=CL[+a];return push({t:'Proposal — '+esc(c.n),c:'Proposal',b:`<div class="dd"><h4>Home Loan Top-up / Personal Loan</h4><p>Based on consistent salary credits, a strong repayment record and recent home-renovation spending, ${esc(c.n)} qualifies for a top-up of ₹5L–₹8L at 10.75% for 36 months.</p>${mkH([['Amount','₹6.5 L'],['Rate','10.75%'],['Tenure','36 months'],['EMI','₹21,210']])}<p class="mut">Estimated incremental NII ₹45,000 a year; fee income ₹8,000–12,000.</p></div>`,f:[['Send to client','btn dk',()=>done('Proposal shared','Sent to '+esc(c.n)+' on WhatsApp — demo only.')]]})}
+ case 'aipre':{const c=CL[+a];return push(form('Initiate pre-approval — '+c.n,'Pre-approval',[['Product','sel',['Home Loan Top-up','Personal Loan']],['Amount (₹ lakh)','number','6.5'],['Tenure (months)','sel',['24','36','48','60'],'36']],'Initiate',v=>{if(!(+v[1]>0))return 'Enter an amount.';CLEADS[c.i].unshift({st:'In-Review',cls:'t-n',t:v[0]+' Pre-approval',k1:'Amount',v1:'₹'+v[1]+' L',k2:'Probability',v2:'88%',bt:['Follow Up','Edit','Delete']});done('Pre-approval initiated',`${esc(v[0])} · ₹${v[1]} L — added to Active Leads`)}))}
+ case 'aidis':{CAI[+a].dismissed=true;detail();return toast('Insight dismissed',false)}
+ case 'aiundo':{CAI[+a].dismissed=false;detail();return}
+ case 'lead':{const c=CL[+P[0]],pre=P[1]&&P[1]!=='new'?P[1]:'';return push(form('New lead — '+c.n,'Lead',[['Product','text',pre?pre+' Application':'',null,'w'],['Amount','text',''],['Probability (%)','number','60']],'Create lead',v=>{if(!v[0])return 'Name the product.';CLEADS[c.i].unshift({st:'In-Review',cls:'t-n',t:v[0],k1:'Amount',v1:v[1]||'—',k2:'Probability',v2:(v[2]||60)+'%',bt:['Follow Up','Edit','Delete']});ctab='deals';detail();done('Lead created',esc(v[0]))}))}
+ case 'ld':{const c=CL[+P[0]],j=+P[1],act=P[2],x=CLEADS[c.i][j];
+  if(act==='Delete')return push({t:'Delete lead?',c:'Delete',b:`<p>“${esc(x.t)}” will be removed from Active Leads.</p>`,f:[cancel,['Delete','btn rd',()=>{CLEADS[c.i].splice(j,1);detail();done('Lead deleted')}]]});
+  if(act==='Edit')return push(form('Edit lead','Lead',[['Product','text',x.t,null,'w'],[x.k1,'text',x.v1],[x.k2,'text',x.v2],['Status','sel',['In-Review','Approved','Rejected'],x.st]],'Save',v=>{Object.assign(x,{t:v[0],v1:v[1],v2:v[2],st:v[3],cls:v[3]==='Approved'?'t-g':v[3]==='Rejected'?'t-r':'t-n'});detail();done('Lead updated')}));
+  if(act==='Follow Up')return drill('call:'+c.i);
+  return push({t:'Dispatch status — '+esc(x.t),c:'Dispatch',b:`${mkH([['Card','Signature'],['Courier','BlueDart'],['AWB','BD48219077']])}<ul class="dl" style="list-style:none;padding:0;margin:0">${[['Approved','05 Feb'],['Card printed','07 Feb'],['Dispatched','08 Feb'],['Out for delivery','10 Feb (expected)']].map((s,k2)=>`<li style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ln2)"><span>${k2<3?'✓ ':'○ '}${s[0]}</span><span class="mut">${s[1]}</span></li>`).join('')}</ul>`})}
+ case 'aideep':{const c=CL[+P[0]],o=CAI[c.i][+P[1]];return push({t:SPK+' '+esc(o.t),c:o.t,b:deepH({...o,sd:'Apr, 2026',ex:o.amt,imp:'Lifts products-per-customer and adds fee income from a client with strong surplus balances.',mkt:'Similar clients in the Metro Priority segment adopted this product at 1.4x the branch average.',sen:'Positive, based on recent app engagement.'}),f:()=>[[o.inP?'✓ In pipeline':'Move to Pipeline','btn dk',()=>{if(!o.inP){addToPipe({...o,pc:o.t,amt:o.t.includes('SIP')?3e5:1e6},c.n);o.inP=true;detail()}closeM()}]]})}
+ case 'aimove':{const c=CL[+P[0]],o=CAI[c.i][+P[1]];if(o.inP){go('client','opp');return $('#pipe').scrollIntoView({behavior:'smooth'})}addToPipe({...o,pc:o.t,amt:o.t.includes('SIP')?3e5:1e6},c.n);o.inP=true;return detail()}
+ case 'aref':return detail(),toast('Activities refreshed',false);
+ case 'cref':return detail(),toast('Cases refreshed',false);
+ case 'asort':actAsc=!actAsc;detail();return toast(actAsc?'Earliest first':'Latest first',false);
+ case 'anew':{const c=CL[+a];return push(form('New activity — '+c.n,'Activity',[['Title','text','',null,'w'],['Details','text',''],['Type','sel',['Meeting','Call','Task']],['Due date','date','2026-02-18'],['Assigned to','sel',['Rahul Mehta (Lead)','Priya Sharma','Rahul Sharma']]],'Create',v=>{if(!v[0])return 'Add a title.';const[y,m,d]=(v[3]||'2026-02-18').split('-');CACT[c.i].unshift({d,m:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1],t:v[0],s:v[1]||'—',ty:v[2],to:v[4],st:'Scheduled',open:true});actOpen=true;detail();done('Activity created',esc(v[0]))}))}
+ case 'act':{const c=CL[+P[0]],x=CACT[c.i][+P[1]];return push({t:esc(x.t),c:'Activity',b:`${mkH([['Date',x.d+' '+x.m],['Type',x.ty],['Assigned to',x.to],['Status',x.st]])}<p>${esc(x.s)}</p><div class="fm"><div class="fl"><label for="xs">Status</label><select id="xs">${['Scheduled','In Progress','Completed','Cancelled'].map(s=>`<option${s===x.st?' selected':''}>${s}</option>`).join('')}</select></div><div class="fl w"><label for="xn">Notes</label><textarea id="xn">${esc(x.note||'')}</textarea></div></div>`,f:[['Delete','btn rd',()=>{CACT[c.i].splice(+P[1],1);detail();done('Activity deleted')}],['Save','btn dk',()=>{x.st=val('xs');x.note=val('xn');x.open=!['Completed','Cancelled'].includes(x.st);detail();closeM();toast('Activity updated')}]]})}
+ case 'cnew':{const c=CL[+a];return push(form('New case — '+c.n,'Case',[['Category','sel',['Service Request','Complaint','Query']],['Sub category','text',''],['Origin','sel',['Walk-In','Phone','Email']],['Description','ta','']],'Create case',v=>{if(!v[1])return 'Add a sub category.';const id='00'+(366295+CCASE[c.i].length);CCASE[c.i].unshift({id,org:v[2],cat:v[0],sub:v[1],on:'10/2/2026',st:'New',open:true});ctab='act';caseOpen=true;caseF='All';detail();done('Case '+id+' created')}))}
+ case 'case':{const c=CL[+P[0]],x=CCASE[c.i][+P[1]];return push({t:'Case '+x.id,c:x.id,b:()=>`${mkH([['Origin',x.org],['Category',x.cat],['Created',x.on],['Status',x.st]])}<p><b>Sub category:</b> ${esc(x.sub)}</p><div class="fm"><div class="fl"><label for="ks">Status code</label><select id="ks">${['New','In Progress','Pending Customer','Resolved','Closed'].map(s=>`<option${s===x.st?' selected':''}>${s}</option>`).join('')}</select></div><div class="fl w"><label for="kn">Add a note</label><textarea id="kn"></textarea></div></div>${(x.notes||[]).map(n=>`<p class="mut" style="margin:8px 0 0">• ${esc(n)}</p>`).join('')}`,f:()=>[['Save','btn',()=>{x.st=val('ks');const n=val('kn');if(n)(x.notes=x.notes||[]).push(n);x.open=!['Resolved','Closed'].includes(x.st);detail();rM();toast('Case updated')}],[x.open?'Resolve':'Reopen','btn dk',()=>{x.open=!x.open;x.st=x.open?'In Progress':'Resolved';detail();done(x.open?'Case reopened':'Case resolved',x.id)}]]})}
+ case 'msref':return detail(),toast('Milestones refreshed',false);
+ case 'msadd':{const c=CL[+a];return push(form('Add milestone — '+c.n,'Milestone',[['Milestone','text','',null,'w'],['Colour','sel',['Blue','Green','Pink','Orange']],['Planned events','number','1'],['Goals','number','1']],'Add',v=>{if(!v[0])return 'Name the milestone.';CMS[c.i].push({n:v[0],c:{Blue:'#1677d2',Green:'#3aa55a',Pink:'#d6336c',Orange:'#f07f2a'}[v[1]],ic:'job',e:+v[2]||0,g:+v[3]||0});detail();done('Milestone added',esc(v[0]))}))}
+ case 'goals':showGoals=!showGoals;return detail();
+ case 'goaladd':{const c=CL[+a];return push(form('Add financial goal — '+c.n,'Goal',[['Goal','text','',null,'w'],['Target value (₹)','number','500000'],['Actual value (₹)','number','0'],['Target date','text','12/08/2030'],['Milestone','sel',CMS[c.i].map(m=>m.n),msSel||CMS[c.i][0].n]],'Add goal',v=>{if(!v[0])return 'Name the goal.';const tv=+v[1]||0,av=+v[2]||0;if(!tv)return 'Enter a target value.';CGOALS[c.i].push({n:v[0],tv,av,dt:v[3],st:'Open',p:Math.min(100,Math.round(av/tv*100)),ms:v[4]});const m=CMS[c.i].find(x=>x.n===v[4]);if(m)m.g++;detail();done('Goal added',esc(v[0]))}))}
+ case 'goal':{const c=CL[+P[0]],g=CGOALS[c.i][+P[1]];return push(form('Update — '+g.n,'Goal',[['Actual value (₹)','number',String(g.av)],['Status','sel',['Open','In Progress','Closed'],g.st],['Completion (%)','number',String(g.p)]],'Save',v=>{g.av=+v[0]||0;g.st=v[1];g.p=Math.max(0,Math.min(100,+v[2]||0));detail();done('Goal updated',esc(g.n))}))}
+ case 'goalst':{const c=CL[+P[0]],g=CGOALS[c.i][+P[1]];g.st=P[2];detail();return toast(g.n+' marked '+P[2].toLowerCase())}
+ case 'goaldel':{const c=CL[+P[0]],g=CGOALS[c.i][+P[1]];return push({t:'Delete goal?',c:'Delete',b:`<p>“${esc(g.n)}” will be removed.</p>`,f:[cancel,['Delete','btn rd',()=>{CGOALS[c.i].splice(+P[1],1);detail();done('Goal deleted')}]]})}
+ case 'newcl':return push(form('Add New Client','New client',[['Full name','text','',null,'w'],['Mobile ID','text',''],['Risk category','sel',['Low','Moderate','High']],['Relationship value (₹)','number','500000'],['Type','sel',['Household','Individual']]],'Add client',v=>{if(!v[0])return 'Enter the client’s name.';if(!/^\d{6,10}$/.test(v[1]))return 'Mobile ID should be 6–10 digits.';const n={i:CL.length,n:v[0],id:v[1],acc:String(9000+CL.length).padStart(8,'0'),since:'10/02/2026',risk:v[2],trv:+v[3]||0,hh:v[4],att:false,exp:v[2]==='High',rev:true,col:AVC[CL.length%AVC.length]};CL.push(n);sel=n.i;clF=null;clQ='';ctab='summary';$('#clBody').innerHTML='';clients();done('Client added',esc(v[0])+' is now selected.')}));
+ case 'ok':{if(a==='value')return push({t:'Opportunity Value',c:'Value',b:`<div style="font-size:26px;font-weight:700">₹ 4.5 Cr</div><div class="sh">Up-sell opportunities</div>${barsH(OPP.up.map((o,j)=>[o.t,o.amt,inr(o.amt),'deep:up:'+j]))}<p class="mut" style="font-size:12px">3 of 12 up-sell opportunities shown, as in the video.</p>`});
+  if(a==='target')return push({t:'Target Revenue',c:'Target',b:`<div style="font-size:26px;font-weight:700">₹ 24 Cr</div><div class="sh">Cross-sell opportunities</div>${barsH(OPP.cross.map((o,j)=>[o.t,o.sc,o.sc+'% score','deep:cross:'+j]))}`});
+  if(a==='proj')return push({t:'Projected Income',c:'Projected',b:`<div style="font-size:26px;font-weight:700">₹1.2 Cr</div><div class="sh">Pipeline by stage</div>${barsH(STAGES.map(s=>{const L=PIPE.filter(p=>p.st===s);return [s,L.reduce((t,p)=>t+p.amt,0),inr(L.reduce((t,p)=>t+p.amt,0))+' · '+L.length]}))}`,f:[['Go to Sales Pipeline','btn dk',()=>{closeM();$('#pipe').scrollIntoView({behavior:'smooth'})}]]});
+  return push({t:'Avg Loan Disbursal Time',c:'TAT',b:`<div style="font-size:26px;font-weight:700">4 Days</div><div class="sh">By product</div>${barsH([['Home Loan',9,'9 days'],['Auto Loan',4,'4 days'],['Personal Loan',2,'2 days'],['Credit Card',3,'3 days']])}<div class="sh">Trend</div>${trendH([6,6,5,5,4,4],M6,x=>x+'d')}`})}
+ case 'deep':{const o=OPP[P[0]][+P[1]];return push({t:SPK+' '+esc(o.t),c:o.t,b:deepH(o),f:()=>[[o.inP?'✓ In pipeline':'Move to Pipeline','btn dk',()=>{if(!o.inP){addToPipe(o);opps()}closeM();$('#pipe').scrollIntoView({behavior:'smooth'})}]]})}
+ case 'move':{const o=OPP[P[0]][+P[1]];if(!o.inP){addToPipe(o);opps()}else toast('Already in the pipeline',false);return $('#pipe').scrollIntoView({behavior:'smooth',block:'start'})}
+ case 'pc':{const p=PIPE[+a];return push({t:esc(p.t),c:p.t,b:()=>`${mkH([['Client',esc(p.who)],['Amount',inr(p.amt)],['Score',p.sc+'%'],['Stage',p.st]])}<div class="fm"><div class="fl"><label for="ps">Stage</label><select id="ps">${STAGES.map(s=>`<option${s===p.st?' selected':''}>${s}</option>`).join('')}</select></div><div class="fl"><label for="pa">Amount (₹ lakh)</label><input id="pa" type="number" value="${+(p.amt/1e5).toFixed(2)}"></div></div>`,f:[['Remove','btn rd',()=>drill('pdel:'+a)],['Save','btn dk',()=>{p.st=val('ps');p.amt=(+val('pa')||0)*1e5;kanban(+a);oppK();closeM();toast('Opportunity updated')}]]})}
+ case 'pdel':{const p=PIPE[+a];return push({t:'Remove from pipeline?',c:'Remove',b:`<p>“${esc(p.t)}” for ${esc(p.who)} will be removed.</p>`,f:[cancel,['Remove','btn rd',()=>{PIPE.splice(+a,1);[...OPP.up,...OPP.cross].forEach(o=>{if((o.pc||o.t)===p.t&&o.who===p.who)o.inP=false});kanban();oppK();opps();done('Removed from pipeline')}]]})}
+ case 'rvp':{closeM();go('client','rev');prSel=+a;revenue();return}
+ case 'rvrow':{const p=PR[+P[0]],r=p.rows[+P[1]];return push({t:esc(r[0])+' — '+esc(p.n),c:r[0],b:`<div style="font-size:26px;font-weight:700">₹${r[1]} Cr <span style="font-size:13px;font-weight:400" class="mut">${qtr}</span></div><div class="sh">Quarterly trend (₹ Cr)</div>${trendH([.82,.9,.95,1].map(x=>+(r[1]*x).toFixed(2)),['Q1','Q2','Q3','Q4'],x=>'₹'+x)}<div class="sh">Share of product revenue</div>${barsH(p.rows.map(x=>[x[0],x[1],Math.round(x[1]/p.rows.reduce((s,y)=>s+y[1],0)*100)+'%']))}`})}
+ }
+}
+
+/* ================= init ================= */
+nav();clients();oppK();opps();kanban();revenue();
+}
+</script>
+</body>
+</html>
